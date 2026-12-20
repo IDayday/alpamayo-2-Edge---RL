@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navsafe-rcsd-edge"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[project.entry-points."navsafe.policies"]
+alpamayo2_edge_native = "edge_adapter:Edge"
+edge_rcsd = "rcsd_sensor:Capture"
+
+[tool.setuptools]
+py-modules = ["edge_adapter", "rcsd_sensor"]
