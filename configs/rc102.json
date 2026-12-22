@@ -1,0 +1,72 @@
+{
+  "fast360": {
+    "steps": 360,
+    "seed": 122101,
+    "warmup": 6,
+    "peak_lr": 0.000007,
+    "batch": 4,
+    "experts": 3,
+    "save_every": 360
+  },
+  "warm": {
+    "steps": 24,
+    "seed": 12210131,
+    "warmup": 6,
+    "peak_lr": 0.0000015,
+    "batch": 8,
+    "experts": 4,
+    "save_every": 24
+  },
+  "full": {
+    "steps": 480,
+    "seed": 12210132,
+    "warmup": 12,
+    "peak_lr": 0.000003,
+    "batch": 8,
+    "experts": 5,
+    "refresh_at": 240,
+    "save_every": 240
+  },
+  "long": {
+    "steps": 10000,
+    "seed": 12210242,
+    "warmup": 100,
+    "peak_lr": 0.000003,
+    "plateau_end": 7000,
+    "batch": 8,
+    "experts": 5,
+    "frame_weights": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "save_every": 500,
+    "eval_steps": [
+      2000,
+      4000,
+      6000,
+      10000
+    ]
+  },
+  "replay": {
+    "priority": 2,
+    "loss_weight": 1.5
+  },
+  "loss": {
+    "trajectory": 0.25,
+    "clearance": 0.35,
+    "actor_margin_m": 0.35,
+    "road_margin_m": 0.2,
+    "peak_deficit": 0.25,
+    "beta": 0.3
+  },
+  "inverse": {
+    "min_steps": 40,
+    "max_steps": 64,
+    "max_position_error_m": 0.5,
+    "max_iterations": 100
+  },
+  "clip_grad": 1,
+  "weight_decay": 0
+}

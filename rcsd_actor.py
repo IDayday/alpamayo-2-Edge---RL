@@ -116,7 +116,9 @@ def boot(root, gpu, port):
         )
 
 
-def episode(flow, folder, work, gpu, port, t, seed, root, model_lock=None, *, native=False):
+def episode(
+    flow, folder, work, gpu, port, t, seed, root, model_lock=None, *, native=False, predictor=None
+):
     import numpy as np
 
     check(root)
@@ -171,7 +173,7 @@ def episode(flow, folder, work, gpu, port, t, seed, root, model_lock=None, *, na
                                     length = len(geo["ref"])
                             assert length is not None
                             with model_lock or nullcontext():
-                                plan = predict(flow, z, work, rng, length)
+                                plan = (predictor or predict)(flow, z, work, rng, length)
                         conn.sendall((json.dumps({"plan": plan}, allow_nan=False) + "\n").encode())
         finally:
             terminate(child)

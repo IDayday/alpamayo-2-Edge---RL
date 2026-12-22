@@ -1,4 +1,20 @@
-# Alpamayo 2 Edge · R-CSD
+# Alpamayo 2 Edge · NavSafe 闭环后训练
+
+| 版本 | NavSafe DS | 官方成功 | 算法与默认训练配置 |
+| --- | ---: | ---: | --- |
+| 原始 Alpamayo 2 Edge | 65.89 | 142/280 | [原生评测](evaluate.py) |
+| R-CSD v40 | 80.80 | 203/280 | [R-CSD](#rcsd) · [配置](configs/default.json) |
+| **RC102 · 10,000 步** | **85.01** | **221/280** | [多专家示范与原动作头训练](rc102/README.md) · [配置](configs/rc102.json) |
+
+训练与评测均使用 NavSafe 全量 280 场。表中是历史闭环实验成绩，衡量同集学习效果。两个训练版本评测时均由 Edge 从头独立驾驶。
+
+## RC102 · 85.01 分版
+
+在训练阶段从失败前的学生状态分叉，让 PDM-Closed、两版 DriveRL 和避障策略接力生成示范。通过相机回放验证后，把专家实际执行的轨迹反解为 Edge 动作，混合原有成功行为，继续训练完整动作头。测试只加载原生动作头。见[完整训练顺序、默认配置与复现范围](rc102/README.md)。原有 `train.sh` 和 `configs/default.json` 保留 R-CSD 默认行为。
+
+<a id="rcsd"></a>
+
+## R-CSD · 80.80 分版
 
 基于 [Alpamayo 2 Edge](https://github.com/NVlabs/alpamayo2-edge) 和 [NavSafe](https://github.com/VAIL-UCLA/NavSafe-infty) 的闭环后训练实现。采用 [Reward Corrected Self-Distillation（R-CSD）](https://arxiv.org/abs/2612.29249)，冻结视觉语言模型，训练完整动作头（198,769,666 个参数）。
 
