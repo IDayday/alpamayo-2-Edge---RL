@@ -1,0 +1,131 @@
+{
+  "A": {
+    "quarter": {
+      "quarter_adaptive": {
+        "frames": 1356,
+        "max_frames": 5426,
+        "branches": 135,
+        "common_loss": 59.510697545436145,
+        "changed": 7,
+        "time_changed": 3,
+        "excess_fraction": 0.009307002921386198
+      },
+      "quarter_frame": {
+        "frames": 1356,
+        "max_frames": 5426,
+        "branches": 140,
+        "common_loss": 59.13592286641641,
+        "changed": 5,
+        "time_changed": 2,
+        "excess_fraction": 0.002950789271505272
+      },
+      "quarter_static": {
+        "frames": 1356,
+        "max_frames": 5426,
+        "branches": 136,
+        "common_loss": 59.81637844088232,
+        "changed": 8,
+        "time_changed": 4,
+        "excess_fraction": 0.014491379531953452
+      },
+      "quarter_exchange": {
+        "frames": 1356,
+        "max_frames": 5426,
+        "branches": 139,
+        "common_loss": 60.68807926895937,
+        "changed": 6,
+        "time_changed": 4,
+        "excess_fraction": 0.02927550720175276
+      },
+      "quarter_diverse": {
+        "frames": 1356,
+        "max_frames": 5426,
+        "branches": 140,
+        "common_loss": 60.96044112045656,
+        "changed": 10,
+        "time_changed": 6,
+        "excess_fraction": 0.03389478970696724
+      }
+    },
+    "records_sha256": "e5051eaa9ae8cf9fe884a2db8b16182f08c63f088a6c17c02827b672ebcd4ecf",
+    "clock": {
+      "branches": 64,
+      "scenarios": 46,
+      "searches": 827,
+      "eligible": 379,
+      "noscore": 0,
+      "multiple": 22,
+      "reversal": 22,
+      "binary_miss": 7,
+      "assess_binary": 64
+    }
+  },
+  "C": {
+    "quarter": {
+      "quarter_adaptive": {
+        "frames": 1332,
+        "max_frames": 5328,
+        "branches": 137,
+        "common_loss": 40.788648129620924,
+        "changed": 2,
+        "time_changed": 0,
+        "excess_fraction": 0.00030211329995899483
+      },
+      "quarter_frame": {
+        "frames": 1332,
+        "max_frames": 5328,
+        "branches": 143,
+        "common_loss": 41.48296268135821,
+        "changed": 7,
+        "time_changed": 4,
+        "excess_fraction": 0.01732950560751023
+      },
+      "quarter_static": {
+        "frames": 1332,
+        "max_frames": 5328,
+        "branches": 139,
+        "common_loss": 41.9320251265856,
+        "changed": 9,
+        "time_changed": 6,
+        "excess_fraction": 0.028342327398934053
+      },
+      "quarter_exchange": {
+        "frames": 1332,
+        "max_frames": 5328,
+        "branches": 137,
+        "common_loss": 41.75439085764067,
+        "changed": 5,
+        "time_changed": 4,
+        "excess_fraction": 0.0239860188972294
+      },
+      "quarter_diverse": {
+        "frames": 1332,
+        "max_frames": 5328,
+        "branches": 144,
+        "common_loss": 44.81362047682243,
+        "changed": 10,
+        "time_changed": 4,
+        "excess_fraction": 0.09901066407332304
+      }
+    },
+    "records_sha256": "09b80acc11cc76b9fc184050a0fd83ab6855e6b47636c05780e10ee233325af1",
+    "queries": {
+      "available": 703,
+      "inactive_loss": 46.002386241263494,
+      "candidate_count": 68,
+      "preview": {
+        "checked": 136,
+        "loss": 32.51341293367641
+      },
+      "adaptive": {
+        "checked": 57,
+        "passed": 43,
+        "loss": 32.18897388860473
+      },
+      "tolerance": 1.0749999999999999e-07,
+      "optimistic_upper_on_saving": 1.0749999999999999e-07,
+      "screened": 718,
+      "verification_sha256": "4d3be189b5917d79a5aa1e8357c846b364deef36a310c3cd07aab7a6f302d8cb"
+    }
+  }
+}

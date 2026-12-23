@@ -1,0 +1,13 @@
+{
+  "keep": 229,
+  "original_success_count": 231,
+  "observed_losses": 13,
+  "eligible_losses": 12,
+  "new_frames": 167,
+  "regression_weighted_loss": 33.61919825669872,
+  "independent_loss": 34.33212486336989,
+  "assignment_change": 0,
+  "loss_source_sha256": "a8c9d0876414133568dbfff04a3ab623916132a1f2cd074763d9825167a11934",
+  "policy_source_sha256": "05b7f31731028d4c55341ff92bf723b130cbb6ed0d41fd3cfe57db5d243e4130",
+  "cap": 0.20588801801204681
+}

@@ -1,0 +1,64 @@
+{
+  "type": "research_record",
+  "version": 1,
+  "evaluation": {
+    "benchmark": "NavSafe",
+    "scenes": 280,
+    "uses_training_scenes": true,
+    "sim_dt_s": 0.1,
+    "replan_ticks": 5,
+    "first_control_frame": 8,
+    "trajectory_points": 64,
+    "native_sampling_steps": 10,
+    "seed": 0,
+    "expert": false,
+    "postprocessor": false
+  },
+  "search": {
+    "entries": ["first", "end-6s", "end-3.5s", "end-1.8s"],
+    "initial_programs": {
+      "P": [[0, "P"]],
+      "D": [[0, "D"]],
+      "S": [[0, "S"]],
+      "L": [[0, "L"]],
+      "R": [[0, "R"]],
+      "D25": [[0, "D"], [25, "P"]],
+      "S40": [[0, "S"], [40, "P"]],
+      "S80": [[0, "S"], [80, "P"]],
+      "L40": [[0, "L"], [40, "P"]],
+      "R40": [[0, "R"], [40, "P"]],
+      "PD": [[0, "P"], [15, "D"], [40, "P"]],
+      "PS": [[0, "P"], [15, "S"], [55, "P"]]
+    },
+    "qualified": {
+      "official_success": true, "contacts": 0, "min_ds": 80,
+      "min_comfort": 0.8, "min_suffix_ticks": 20, "fallback": false,
+      "termination_check": "ALGORITHM.md"
+    }
+  },
+  "response": {
+    "rank": 192, "ridge": 1.0, "retention": 0.6,
+    "prefix_probability_if_available": 0.12, "entry_multiplier": 2.2,
+    "decay_ticks": 47, "units": [0.8, 0.085, 0.15],
+    "robust_scale": 2.5, "jacobian_scale": 25.0,
+    "seed": 61422, "random_starts": 4, "alternations": 12, "moves": 25
+  },
+  "native_fit": {
+    "frozen_vlm": true, "action_layers": [23,24,25,26,27],
+    "train_expert_norm": true, "train_action_out_proj": true,
+    "trainable_parameters": 35396098, "total_action_parameters": 198769666,
+    "ranks": 2, "global_batch": 8, "repair_scene_slots": 5,
+    "retention_slots": 3, "updates": 3000,
+    "cached_denoising_steps_per_update": 4,
+    "optimizer": "AdamW", "weight_decay": 0.0,
+    "master_dtype": "float32", "grad_norm": 1.0,
+    "peak_lr": 0.000008, "warmup": 80, "cosine_tail": 900,
+    "end_lr_fraction": 0.2
+  },
+  "rounds": [
+    {"bank":"A", "parent":"root", "order_seeds":[1222240,1222241,1222242], "command_gradient_cap":null},
+    {"bank":"B", "parent":"joint", "feedback_probe":"j_plain", "student":"j_protected", "order_seed":1222240, "gradient_quantile":0.95, "command_gradient_cap":0.20588801801204681, "minibatch_permutation_seeds":[2202412,2202413]},
+    {"bank":"C", "parent":"j_protected_rep", "order_seed":1222240, "gradient_quantile":0.95, "command_gradient_cap":0.2068367600440979}
+  ],
+  "paired_bootstrap": {"unit":"drive", "repetitions":20000, "seed":241223}
+}
