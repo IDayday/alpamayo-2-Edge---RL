@@ -1,0 +1,362 @@
+{
+  "A": {
+    "checks": {
+      "random": {
+        "calls": 174.0,
+        "passed": 133.14099234099234,
+        "ticks": 24978.55463980464,
+        "seconds": 9068.109391612443,
+        "trajectory_mean": 0.14152300490137243,
+        "achievable": 49.8452513308608,
+        "refit": null,
+        "gain_vs_uniform": {
+          "mean": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "preview": {
+        "calls": 174.0,
+        "passed": 121.0,
+        "ticks": 26566.0,
+        "seconds": 9404.250796079636,
+        "trajectory_mean": 0.35024524642473387,
+        "achievable": 43.59420491286728,
+        "refit": 49.34037643742068,
+        "gain_vs_uniform": {
+          "mean": 0.13589231343464164,
+          "interval": [
+            0.08589954368107798,
+            0.18462930574950934
+          ]
+        }
+      },
+      "localrefit": {
+        "calls": 174.0,
+        "passed": 117.0,
+        "ticks": 24811.0,
+        "seconds": 8781.762617588043,
+        "trajectory_mean": 0.3219090344000219,
+        "achievable": 43.602217048160604,
+        "refit": 49.63129277248692,
+        "gain_vs_uniform": {
+          "mean": 0.13571813658043896,
+          "interval": [
+            0.08179606344439981,
+            0.18683132338942934
+          ]
+        }
+      },
+      "jointrefit": {
+        "calls": 174.0,
+        "passed": 119.0,
+        "ticks": 26302.0,
+        "seconds": 9323.430870771408,
+        "trajectory_mean": 0.34373368613785865,
+        "achievable": 43.59420491286728,
+        "refit": 49.34037643742068,
+        "gain_vs_uniform": {
+          "mean": 0.13589231343464164,
+          "interval": [
+            0.08589954368107798,
+            0.18462930574950934
+          ]
+        }
+      },
+      "leverage": {
+        "calls": 174.0,
+        "passed": 128.0,
+        "ticks": 28275.0,
+        "seconds": 9817.302552938461,
+        "trajectory_mean": 0.31803749665625264,
+        "achievable": 45.90843718030042,
+        "refit": 51.51829100562115,
+        "gain_vs_uniform": {
+          "mean": 0.08558291631653005,
+          "interval": [
+            0.04330159590074071,
+            0.12840234024758068
+          ]
+        }
+      },
+      "active": {
+        "calls": 83.0,
+        "passed": 49.0,
+        "ticks": 11828.0,
+        "seconds": 4133.335760593414,
+        "trajectory_mean": 0.16047307154119805,
+        "achievable": 42.868980795771066,
+        "refit": 48.537274977125485,
+        "gain_vs_uniform": {
+          "mean": 0.15165805511064634,
+          "interval": [
+            0.09473354349206593,
+            0.2074562963587544
+          ]
+        }
+      },
+      "all": {
+        "calls": 929.0,
+        "passed": 707.0,
+        "ticks": 135624.0,
+        "seconds": 48740.014750003815,
+        "trajectory_mean": 0.3872712988681579,
+        "achievable": 42.63704118389642,
+        "refit": null,
+        "gain_vs_uniform": {
+          "mean": 0.15670022058618222,
+          "interval": [
+            0.1035827674519753,
+            0.20918464939708756
+          ]
+        }
+      },
+      "none": {
+        "calls": 0.0,
+        "passed": 0.0,
+        "ticks": 0.0,
+        "seconds": 0.0,
+        "trajectory_mean": 0.0,
+        "achievable": 54.99886684593387,
+        "refit": null,
+        "gain_vs_uniform": {
+          "mean": -0.11203511989289282,
+          "interval": [
+            -0.14042872611666884,
+            -0.0841124106158644
+          ]
+        }
+      }
+    },
+    "screened": 87,
+    "cases": 46,
+    "histories": 929,
+    "sha256": {
+      "substitutions": "cc9df905d8d04affdf76b2968dad28748a9d0d44b15ea35741b247c5e01f426c",
+      "matched": "2ea0fd6dd18ed73ed99bf32b8720772997b9b29e9e47093e2e79bc50738efc48",
+      "budget": "736f8364caccde5a82b7fea95bebd826001a981fce8dae9897149c616a599f7b"
+    },
+    "rounds": [
+      {
+        "index": 0,
+        "calls": 0,
+        "achieved": 61.7821347638634,
+        "optimistic_trial": 37.726430111131734
+      },
+      {
+        "index": 1,
+        "calls": 46,
+        "achieved": 51.33856264353039,
+        "optimistic_trial": 40.59066046679464
+      },
+      {
+        "index": 2,
+        "calls": 62,
+        "achieved": 50.674010707870934,
+        "optimistic_trial": 47.707475781483026
+      },
+      {
+        "index": 3,
+        "calls": 76,
+        "achieved": 48.96245289867551,
+        "optimistic_trial": 48.180018755837594
+      },
+      {
+        "index": 4,
+        "calls": 83,
+        "achieved": 48.537274977125485,
+        "optimistic_trial": 48.25846008677033
+      }
+    ],
+    "certificate": {
+      "lower_problem": "all outcomes",
+      "cost": 48.386579966321236,
+      "margin": 1.0929999999999999e-07,
+      "combinations": "41864208066517276426853200383074892495244492800000000000",
+      "leaves": 167,
+      "proof_sha256": "f16fb886b0d17d13299ddde54b44e88ceebb6078bbf96fc429f8d1681c13e9cf"
+    }
+  },
+  "C": {
+    "checks": {
+      "random": {
+        "calls": 136.0,
+        "passed": 121.51340326340326,
+        "ticks": 18027.03204018204,
+        "seconds": 7220.764847622773,
+        "trajectory_mean": 0.16583986761151773,
+        "achievable": 38.06977008312496,
+        "refit": null,
+        "gain_vs_uniform": {
+          "mean": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "preview": {
+        "calls": 136.0,
+        "passed": 111.0,
+        "ticks": 19186.0,
+        "seconds": 7488.054835796356,
+        "trajectory_mean": 0.49185067587251424,
+        "achievable": 30.750062768420005,
+        "refit": 32.51341293367641,
+        "gain_vs_uniform": {
+          "mean": 0.19782992742445815,
+          "interval": [
+            0.10515723317947825,
+            0.3063214951316055
+          ]
+        }
+      },
+      "localrefit": {
+        "calls": 136.0,
+        "passed": 110.0,
+        "ticks": 18925.0,
+        "seconds": 7488.724051952362,
+        "trajectory_mean": 0.47508201276387135,
+        "achievable": 31.286786150197933,
+        "refit": 32.97697117183107,
+        "gain_vs_uniform": {
+          "mean": 0.18332389007910868,
+          "interval": [
+            0.08577561424008748,
+            0.2971732495391266
+          ]
+        }
+      },
+      "jointrefit": {
+        "calls": 136.0,
+        "passed": 111.0,
+        "ticks": 19096.0,
+        "seconds": 7436.896854639053,
+        "trajectory_mean": 0.49144049093823233,
+        "achievable": 30.750062768420005,
+        "refit": 32.51341293367641,
+        "gain_vs_uniform": {
+          "mean": 0.19782992742445815,
+          "interval": [
+            0.10515723317947825,
+            0.3063214951316055
+          ]
+        }
+      },
+      "leverage": {
+        "calls": 136.0,
+        "passed": 111.0,
+        "ticks": 19770.0,
+        "seconds": 7753.894491910934,
+        "trajectory_mean": 0.3796870831448335,
+        "achievable": 33.445435731528896,
+        "refit": 35.06936780803274,
+        "gain_vs_uniform": {
+          "mean": 0.12498200950259623,
+          "interval": [
+            0.06802439087450768,
+            0.18695200012555593
+          ]
+        }
+      },
+      "active": {
+        "calls": 57.0,
+        "passed": 43.0,
+        "ticks": 8996.0,
+        "seconds": 3496.705505847931,
+        "trajectory_mean": 0.26797135266336025,
+        "achievable": 30.61904870453495,
+        "refit": 32.18897388860473,
+        "gain_vs_uniform": {
+          "mean": 0.20137084807000016,
+          "interval": [
+            0.1109928877919195,
+            0.3094956247607287
+          ]
+        }
+      },
+      "all": {
+        "calls": 703.0,
+        "passed": 625.0,
+        "ticks": 97189.0,
+        "seconds": 38415.023753881454,
+        "trajectory_mean": 0.5008954009923582,
+        "achievable": 30.42808496576844,
+        "refit": null,
+        "gain_vs_uniform": {
+          "mean": 0.20653203019882474,
+          "interval": [
+            0.11805038276991416,
+            0.3126977210261165
+          ]
+        }
+      },
+      "none": {
+        "calls": 0.0,
+        "passed": 0.0,
+        "ticks": 0.0,
+        "seconds": 0.0,
+        "trajectory_mean": 0.0,
+        "achievable": 43.40815317193459,
+        "refit": null,
+        "gain_vs_uniform": {
+          "mean": -0.14428062402188205,
+          "interval": [
+            -0.19478522790429614,
+            -0.09777377284281438
+          ]
+        }
+      }
+    },
+    "screened": 68,
+    "cases": 37,
+    "histories": 703,
+    "sha256": {
+      "substitutions": "c6c7a753930a15f0b57c2da8d1740679ae4b62a0c0ee96b7add8b13fa4168348",
+      "matched": "52d8f8e3789998f94a1ad5239119fdd62cbea6a100a89213574c2b6a1593e330",
+      "budget": "4639b378094ec2caaafdbd037211e8db9a2e1ca67ff27a8375b13aa20a7febad"
+    },
+    "rounds": [
+      {
+        "index": 0,
+        "calls": 0,
+        "achieved": 46.002386241263494,
+        "optimistic_trial": 22.991572099706406
+      },
+      {
+        "index": 1,
+        "calls": 37,
+        "achieved": 35.99994273603832,
+        "optimistic_trial": 31.600464921232216
+      },
+      {
+        "index": 2,
+        "calls": 51,
+        "achieved": 32.40845911769283,
+        "optimistic_trial": 32.146288335543645
+      },
+      {
+        "index": 3,
+        "calls": 55,
+        "achieved": 32.332523087911966,
+        "optimistic_trial": 32.18897388860473
+      },
+      {
+        "index": 4,
+        "calls": 57,
+        "achieved": 32.18897388860473,
+        "optimistic_trial": 32.18897388860473
+      }
+    ],
+    "certificate": {
+      "lower_problem": "optimistic round 4",
+      "cost": 32.18897388860473,
+      "margin": 1.0749999999999999e-07,
+      "combinations": "786409748539491169642397481981444096000000000000",
+      "leaves": 3,
+      "proof_sha256": "dbc09b5ff83c9071846859be7cb9ac41e02304b53acb8b8140fab7895a48386a"
+    }
+  }
+}

@@ -24,3 +24,18 @@
 - `j_*` 是第二轮。`j_protected_rep` 复用同权重重新驾驶，`j_protected2` 和 `j_protected3` 则重新训练。`u_*` 预留给第三轮。首批快照未发布不完整的学生成绩。
 
 严格成功为官方成功、到达目标且没有接触。`fault` 统计以责任接触为终止原因的场景。日志段、驾驶记录和场景使用不同匿名编号，未发布原始定位信息、图像、轨迹或具体日期。哈希用于核对来源，不替代完整数据集。
+
+## 单步诊断补充
+
+这些文件对应[单步替换分析](../MECHANISM.md)。同一场景沿用自主评测表中的匿名编号。这里没有任何学生自主驾驶全场的分数。
+
+| 文件 | 观察单位与读法 |
+| --- | --- |
+| [substitutions.csv](substitutions.csv) | A 短名单和 C 完整库的 6,827 个单步检验。用库、场景、接管时刻、程序、替换时刻定位。`switch` 表示原轨迹该时刻确实换人，`nominal_goal` 为原轨迹无接触到达，`qualified` 是换入父策略一次后仍满足修正门槛，`goal` 是换入后无接触到达，`contact` 表示有接触。`remaining_ticks` 从替换决策算至结束 |
+| [matched_pairs.csv](matched_pairs.csv) | 满足记录、观测和计划一致要求的 701 对比较。`matched_set` 在库内有效，空组无配对。`split_tick` 表示后续专家身份第一次不同的时刻。`prefix_equal` 汇总两条名义轨迹和两条替换轨迹的分歧前核对。`both_reached` 要求四条轨迹都真正走到这个时刻。`clean` 还检查名义 DS 为 100、无接触到达、替换结果可评分且无回退。两个条件单独记录。`different_plan_at_split` 空值表示替换后未共同到达分歧点 |
+| [queries.csv](queries.csv) | 两轮短名单的 1,632 个可查询位置。每种方法的 0/1 表示是否询问。`round` 是实际自适应查询轮，空值未询问。`preview_loss` 是固定预览响应的该处残差平方，`total_loss` 是该候选含前缀的总残差。`continuation_sec` 为离线实测的该条续驶耗时，跨进程求和不等于墙钟时间 |
+| [query_cost.json](query_cost.json) | 每种策略的核对摘要。`achievable` 为固定响应下逐场选择的残差之和，`refit` 为共享参数重拟合后含保留项的实际代价。`optimistic_trial` 仅为试算。A 的证书使用事后全表，C 以第四轮后乐观全集为准 |
+| [student_history.csv](student_history.csv) | 第一轮 46 场、每场 3 个配对顺序。两种策略相对父模型的控制误差改善及同场入口替换后的合格率差。`paired_entry_pass_delta` 以比例为单位 |
+| [retention.csv](retention.csv) | 第一轮 221 个原成功场景，三种顺序下动作偏移平方的 J 减 L，正值表示 J 偏离更大 |
+
+`entry`、`tick` 和 `split_tick` 以 0.1 秒为一单位。程序代码见[算法说明](../ALGORITHM.md)。第三轮新增程序 `L20S50P` 表示 L 运行 20 tick、S 运行 50 tick、最后交给 P，`D20S45P` 同理。所有配对标记由仿真日志离线核验。公开摘要可复算分母、差异、暴露和查询计数，无法单独复验原始图像是否相等。

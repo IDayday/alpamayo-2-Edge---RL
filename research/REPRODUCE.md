@@ -6,12 +6,17 @@
 python -m pip install numpy scipy networkx torch
 python -m research.reference.report
 python -m research.reference.example
+python -m research.reference.interventions
+python -m research.reference.probes
 python -m unittest discover -s research/tests -v
 ```
 
 1. [report.py](reference/report.py) 加载逐场表，检查一场一行、日志与驾驶组配对、折间隔离，重算分数和区间。第一轮三个顺序的配对均值差应为 **+1.6231**，按驾驶记录重采样的区间约 **[+0.7569, +2.4731]**。
 2. [example.py](reference/example.py) 运行可枚举的四场合成问题。在所有专家都合格的前提下，L、T、P、B 各为 0.22222222，J 为 0.07407407。程序枚举比较最优值，另用[矩阵检验](reference/certificate.py)检查结果。这是理论反例，不含真实驾驶数据。
 3. [自动测试](tests/) 覆盖重拟合恒等式、混合正负边的图割提议、缺角组合、有限问题的认证与拒绝、控制器损失、梯度裁剪和配对结果。
+
+4. [interventions.py](reference/interventions.py) 从匿名行复算匹配、反转、逐场控制误差和固定响应下的预算对照。C 应得到 693 对、46 对官方成败差异、210 组四格对照。
+5. [probes.py](reference/probes.py) 枚举理论附录中 16 种结果表，两个选择都开放和只开放一项的极限确定性因子为 4 和 12/11。函数 `query(problem, blocks, ask)` 在小规模问题上精确枚举单步放松的可行解和乐观解。`blocks[b][j]` 给出分支 b 决策 j 覆盖的残差行，`ask(b,j)` 返回此次仿真是否合格。该接口保留所有未询问分支的零放松方案。
 
 ## 接入其他学生或自有分支库
 

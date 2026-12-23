@@ -4,7 +4,7 @@
 
 ## R1. Two kinds of simulation expense
 
-A cheap search can already certify many successful interventions by running privileged planners without rendering camera histories. A second expense is obtaining the conditioned student inputs on the continuation after the takeover. Which of these continuations must be acquired? A different expense, asking if the continuation survives a given student action, is treated in the note on counterfactual tests. Here we study only the former. The unit of acquisition is one whole continuation. An acquisition makes its entire training loss available. There is no teacher call at inference. Rendering, student encoding and the choice of supervision are distinct costs.
+A cheap search can already certify many successful interventions by running privileged planners without rendering camera histories. A second expense is obtaining the conditioned student inputs on the continuation after the takeover. Which of these continuations must be acquired? A different expense, asking if the continuation survives a given student action, is treated in the [note on counterfactual tests](PROBES.md). Here we study only the former. The unit of acquisition is one whole continuation. An acquisition makes its entire training loss available. There is no teacher call at inference. Rendering, student encoding and the choice of supervision are distinct costs.
 
 ## R2. Model and information
 
