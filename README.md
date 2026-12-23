@@ -10,7 +10,7 @@
 
 ## 研究进展 · 联合选择介入时刻和专家程序
 
-[研究首页](research/README.md) · [路线回顾](research/HISTORY.md) · [算法](research/ALGORITHM.md) · [理论推导](research/theory/CORE.md) · [实验结果](research/RESULTS.md) · [复核代码](research/REPRODUCE.md)
+[研究首页](research/README.md) · [路线回顾](research/HISTORY.md) · [算法](research/ALGORITHM.md) · [理论推导](research/theory/CORE.md) · [学生可学习性](research/LEARNABILITY.md) · [实验结果](research/RESULTS.md) · [复核代码](research/REPRODUCE.md)
 
 在 85 分版基础上，给每个失败场景保留多条成功闭环修正，联合选择同一学生能学的整条示范。第一轮三组配对训练的 NavSafe 平均 DS 为 **88.11**，逐场独立选择为 **86.49**。第二轮加入成功保留和梯度保护后，最佳单次 **89.89（238/280）**，相同权重重跑 **89.49**。均由原生 Edge 独立驾驶，训练与评测使用同一批场景。域外泛化另行报告。
 

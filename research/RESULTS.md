@@ -1,6 +1,6 @@
 # 关键实验与判断
 
-[研究首页](README.md) · [逐场数据](results/navsafe.csv) · [全部运行](results/runs.csv) · [复算代码](reference/report.py)
+[研究首页](README.md) · [逐场数据](results/navsafe.csv) · [全部运行](results/runs.csv) · [复算代码](reference/report.py) · [固定示范与逐场收益](LEARNABILITY.md)
 
 **首批快照截至 2026-12-23 03:28 UTC。** 后续数值验证只复核已冻结的选择目标。所有 NavSafe 分数为全量 280 场自主闭环 Driving Score，越高越好。没有外接专家、额外修正头或特权输入。主线在同一 280 场训练，所有全量结果属于同集学习。HUGSIM 单列。下文“严格成功”定义为官方成功、到达目标且无接触。
 

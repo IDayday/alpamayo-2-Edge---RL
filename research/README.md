@@ -14,6 +14,7 @@
 | 介入候选、专家接力、学生响应、选择算法和训练设置 | [方法与实现](ALGORITHM.md) · [机器可读配置](recipe.json) |
 | 实际闭环是否提升，消融是否支持解释 | [实验结果与限制](RESULTS.md) · [逐场结果](results/navsafe.csv) |
 | 逐场决策的最坏代价、时刻与协作如何产生互补 | [理论主文与证明](theory/CORE.md) |
+| 训练后重选示范会引入多少偏差，哪些场景无法同时受益 | [可学习性检验](LEARNABILITY.md) · [固定示范](theory/COMMITMENT.md) · [共同增益](theory/PARTICIPATION.md) · [初始代价](theory/OFFSETS.md) |
 | 同一动作为什么在不同的专家接力下有不同后果 | [逐帧检验与反例](MECHANISM.md) · [查询预算与证明](theory/PROBES.md) |
 | 如何检验联合修改的必要性、何时可以停止查询 | [数值验证与停止条件](theory/CERTIFICATES.md) · [渲染预算理论](theory/RENDER.md) |
 | 哪些代码可以直接运行，如何复核统计 | [复核说明](REPRODUCE.md) · [结果字典](results/README.md) |
@@ -39,6 +40,8 @@
 ```bash
 python -m research.reference.report
 python -m research.reference.interventions
+python -m research.reference.learning
+python -m research.reference.margins
 ```
 
 [选择器](reference/selector.py)、[命令监督和梯度保护](reference/supervision.py)、[小规模证书](reference/certificate.py) 和 [可枚举反例](reference/example.py) 为独立研究代码。便携选择器已经在内部三轮候选库与一次反馈重算中核对过，14 组共 539 次场景选择与原记录一致。[一致性记录](results/parity.json) 提供比较细节。这里未附第三方场景资产、模型权重、原图、内部任务系统或完整渲染缓存。仓库原有 [R-CSD](../README.md) 和 [RC102](../rc102/README.md) 训练入口保持不变。

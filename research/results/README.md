@@ -39,3 +39,15 @@
 | [retention.csv](retention.csv) | 第一轮 221 个原成功场景，三种顺序下动作偏移平方的 J 减 L，正值表示 J 偏离更大 |
 
 `entry`、`tick` 和 `split_tick` 以 0.1 秒为一单位。程序代码见[算法说明](../ALGORITHM.md)。第三轮新增程序 `L20S50P` 表示 L 运行 20 tick、S 运行 50 tick、最后交给 P，`D20S45P` 同理。所有配对标记由仿真日志离线核验。公开摘要可复算分母、差异、暴露和查询计数，无法单独复验原始图像是否相等。
+
+## 固定参考与共同增益
+
+[可学习性分析](../LEARNABILITY.md)使用第一轮 A 的 46 个可修正场景。下面的表单独计量控制误差与局部模型，未增加新的自主闭环分数。
+
+| 文件 | 定义 |
+| --- | --- |
+| [fixed_references.csv](fixed_references.csv) | 每行是一个场景、一个训练结果、一份参考示范。`rule` 标记实际训练规则，`reference` 标记比较对象，`order` 为每种规则的第几次训练抽样。`candidate` 与同一 A 场景的 [assignments.csv](assignments.csv) 对齐。`parent` 和 `student` 为同一参考上的加权 Huber 控制误差。两套规则在 31 场选中相同轨迹，仍保留两列对应的记录 |
+| [surrogate_gains.csv](surrogate_gains.csv) | 每个 `criterion` 和场景一行。`menu_floor` 是所有候选的最低初始代价，`scale` 是单场最大可能改善，`retention_share` 是分摊代价，`gain` 是已经扣除分摊代价的净增益。归一化增益为 `gain / scale`。每一套分配的总代价为所有场景 `menu_floor - gain` 之和 |
+| [learnability.json](learnability.json) | `tables` 记录原始与相对改善。按原始驾驶记录聚类重采样 20,000 次，使用多项式计数与固定种子 122328。`margins` 记录各场景固定分配后重新拟合的共同改善上下界，键为保留权重倍率，`expanded` 使用同一组对偶权重检查较大空间。负的数值上界给出冲突证据。正上界单独不能证明可行 |
+
+简化算例与逐场统计可通过 [margins.py](../reference/margins.py) 和 [learning.py](../reference/learning.py) 复核。匿名汇总保留输入摘要，原始矩阵、仿真输入和模型文件需本地重建。

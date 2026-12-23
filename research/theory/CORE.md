@@ -1,6 +1,6 @@
 # Successful corrections under shared, limited observations
 
-[Research overview](../README.md) · [Student and teacher training](../ALGORITHM.md) · [Numerical verification](CERTIFICATES.md)
+[Research overview](../README.md) · [Student and teacher training](../ALGORITHM.md) · [Numerical verification](CERTIFICATES.md) · [Reference choice](COMMITMENT.md)
 
 ## A question about supervision
 

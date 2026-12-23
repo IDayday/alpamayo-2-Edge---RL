@@ -1,7 +1,8 @@
 """Choose one intact successful branch per case under a shared student response.
 
 A row already includes the square root of its training weight. Each branch may
-have a different number of rows. No observation or teacher is used at test time.
+have a different number of rows. The autonomous student uses only native
+observations at test time.
 """
 
 from dataclasses import dataclass
