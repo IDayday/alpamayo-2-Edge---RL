@@ -5,8 +5,15 @@
 | 原始 Alpamayo 2 Edge | 65.89 | 142/280 | [原生评测](evaluate.py) |
 | R-CSD v40 | 80.80 | 203/280 | [R-CSD](#rcsd) · [配置](configs/default.json) |
 | **RC102 · 10,000 步** | **85.01** | **221/280** | [多专家示范与原动作头训练](rc102/README.md) · [配置](configs/rc102.json) |
+| u_either · 跨场景选轨 | **90.94** | **242/280** | [NavSafe 逐场记录](research/cross_domain/NavSafe_matched_280.csv) · [版本对比](research/cross_domain/NavSafe_three_versions.html) |
 
-训练与评测均使用 NavSafe 全量 280 场。表中是历史闭环实验成绩，衡量同集学习效果。两个训练版本评测时均由 Edge 从头独立驾驶。
+训练与评测均使用 NavSafe 全量 280 场。表中是历史闭环实验成绩，衡量同集学习效果。各训练版本评测时均由 Edge 从头独立驾驶。
+
+## HUGSIM 与 WorldEngine · 2026-12-24
+
+[结果与设置](research/cross_domain/README.md) · [33 组短训和两域长训配置](research/cross_domain/settings.json) · [离线 HTML 总览](research/cross_domain/CrossDomain90.html)
+
+两域分别从原始 Edge 训练，采用 NavSafe 90.94 版的示范选择方案。快照分开报告训练中的自主驾驶表现与历史独立测试成绩。本轮独立测试尚未完成。
 
 ## 研究进展 · 联合选择介入时刻和专家程序
 

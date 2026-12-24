@@ -1,0 +1,3284 @@
+{
+  "initial_edge_sha256": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+  "run_type": "interim",
+  "dataset_transfer": "from_original_edge_per_domain",
+  "optimizer": {
+    "name": "AdamW",
+    "master": "fp32",
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "clip_norm": 1.0,
+    "peak_lr": 8e-06,
+    "warmup_steps_per_round": 80,
+    "cosine_fraction": 0.3,
+    "end_lr_multiplier": 0.2,
+    "reset_optimizer_each_round": true
+  },
+  "student": {
+    "depth": 5,
+    "trainable": [
+      "expert.layers[-5:]",
+      "expert.norm",
+      "action_out_proj"
+    ],
+    "parameters": 35396098,
+    "vlm_frozen": true,
+    "denoising_probes_per_update": 4,
+    "world_size": 8,
+    "batch_per_rank": 2,
+    "global_batch": 16,
+    "repair_including_prefix": 10,
+    "retain": 6,
+    "seed_first_round": 1222240,
+    "increment_per_round": 1
+  },
+  "sampling": {
+    "prefix_probability_when_present": 0.12,
+    "first_decision_multiplier": 2.2,
+    "exponential_decay_seconds": 4.7,
+    "entry_before_end_s": [
+      6.0,
+      3.5,
+      1.8
+    ],
+    "include_episode_start": true,
+    "offsets_after_entry_s": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.5,
+      6.0,
+      8.0,
+      10.5
+    ],
+    "include_switch_neighbors": true,
+    "minimum_remaining_s": 1.5,
+    "also_include_old_end_minus_s": 1.5,
+    "retain_frames": [
+      "first",
+      "one_third",
+      "two_thirds",
+      "end_minus_2s"
+    ],
+    "include_previous_decision_when_present": true
+  },
+  "loss": {
+    "mode": "tracking",
+    "steering": 0.65,
+    "speed": 0.15,
+    "acceleration": 0.2,
+    "gradient_cap_weighted_quantile": 0.95,
+    "preserve": 1.0,
+    "repair_guard": {
+      "delta": 0.065,
+      "field": 0.065,
+      "reverse": 0.15
+    },
+    "retained": {
+      "field": 0.55,
+      "delta": 0.45,
+      "position": 0.05
+    }
+  },
+  "selection": {
+    "choice": "axisEither",
+    "constraint": "same entry OR same relative expert schedule as local choice",
+    "pilot_steps": 1000,
+    "order": [
+      "score_desc",
+      "dac_desc",
+      "contact_asc",
+      "original_first"
+    ]
+  },
+  "evaluation": {
+    "teacher": false,
+    "candidates": 1,
+    "postprocessor": false,
+    "hugsim": {
+      "heading_commit": "d558ea0928ddc751882aef526df268c398774625",
+      "driver_seed": 20261122,
+      "ilqr_limit_ms": 50,
+      "metric": "100 * mean(PDMS * RC)"
+    },
+    "world": {
+      "replan_ticks": 5,
+      "dt_s": 0.1,
+      "windows": 13,
+      "metric": "EPDMS",
+      "missing_lower": 0,
+      "missing_upper": 100
+    }
+  },
+  "domains": {
+    "world": {
+      "protocol": {
+        "dt_seconds": 0.5,
+        "retention": {
+          "valid": true,
+          "windows": 13,
+          "collision": false,
+          "epdms_lower_min": 0.75,
+          "all_windows_nc_gt": 0.999,
+          "all_windows_dac_gt": 0.999
+        },
+        "repair": {
+          "windows": 13,
+          "collision": false,
+          "epdms_lower_min": 0.8,
+          "history_comfort_mean_min": 0.8,
+          "remaining_decisions_min": 4,
+          "all_windows_nc_gt": 0.999,
+          "all_windows_dac_gt": 0.999
+        },
+        "speed": "norm(xy[i] - xy[i-1]) / 0.1 for i=0..4 from origin",
+        "projection": "both sides with integer ticks"
+      },
+      "steps_by_round": [
+        6000,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700,
+        3700
+      ],
+      "scenes_per_round": [
+        150,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243,
+        242,
+        243
+      ],
+      "winner": "x_w4s",
+      "recipe": {
+        "speed": "timed",
+        "weights": "lateral",
+        "target": "plan",
+        "geometry": "projected",
+        "teacher": "all",
+        "controller": "corrected_both",
+        "programs": [
+          "C",
+          "A",
+          "S",
+          "P",
+          "SC",
+          "DC",
+          "LC",
+          "RC",
+          "AC",
+          "CS",
+          "W4",
+          "W4J"
+        ]
+      },
+      "pilots": {
+        "original": {
+          "config": {
+            "arm": "original",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18604014813899994,
+            "draws": {
+              "repair": 9966,
+              "retain": 6000,
+              "prefix": 34
+            },
+            "unique": 892,
+            "solution": "1583af409ada0f5287ddb68bffca3efa0ae5d9b823c7ed821606e1602233d10a",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "original",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "5c2a8f21a1121536a208df3e5aded39dc630aaaa070f24e9696d6da01bc577ac",
+          "model_sha256": "a93de9a0cb698b8fc2109be629a641a84d7a18ea010cbe8d82b6c258e745b85f",
+          "score": 48.429989750214354
+        },
+        "timed": {
+          "config": {
+            "arm": "timed",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1330735981464386,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 893,
+            "solution": "5b5c6f7a62b7551c13d6d582a23d8b3a712d0dda33b6bb779c3d7ea895c6ce3d",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "55cda25efd5dd5048b87a6018e3df917ecae6d441e282ae1a407b225189de8af",
+          "model_sha256": "c0c485665034bb4ef2a8a2c0f3da428926c2087b13399a53bdd3c19106d0a329",
+          "score": 49.4560273492881
+        },
+        "dual": {
+          "config": {
+            "arm": "dual",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1464649885892868,
+            "draws": {
+              "repair": 9984,
+              "retain": 6000,
+              "prefix": 16
+            },
+            "unique": 889,
+            "solution": "6d4770975556e95af32b230cc5da68993fe62cc5be704a837d47b69c8a99d584",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "dual",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "361a0b0ee10646239b7ca8ab186a6404be94efe84fe9ccca7514e3850f8a3d40",
+          "model_sha256": "dda6878f34e2c9cab9af983f184f72254253a125b241f46abc98e1d5acf9ec81",
+          "score": 49.26337383129678
+        },
+        "lateral": {
+          "config": {
+            "arm": "lateral",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.17218810319900513,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 893,
+            "solution": "da4b8864f9bb73e5ed6b53fec2ec6ca74d0bab7f78be73091590e80469bf949a",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "2090b7bd8b277bcad4459581a178738882bc9bdeefb3b646ce634cec12000759",
+          "model_sha256": "8ae5709b75d8d57f3dc1d45c9761db29ace030635b06a6435250546f44277e4a",
+          "score": 51.119375029902876
+        },
+        "measured": {
+          "config": {
+            "arm": "measured",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.13997115194797516,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 889,
+            "solution": "685c3c75bcbd408085637f7e750a263d25185620e8b25fda12d7b357a76dcbcd",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "navsafe",
+              "target": "measured",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "63e35a4e22bcbf55bbe6d704e59ca62838ebf24a21580385c1a998663111177b",
+          "model_sha256": "d0f4140d3530f0eb26007ae3c4ea55017d19ba67993abefeeb069980fb2751b6",
+          "score": 41.650841601275964
+        },
+        "geometry": {
+          "config": {
+            "arm": "geometry",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.10399997234344482,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 895,
+            "solution": "bf04fdd6cc4d8500eb4b6789c99a902bdae330f6469a529f9374fd605d86bc19",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "executed_view"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "d1a0f763b4d41d8c3ffbbbe4356f7df4d8ecde5f79348c8ba0d2231209dbb1b9",
+          "model_sha256": "d2209661e464d1e96545f5d46a44f3b5f26421427aef7f87c9b302a651ccf6cb",
+          "score": 37.41823034208435
+        },
+        "x_proj": {
+          "config": {
+            "arm": "x_proj",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1808018535375595,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 895,
+            "solution": "469b721367066d5e7d4534929e50e787b513b93b8779e51f02ae26f3ccf76074",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "f6415b950d7262c4d2450af52d7ee469a51ac66fa9a0c0f43a60069d7ed4864f",
+          "model_sha256": "3eeb635b6c780311d8c6a504894ce2c997d847e81c5abfd248e1ad1e2ac11dd9",
+          "score": 53.31297407716545
+        },
+        "x_inverse": {
+          "config": {
+            "arm": "x_inverse",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.3434588313102722,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 891,
+            "solution": "001444d154a5cb44c7d0f79b1b6aa6b013b2b49315593edf83f078376d416a7a",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "measured",
+              "geometry": "first_five",
+              "controller": "inverse",
+              "teacher": "all"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "402935560e1737d91d765a26c8155e6a4bf6316daf3a131170c02fe8fae15822",
+          "model_sha256": "a0878fee68f18a32fba41a55544f4b2be420031eac0d3ece850a7cab664ac6d2",
+          "score": 48.9871479828926
+        },
+        "x_clock": {
+          "config": {
+            "arm": "x_clock",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.17215707898139954,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 893,
+            "solution": "f25c6cf90eccf59e4763837582f9a3dad48f0a4bef34b05a88afcce3bd111a91",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64",
+              "teacher": "all",
+              "controller": "corrected_target"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "612ffc96222b1e56f81997cba30590ea8d19d310e8ba9ca8aa46efe6aa648791",
+          "model_sha256": "9d55f3b82f220e481af4ca14d035a72259d5be08b60708d59ba499f7ade9b52a",
+          "score": 49.82041888350359
+        },
+        "x_matched": {
+          "config": {
+            "arm": "x_matched",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1806371659040451,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 895,
+            "solution": "3c198b4d9ca2cb735c829c7c79d040cc219cd688b0c777afe7bee7fbcda6efd5",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "b6edd68207adb660429952af72f791232c93337adda6149050d15fc2e668986a",
+          "model_sha256": "612d0c4231203517729ea14cc48f4b00841f9279c4663fa5fe6b742963d1f44f",
+          "score": 53.42886878647685
+        },
+        "x_aug": {
+          "config": {
+            "arm": "x_aug",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18500834703445435,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 1311,
+            "solution": "1234bd51515f11baf29ba00e68332f99fc434094059968def05d77797f38f948",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "J",
+                "K",
+                "M",
+                "N",
+                "MJ",
+                "JM",
+                "SJ"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "2ca48fccba003498ef5cce86441ce8c423626ff2278b02d5433c79828faee96b",
+          "model_sha256": "652c8e485de62c5055e960ecdcf828ffcedbe34ecae1a4cfae4fdc4d1e959631",
+          "score": 50.90664848640516
+        },
+        "x_smooth": {
+          "config": {
+            "arm": "x_smooth",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18196697533130646,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 1263,
+            "solution": "9c3793702ad7d1125282aab1494260eff2b88b50906daaab5a8f51d16d5a2050",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "J",
+                "K"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "26a5771c8410462e4ad8662b408fb52fbb913a1558281b5e0ab3a419ee802e1f",
+          "model_sha256": "afd0ccb7ee0dc342c28fbc0e541e6c1db43f87c863c5a7ad7c062fb6e2cb350c",
+          "score": 50.939855423544955
+        },
+        "x_pdm": {
+          "config": {
+            "arm": "x_pdm",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18673601746559143,
+            "draws": {
+              "repair": 9980,
+              "retain": 6000,
+              "prefix": 20
+            },
+            "unique": 1214,
+            "solution": "5e1b969f2592b0c2ce03d3bac561506dc19e36109f5e80e79ee9e8649ba7e6d6",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "M",
+                "N",
+                "MJ",
+                "JM"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "8aac8b6b7daa253860678503cab8c404318c0bb297f234b33e0ebf2989885a69",
+          "model_sha256": "a3cefbce7a1f6c6115ce2e29caf7c77bb1f75fe7d9b27b61efd0282a8d9616dc",
+          "score": 51.31585789273901
+        },
+        "x_drive": {
+          "config": {
+            "arm": "x_drive",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18332603573799133,
+            "draws": {
+              "repair": 9918,
+              "retain": 6000,
+              "prefix": 82
+            },
+            "unique": 1101,
+            "solution": "ad43345d61e198496832d7bf864327b3e3be14a99a1f4c2e56d2d8694fce9341",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "D24",
+                "D38"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "16549fc366a2a98894e77383f2d33b35a61948f638e66a2cf68697ea59b218e5",
+          "model_sha256": "57eefb0011d2310067ee335cd624e4fb2a945165ba0b42a1be19ab6858f10038",
+          "score": 56.23656945168043
+        },
+        "x_w4s": {
+          "config": {
+            "arm": "x_w4s",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18297640979290009,
+            "draws": {
+              "repair": 9902,
+              "retain": 6000,
+              "prefix": 98
+            },
+            "unique": 1105,
+            "solution": "94b665ba95062ea0a90122ac626a6c158be25be0bc7ed2c4a86d3f5da2877cb7",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "91fc85dcbefd9db261904aba978f9b5cab8bea0fcc63ea289e999aa0ac02f7f5",
+          "model_sha256": "49e803a98031e14f10e6d5f46a93bafc9d5c5809e775f1a63149d52644b709a8",
+          "score": 57.74282574169277
+        },
+        "x_mix": {
+          "config": {
+            "arm": "x_mix",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18410451710224152,
+            "draws": {
+              "repair": 9929,
+              "retain": 6000,
+              "prefix": 71
+            },
+            "unique": 1193,
+            "solution": "1fb6f769321ff2db4c10563f1d996f1b3954497decbb5703b7554e3a35656317",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "D24",
+                "D38",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "3c565e69694450f0eb86ad789262eb5ae2f9ab0b332d177b113ff26e0caab5fa",
+          "model_sha256": "0bcf8105b6a285cafea927fc6ee5d75f4b9517e17167a77e994ccf98ff79b085",
+          "score": 57.34238800206494
+        },
+        "x_single": {
+          "config": {
+            "arm": "x_single",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.16150374710559845,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 864,
+            "solution": "6a1a0718647f9860cd1848db0b62bf1ab38d79a891b6733955862b634a481a5a",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64",
+              "controller": "as_is",
+              "teacher": "single"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": false,
+          "evaluation_sha256": "6c681a3d782d7631f752a42206f1a0502f4929190056d37dc7f67c43d13e70b8",
+          "model_sha256": "35ba7c92fdb05f76084cad9fd451268926cf7f733474d4f2effac2fb6ca8e6be",
+          "score": 51.635369677216474
+        },
+        "x_start": {
+          "config": {
+            "arm": "x_start",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.17240239679813385,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 893,
+            "solution": "9d5fa15dabf6435a35b182915ca4f310b19fbaedaa8e955202e0f2ad90f167a1",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64",
+              "controller": "as_is",
+              "teacher": "start"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": false,
+          "evaluation_sha256": "1a06e8075b6a0655dab6a97cf15f502b686b93d80d7b6914690492bb39a89510",
+          "model_sha256": "fe873f27ee0f9070f17f7776114f8f708ea140bd6c4913ce9e39255c4bd085ae",
+          "score": 50.3754660595741
+        }
+      },
+      "completed": [
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 6000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1800,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.18297640979290009,
+            "draws": {
+              "repair": 59422,
+              "retain": 36000,
+              "prefix": 578
+            },
+            "unique": 1126,
+            "solution": "6b3d795fce770eda01a13d7d50f7f049273668fc58fa0787b982ad15b6ec3d00",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.010712994262576103,
+              "0.25": 0.02430655248463154,
+              "0.5": 0.06108491122722626,
+              "0.75": 0.12804602086544037,
+              "0.9": 0.16566802561283112,
+              "0.95": 0.18297640979290009,
+              "0.99": 0.20491085946559906,
+              "1.0": 2.570711851119995
+            },
+            "samples": 5949,
+            "cap": 0.18297640979290009
+          },
+          "selection": {
+            "count": 105,
+            "changed": 26,
+            "available": 611,
+            "support": 541,
+            "objective": {
+              "local": 15.340939774153515,
+              "joint": 15.187013675416182,
+              "axisTime": 15.308720951304906,
+              "axisTeam": 15.228592863512038,
+              "axisEither": 15.196834397262851
+            }
+          },
+          "release": "9c5de3cf4885c851d2b883a0d5038f31001c6674dbdc4fb348045cdbb71efaae"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "9c5de3cf4885c851d2b883a0d5038f31001c6674dbdc4fb348045cdbb71efaae",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222241,
+            "world": 8,
+            "steps": 3700,
+            "round": 2,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1110,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1643926501274109,
+            "draws": {
+              "repair": 36641,
+              "retain": 22200,
+              "prefix": 359
+            },
+            "unique": 1527,
+            "solution": "65f8b98943615bec5d0fdc781ae53655fa4f94f50063e561b5bb1863aed8448c",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.007580503821372986,
+              "0.25": 0.015605050139129162,
+              "0.5": 0.03296098858118057,
+              "0.75": 0.0747554823756218,
+              "0.9": 0.1309666484594345,
+              "0.95": 0.1643926501274109,
+              "0.99": 0.19189615547657013,
+              "1.0": 5.077121734619141
+            },
+            "samples": 6848,
+            "cap": 0.1643926501274109
+          },
+          "selection": {
+            "count": 104,
+            "changed": 17,
+            "available": 717,
+            "support": 589,
+            "objective": {
+              "local": 9.719339454176744,
+              "joint": 9.577475758993643,
+              "axisTime": 9.650118203731875,
+              "axisTeam": 9.64294170087145,
+              "axisEither": 9.577475758993643
+            }
+          },
+          "release": "6a4892227527126b58ca5a51997e402d0461c8b7b18d751bf93a0e65d837fd01"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "6a4892227527126b58ca5a51997e402d0461c8b7b18d751bf93a0e65d837fd01",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222242,
+            "world": 8,
+            "steps": 3700,
+            "round": 3,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1110,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.161399707198143,
+            "draws": {
+              "repair": 35850,
+              "retain": 22200,
+              "prefix": 1150
+            },
+            "unique": 1520,
+            "solution": "68ea36a9a0b6cc7606083df71397975963d4c3f2fc4e5e2ebb8b81eea7f4fa0e",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.007949930615723133,
+              "0.25": 0.01642734371125698,
+              "0.5": 0.03335731849074364,
+              "0.75": 0.0711979940533638,
+              "0.9": 0.13211983442306519,
+              "0.95": 0.161399707198143,
+              "0.99": 0.20021191239356995,
+              "1.0": 1.8525440692901611
+            },
+            "samples": 6605,
+            "cap": 0.161399707198143
+          },
+          "selection": {
+            "count": 106,
+            "changed": 11,
+            "available": 705,
+            "support": 515,
+            "objective": {
+              "local": 13.123597803906474,
+              "joint": 12.780770874679247,
+              "axisTime": 12.93307508244824,
+              "axisTeam": 13.049315238223343,
+              "axisEither": 12.85065231439398
+            }
+          },
+          "release": "f624aafae55f7723807322e3a347e9bbf2fe91ec246e99a98df27b28d3b26647"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "f624aafae55f7723807322e3a347e9bbf2fe91ec246e99a98df27b28d3b26647",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222243,
+            "world": 8,
+            "steps": 3700,
+            "round": 4,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1110,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1588970571756363,
+            "draws": {
+              "repair": 36206,
+              "retain": 22200,
+              "prefix": 794
+            },
+            "unique": 1362,
+            "solution": "d96dff8cc6a18250b349806b048963a1176ee63f4680899cadb080975b3ff12d",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.006412021350115538,
+              "0.25": 0.012351314537227154,
+              "0.5": 0.02963615581393242,
+              "0.75": 0.06123409792780876,
+              "0.9": 0.12396848946809769,
+              "0.95": 0.1588970571756363,
+              "0.99": 0.20201902091503143,
+              "1.0": 6.384912014007568
+            },
+            "samples": 4951,
+            "cap": 0.1588970571756363
+          },
+          "selection": {
+            "count": 81,
+            "changed": 16,
+            "available": 517,
+            "support": 429,
+            "objective": {
+              "local": 9.54739535253067,
+              "joint": 9.37768466965574,
+              "axisTime": 9.54739535253067,
+              "axisTeam": 9.381455838804117,
+              "axisEither": 9.381455838804117
+            }
+          },
+          "release": "317e4c766e4aecafa5c12b87ba888a4db74874fdfa63964be5428ec0a3890f49"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "317e4c766e4aecafa5c12b87ba888a4db74874fdfa63964be5428ec0a3890f49",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222244,
+            "world": 8,
+            "steps": 3700,
+            "round": 5,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1110,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.14342235028743744,
+            "draws": {
+              "repair": 36062,
+              "retain": 22200,
+              "prefix": 938
+            },
+            "unique": 1470,
+            "solution": "289b418fd7ce4100316b396faebf2ed23517914eab5b4923458949e6bf530965",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.00683724507689476,
+              "0.25": 0.013900160789489746,
+              "0.5": 0.027322612702846527,
+              "0.75": 0.05823901668190956,
+              "0.9": 0.11219336092472076,
+              "0.95": 0.14342235028743744,
+              "0.99": 0.18424418568611145,
+              "1.0": 1.9552174806594849
+            },
+            "samples": 6326,
+            "cap": 0.14342235028743744
+          },
+          "selection": {
+            "count": 99,
+            "changed": 16,
+            "available": 667,
+            "support": 524,
+            "objective": {
+              "local": 5.372320692602767,
+              "joint": 5.171426974452445,
+              "axisTime": 5.243312408977877,
+              "axisTeam": 5.302728232204553,
+              "axisEither": 5.172671499728094
+            }
+          },
+          "release": "cde7b50e09f113ffdce23a51d1b921dd535063d8566edbf37746d490dd3835a4"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "cde7b50e09f113ffdce23a51d1b921dd535063d8566edbf37746d490dd3835a4",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222245,
+            "world": 8,
+            "steps": 3700,
+            "round": 6,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1110,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1540616899728775,
+            "draws": {
+              "repair": 36360,
+              "retain": 22200,
+              "prefix": 640
+            },
+            "unique": 1360,
+            "solution": "fb63966830d2c810861e2d63dee9acdfd55474f109ce4e3c5a5c28f393c50087",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.007455389015376568,
+              "0.25": 0.014167891815304756,
+              "0.5": 0.02915566973388195,
+              "0.75": 0.06389443576335907,
+              "0.9": 0.11907951533794403,
+              "0.95": 0.1540616899728775,
+              "0.99": 0.1970338523387909,
+              "1.0": 4.029224872589111
+            },
+            "samples": 4791,
+            "cap": 0.1540616899728775
+          },
+          "selection": {
+            "count": 77,
+            "changed": 23,
+            "available": 504,
+            "support": 411,
+            "objective": {
+              "local": 8.457435930038285,
+              "joint": 8.347518685943971,
+              "axisTime": 8.437560626236708,
+              "axisTeam": 8.36993375590797,
+              "axisEither": 8.349975393847636
+            }
+          },
+          "release": "ee2e84c8457cbd4334c598daf2b93bcf8b5160a987638ea10914cd8811d64c55"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "world",
+            "initial": "ee2e84c8457cbd4334c598daf2b93bcf8b5160a987638ea10914cd8811d64c55",
+            "roster": "2ec08f0f08d7e9c6beb5eb89918aff9a67a2aeff697e15ada7ab6bf489d37fec",
+            "batch": 16,
+            "seed": 1222246,
+            "world": 8,
+            "steps": 3700,
+            "round": 7,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1110,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.14421714842319489,
+            "draws": {
+              "repair": 35761,
+              "retain": 22200,
+              "prefix": 1239
+            },
+            "unique": 1293,
+            "solution": "a0241f08a1c345d51741945a2fa737426d180247487bfbbf335def6d5690120f",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "teacher": "all",
+              "controller": "corrected_both",
+              "programs": [
+                "C",
+                "A",
+                "S",
+                "P",
+                "SC",
+                "DC",
+                "LC",
+                "RC",
+                "AC",
+                "CS",
+                "W4",
+                "W4J"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.006418879609555006,
+              "0.25": 0.013251236639916897,
+              "0.5": 0.027379535138607025,
+              "0.75": 0.052196912467479706,
+              "0.9": 0.10881143063306808,
+              "0.95": 0.14421714842319489,
+              "0.99": 0.21566961705684662,
+              "1.0": 3.836880683898926
+            },
+            "samples": 4601,
+            "cap": 0.14421714842319489
+          },
+          "selection": {
+            "count": 70,
+            "changed": 12,
+            "available": 510,
+            "support": 370,
+            "objective": {
+              "local": 8.530796300430376,
+              "joint": 8.382373155115925,
+              "axisTime": 8.515623007699663,
+              "axisTeam": 8.403733223623604,
+              "axisEither": 8.387470173607497
+            }
+          },
+          "release": "ba8d99bb835bff44f011717a938fa7e9790a2b93ba150d1ca48813a387da0eec"
+        }
+      ],
+      "relative_schedule_in_decision_steps": {
+        "C": [
+          [
+            0,
+            "C"
+          ]
+        ],
+        "A": [
+          [
+            0,
+            "A"
+          ]
+        ],
+        "S": [
+          [
+            0,
+            "S"
+          ]
+        ],
+        "P": [
+          [
+            0,
+            "P"
+          ]
+        ],
+        "SC": [
+          [
+            0,
+            "S"
+          ],
+          [
+            6,
+            "C"
+          ]
+        ],
+        "DC": [
+          [
+            0,
+            "D"
+          ],
+          [
+            6,
+            "C"
+          ]
+        ],
+        "LC": [
+          [
+            0,
+            "L"
+          ],
+          [
+            5,
+            "C"
+          ]
+        ],
+        "RC": [
+          [
+            0,
+            "R"
+          ],
+          [
+            5,
+            "C"
+          ]
+        ],
+        "AC": [
+          [
+            0,
+            "A"
+          ],
+          [
+            4,
+            "C"
+          ]
+        ],
+        "CS": [
+          [
+            0,
+            "C"
+          ],
+          [
+            6,
+            "S"
+          ]
+        ],
+        "W4": [
+          [
+            0,
+            "W4"
+          ]
+        ],
+        "W4J": [
+          [
+            0,
+            "W4J"
+          ]
+        ]
+      },
+      "first_round_source_program_count": 21,
+      "first_round_filtered_to_recipe": true,
+      "status_at_snapshot": "running",
+      "last_verified_steps": 28200,
+      "last_scored_training_checkpoint": 24500,
+      "final_evaluation_complete": false
+    },
+    "hugsim": {
+      "protocol": {
+        "dt_seconds": 0.25,
+        "retention": {
+          "rc_min": 0.99999999,
+          "collision": false,
+          "hdscore_min": 0.8
+        },
+        "repair": {
+          "min_steps": 8,
+          "rc_min": 0.99999999,
+          "hdscore_min": 0.8,
+          "c_min": 0.8,
+          "nc_min": 0.85,
+          "dac_min": 0.84
+        },
+        "speed": "norm(xy[4]) / 0.5 repeated five times",
+        "projection": "both sides",
+        "solver": "native iLQR, 50ms"
+      },
+      "steps_by_round": [
+        6000,
+        8500,
+        8500,
+        8500,
+        8500
+      ],
+      "scenes_per_round": [
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "winner": "x_hcombined",
+      "recipe": {
+        "speed": "timed",
+        "weights": "lateral",
+        "target": "plan",
+        "geometry": "projected",
+        "controller": "projected",
+        "teacher": "all",
+        "programs": [
+          "C",
+          "D",
+          "F",
+          "S",
+          "FC",
+          "YC",
+          "DC",
+          "LC",
+          "RC",
+          "lF",
+          "rF",
+          "SC",
+          "AC",
+          "BC",
+          "CAC",
+          "CBC",
+          "QF",
+          "ZF",
+          "LBC",
+          "RAC",
+          "lZC",
+          "rQC",
+          "G",
+          "V",
+          "U",
+          "GC",
+          "YG",
+          "SV",
+          "W4"
+        ]
+      },
+      "pilots": {
+        "original": {
+          "config": {
+            "arm": "original",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.20662814378738403,
+            "draws": {
+              "repair": 9308,
+              "retain": 6000,
+              "prefix": 692
+            },
+            "unique": 1010,
+            "solution": "7fb9a6370326dda06c6475aa49c2626c0e01ee29b9dab693c56fd040bc1b22cf",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "original",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "80cbcfbf182fdc99be0edb7da9387ce4778fcd04a5c2454f03661b95e9ac59a8",
+          "model_sha256": "b774050379c5329c2eb69d3157213ea26aede95193032e133eea907a4ddb76dd",
+          "score": 52.41749522663377
+        },
+        "timed": {
+          "config": {
+            "arm": "timed",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.15537980198860168,
+            "draws": {
+              "repair": 9371,
+              "retain": 6000,
+              "prefix": 629
+            },
+            "unique": 1007,
+            "solution": "8ba4a091f99452df3990e46c9a38d03f4ef64be6d4934a7364f5d980bbaeac61",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "c509e64a6d468a3b3fe8bdb745f44a02c1e3d51612d554f05bad9843dc75bd99",
+          "model_sha256": "f501b4e9f361b27d089effacf81751370704a999dd5f811db091b51ade16b3e7",
+          "score": 52.84262625949903
+        },
+        "dual": {
+          "config": {
+            "arm": "dual",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1666683703660965,
+            "draws": {
+              "repair": 9390,
+              "retain": 6000,
+              "prefix": 610
+            },
+            "unique": 1019,
+            "solution": "82838f6074ab555c6ca9db548cd048b1f6fd7021650e2afecfb8f1bc278ea5b9",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "dual",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "5f39d5eab13966cd13ec84077b9c4df6a842e393543c0f09f2ff4531c35ca3be",
+          "model_sha256": "7b30ba4b4249d0db5d90af13fb0f72ddb047773cc488d4884aef3621b021de23",
+          "score": 51.675983526712
+        },
+        "lateral": {
+          "config": {
+            "arm": "lateral",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.2002975344657898,
+            "draws": {
+              "repair": 9391,
+              "retain": 6000,
+              "prefix": 609
+            },
+            "unique": 1010,
+            "solution": "2ef179c20665b7702e6901ba55ffda6b2e62554b17d333719c9db860f9c58b62",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "ae6b70258e72983b4937b03a5e13c22945152d40fa05db110695629505717cee",
+          "model_sha256": "c419fcf3035cf8020bd1731abf8d7a0fe1ec3e56923018065081605df3457704",
+          "score": 54.171942976058574
+        },
+        "measured": {
+          "config": {
+            "arm": "measured",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.14788749814033508,
+            "draws": {
+              "repair": 9161,
+              "retain": 6000,
+              "prefix": 839
+            },
+            "unique": 1001,
+            "solution": "53a28334dbdb61d2b417d2057db74b779955d53b6e3ef8cb32dd4524251e59c7",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "navsafe",
+              "target": "measured",
+              "geometry": "native64"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "46ca7793eca83f5fd9dabfdad6a3dcef59f12f73fc96a796c624b42cc2e97e3f",
+          "model_sha256": "3144950f645434212870ccd769cb8abbd17cc55a88e9a47f729a476f8199b083",
+          "score": 52.7025920969164
+        },
+        "geometry": {
+          "config": {
+            "arm": "geometry",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.12115529179573059,
+            "draws": {
+              "repair": 9353,
+              "retain": 6000,
+              "prefix": 647
+            },
+            "unique": 1012,
+            "solution": "f2a5ca1b3043370bc34712b127c9d0df2e5add472fde17e12db6a1af4f5ee359",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "navsafe",
+              "target": "plan",
+              "geometry": "executed_view"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "96571552778151e236583a2496739dcde4470613ff925cc70077a6f557610465",
+          "model_sha256": "fec42abde100edc823192828b2dcfad8b44c0516ca1cbc5a63e5562c6f2bdab7",
+          "score": 53.635648696123425
+        },
+        "x_proj": {
+          "config": {
+            "arm": "x_proj",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.2078622281551361,
+            "draws": {
+              "repair": 9412,
+              "retain": 6000,
+              "prefix": 588
+            },
+            "unique": 1013,
+            "solution": "2b9c52fe029f1575be39d0d29f8e72f9b73c63fef735cce88b5366320d4b8cb6",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "cbba7e2da46515f8420214b5c3e226c75bdfaf3d5a38286ff77b19e3e20bfddf",
+          "model_sha256": "dfbfeb930dc725229714be40ead3f98cdea7d1d2ff49939625ad49d8bedd6280",
+          "score": 55.040623471845116
+        },
+        "x_ilqr": {
+          "config": {
+            "arm": "x_ilqr",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.2554852366447449,
+            "draws": {
+              "repair": 9274,
+              "retain": 6000,
+              "prefix": 726
+            },
+            "unique": 999,
+            "solution": "986836c338a1d0bf86557b2d62b13b4aa5e9a46eda68165b0fcc6a48b55d4979",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "d558ea09_local_first_rate",
+              "controller": "ilqr",
+              "teacher": "all"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "3e86d1b7981910c0a4af8eafb3dff1a40bc0e7e6cd6d985fff1bde582f0ed34e",
+          "model_sha256": "f0f481d48ffb32613c8c90678a2fb3d061dd5c74dc67af323f3b388378a2c8b2",
+          "score": 54.09046596959934
+        },
+        "x_aug": {
+          "config": {
+            "arm": "x_aug",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.20188559591770172,
+            "draws": {
+              "repair": 9441,
+              "retain": 6000,
+              "prefix": 559
+            },
+            "unique": 1099,
+            "solution": "44f73c00e88f6d6b79291869095f60b3b9e58ffe0c28d6eb0ec8d1437769166d",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "G",
+                "V",
+                "U",
+                "GC",
+                "YG",
+                "SV",
+                "FPDE",
+                "FPDB"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "d6079a2ab96e34df0ab79679dc56319388738a5c600cfe02484a9052cb911163",
+          "model_sha256": "22aec1bf86bfa2e4c8c14da61404c082285daf8dfbb03fde3456077b4e98e43b",
+          "score": 55.515129997926195
+        },
+        "x_ground": {
+          "config": {
+            "arm": "x_ground",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.20563539862632751,
+            "draws": {
+              "repair": 9312,
+              "retain": 6000,
+              "prefix": 688
+            },
+            "unique": 1099,
+            "solution": "0f8448261503b72ab5d605f1971d38e9243d885a533867d80d6c6db25fa2d403",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "G",
+                "V",
+                "U",
+                "GC",
+                "YG",
+                "SV"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "0513d52d1dd515216eb5bd86cad6f252c65d121433920a779880735476a8164b",
+          "model_sha256": "999724c5790f7a46c0491ad91d58649e35230f1070ffa828b9c492aea810b258",
+          "score": 55.727112839837986
+        },
+        "x_fpd": {
+          "config": {
+            "arm": "x_fpd",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.20375598967075348,
+            "draws": {
+              "repair": 9519,
+              "retain": 6000,
+              "prefix": 481
+            },
+            "unique": 1024,
+            "solution": "ca09baf19e9b5740e1acb0f9c8faa08b4784a66102e9da7edf90009e88d4b595",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "FPDE",
+                "FPDB"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "fead5aa3daecdcf3d03f4a1a4af465e141b2e2297f8f94e08260b750da88ab05",
+          "model_sha256": "084c627ae792a24c5250368463712e6451a9817afefa377075c6c6563c0851f8",
+          "score": 52.86267163401024
+        },
+        "x_hworld": {
+          "config": {
+            "arm": "x_hworld",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.2063238024711609,
+            "draws": {
+              "repair": 9451,
+              "retain": 6000,
+              "prefix": 549
+            },
+            "unique": 1029,
+            "solution": "c089e77ed625856c6f00816cced4ebef0636e1055d45948efddcda11010c2442",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "W4"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "50c090d6800796ef5413c3f711fdb8f8612b805d841104cdaa9bcca5ec5c01e4",
+          "model_sha256": "ba785081b05cb09074fe6a3214530692f35c6dbb6d8cb8efc73be4fc66ca1411",
+          "score": 53.82879987488506
+        },
+        "x_hcombined": {
+          "config": {
+            "arm": "x_hcombined",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.20386628806591034,
+            "draws": {
+              "repair": 9390,
+              "retain": 6000,
+              "prefix": 610
+            },
+            "unique": 1104,
+            "solution": "6f0cd8abd947896559f1cd81c2e7a7186a54a30137b83b79baec8582cabca435",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "G",
+                "V",
+                "U",
+                "GC",
+                "YG",
+                "SV",
+                "W4"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": true,
+          "evaluation_sha256": "6b2811bdb0452706672172637853f84bd4c7b3f856a76750b7a09306f3546a14",
+          "model_sha256": "66ea7c7dd4a86be294c44204f67935af832a2d29362622d68a254459e35289af",
+          "score": 58.16927303341997
+        },
+        "x_single": {
+          "config": {
+            "arm": "x_single",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.17406116425991058,
+            "draws": {
+              "repair": 9330,
+              "retain": 6000,
+              "prefix": 670
+            },
+            "unique": 669,
+            "solution": "97b3ab77e364cf6f09f5205ff2939588b7f9c56e1e77f1e20ef8741e67dfbbf9",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64",
+              "controller": "as_is",
+              "teacher": "single"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": false,
+          "evaluation_sha256": "0bffbddb83e5254fdf5e416164c1dfe26844aeac0399a88c961d358e6e5ace52",
+          "model_sha256": "cfdbe7fafab9d0986d43aa8dd2a1a08e0ab1ebce4b6ea8ace4681c4cd3450a88",
+          "score": 52.34558696352172
+        },
+        "x_start": {
+          "config": {
+            "arm": "x_start",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 1000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 300,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.1912502944469452,
+            "draws": {
+              "repair": 10000,
+              "retain": 6000
+            },
+            "unique": 908,
+            "solution": "a258ccf52ce367ee43322a7643870630cfdfbf25685c7ede27949884c5eb3923",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "native64",
+              "controller": "as_is",
+              "teacher": "start"
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "6045ff1747a1cbdbfdf1d618f129d44e3c3d73b4396b657a034ccc88c5b28166",
+              "train90.py": "210fe81924da92989231f2b0da998a5ff4ebc1bc934aea0f64a65846236f8ce7",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "eligible": false,
+          "evaluation_sha256": "16af4a35d6aebb43b0861fdce431e812c3b6118693b5838577bceb261502f515",
+          "model_sha256": "0a4d66a8dca1a0cc998ec4e08e46c79be3e2832d6e9fe5f89e1cf0408842405c",
+          "score": 54.798839813569344
+        }
+      },
+      "completed": [
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "hugsim",
+            "initial": "3c0313469fd08b0cf8f13b7e732ce140e6724c722108d79165d1fc14d2cdeb65",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222240,
+            "world": 8,
+            "steps": 6000,
+            "round": 1,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 1800,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.20386628806591034,
+            "draws": {
+              "repair": 56211,
+              "retain": 36000,
+              "prefix": 3789
+            },
+            "unique": 1114,
+            "solution": "4a461e5aea1bb2c767bfc7633bab8630291566459a098c77c5151ba10f2e434d",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "G",
+                "V",
+                "U",
+                "GC",
+                "YG",
+                "SV",
+                "W4"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.015206290408968925,
+              "0.25": 0.0324743278324604,
+              "0.5": 0.07845098525285721,
+              "0.75": 0.1511610597372055,
+              "0.9": 0.1872723400592804,
+              "0.95": 0.20386628806591034,
+              "0.99": 0.21951214969158173,
+              "1.0": 0.26063811779022217
+            },
+            "samples": 11566,
+            "cap": 0.20386628806591034
+          },
+          "selection": {
+            "count": 65,
+            "changed": 18,
+            "available": 1100,
+            "support": 455,
+            "objective": {
+              "local": 44.16965543309128,
+              "joint": 42.278953767208584,
+              "axisTime": 43.834864933305695,
+              "axisTeam": 43.01897537932676,
+              "axisEither": 42.69675918804694
+            }
+          },
+          "release": "ff840d4ca42facbb1c41c9790097124811d2c8378820491e3ad51a810ab4a3d8"
+        },
+        {
+          "config": {
+            "arm": "formal",
+            "dataset": "hugsim",
+            "initial": "ff840d4ca42facbb1c41c9790097124811d2c8378820491e3ad51a810ab4a3d8",
+            "roster": "dc4bd5ff09eea4a2f4c0b0787a953524e9a9144987e09ce4aa9aa9b4ba8e6e35",
+            "batch": 16,
+            "seed": 1222241,
+            "world": 8,
+            "steps": 8500,
+            "round": 2,
+            "lr": 8e-06,
+            "depth": 5,
+            "ns": 4,
+            "warm": 80,
+            "cool": 2550,
+            "mode": "tracking",
+            "preserve": 1.0,
+            "cap": 0.19765126705169678,
+            "draws": {
+              "prefix": 4145,
+              "repair": 80855,
+              "retain": 51000
+            },
+            "unique": 1111,
+            "solution": "c1274a2baa39880704d4829fdb9656ef49dbd49ac872ee449fd79c9ae3db2e60",
+            "choice": "axisEither",
+            "recipe": {
+              "speed": "timed",
+              "weights": "lateral",
+              "target": "plan",
+              "geometry": "projected",
+              "controller": "projected",
+              "teacher": "all",
+              "programs": [
+                "C",
+                "D",
+                "F",
+                "S",
+                "FC",
+                "YC",
+                "DC",
+                "LC",
+                "RC",
+                "lF",
+                "rF",
+                "SC",
+                "AC",
+                "BC",
+                "CAC",
+                "CBC",
+                "QF",
+                "ZF",
+                "LBC",
+                "RAC",
+                "lZC",
+                "rQC",
+                "G",
+                "V",
+                "U",
+                "GC",
+                "YG",
+                "SV",
+                "W4"
+              ]
+            },
+            "code": {
+              "control90.py": "2d0bb8b66e186add8fed1d30b3f30fa35aa1368ecc3fc83101be9c80f9484512",
+              "core90.py": "5a8de7c31ea448e4f01fe27c77b0fa1baabaae0d01661234ab293542d714acfb",
+              "plan90.py": "8523966bf17c6a3cabf88c8304f5927f4b9695c68b85fb90c1b10628468ae755",
+              "train90.py": "596a068fd2dde0df3cd32a02b067dd39660636ad25a9221d71263ad7d212c7ad",
+              "trainio.py": "d2f1264cf31bd519ac3f3929a5515d8c6a650a60e6c5489aac3babf6e860fdf0"
+            }
+          },
+          "calibration": {
+            "quantiles": {
+              "0.1": 0.009035734459757805,
+              "0.25": 0.024451518431305885,
+              "0.5": 0.0565635971724987,
+              "0.75": 0.12424615770578384,
+              "0.9": 0.1779833883047104,
+              "0.95": 0.19765126705169678,
+              "0.99": 0.22132045030593872,
+              "1.0": 0.4096839427947998
+            },
+            "samples": 10691,
+            "cap": 0.19765126705169678
+          },
+          "selection": {
+            "count": 64,
+            "changed": 10,
+            "available": 1068,
+            "support": 489,
+            "objective": {
+              "local": 28.076148491609903,
+              "joint": 26.8973932126847,
+              "axisTime": 27.91459706054769,
+              "axisTeam": 27.8715040584359,
+              "axisEither": 27.7054349075047
+            }
+          },
+          "release": "192467a0f33801a915c14b718d7f034a1e23bddc238344872a5ccf0fe81f2ba6"
+        }
+      ],
+      "relative_schedule_in_decision_steps": {
+        "C": [
+          [
+            0,
+            "C"
+          ]
+        ],
+        "D": [
+          [
+            0,
+            "D"
+          ]
+        ],
+        "F": [
+          [
+            0,
+            "F"
+          ]
+        ],
+        "S": [
+          [
+            0,
+            "S"
+          ]
+        ],
+        "FC": [
+          [
+            0,
+            "F"
+          ],
+          [
+            13,
+            "C"
+          ]
+        ],
+        "YC": [
+          [
+            0,
+            "Y"
+          ],
+          [
+            10,
+            "C"
+          ]
+        ],
+        "DC": [
+          [
+            0,
+            "D"
+          ],
+          [
+            18,
+            "C"
+          ]
+        ],
+        "LC": [
+          [
+            0,
+            "L"
+          ],
+          [
+            14,
+            "C"
+          ]
+        ],
+        "RC": [
+          [
+            0,
+            "R"
+          ],
+          [
+            14,
+            "C"
+          ]
+        ],
+        "lF": [
+          [
+            0,
+            "l"
+          ],
+          [
+            14,
+            "F"
+          ]
+        ],
+        "rF": [
+          [
+            0,
+            "r"
+          ],
+          [
+            14,
+            "F"
+          ]
+        ],
+        "SC": [
+          [
+            0,
+            "S"
+          ],
+          [
+            16,
+            "C"
+          ]
+        ],
+        "AC": [
+          [
+            0,
+            "A"
+          ],
+          [
+            22,
+            "C"
+          ]
+        ],
+        "BC": [
+          [
+            0,
+            "B"
+          ],
+          [
+            22,
+            "C"
+          ]
+        ],
+        "CAC": [
+          [
+            0,
+            "C"
+          ],
+          [
+            7,
+            "A"
+          ],
+          [
+            23,
+            "C"
+          ]
+        ],
+        "CBC": [
+          [
+            0,
+            "C"
+          ],
+          [
+            7,
+            "B"
+          ],
+          [
+            23,
+            "C"
+          ]
+        ],
+        "QF": [
+          [
+            0,
+            "Q"
+          ],
+          [
+            16,
+            "F"
+          ]
+        ],
+        "ZF": [
+          [
+            0,
+            "Z"
+          ],
+          [
+            16,
+            "F"
+          ]
+        ],
+        "LBC": [
+          [
+            0,
+            "L"
+          ],
+          [
+            9,
+            "B"
+          ],
+          [
+            24,
+            "C"
+          ]
+        ],
+        "RAC": [
+          [
+            0,
+            "R"
+          ],
+          [
+            9,
+            "A"
+          ],
+          [
+            24,
+            "C"
+          ]
+        ],
+        "lZC": [
+          [
+            0,
+            "l"
+          ],
+          [
+            10,
+            "Z"
+          ],
+          [
+            24,
+            "C"
+          ]
+        ],
+        "rQC": [
+          [
+            0,
+            "r"
+          ],
+          [
+            10,
+            "Q"
+          ],
+          [
+            24,
+            "C"
+          ]
+        ],
+        "G": [
+          [
+            0,
+            "G"
+          ]
+        ],
+        "V": [
+          [
+            0,
+            "V"
+          ]
+        ],
+        "U": [
+          [
+            0,
+            "U"
+          ]
+        ],
+        "GC": [
+          [
+            0,
+            "G"
+          ],
+          [
+            17,
+            "C"
+          ]
+        ],
+        "YG": [
+          [
+            0,
+            "Y"
+          ],
+          [
+            10,
+            "G"
+          ]
+        ],
+        "SV": [
+          [
+            0,
+            "S"
+          ],
+          [
+            12,
+            "V"
+          ]
+        ],
+        "W4": [
+          [
+            0,
+            "W4"
+          ]
+        ]
+      },
+      "first_round_source_program_count": 31,
+      "first_round_filtered_to_recipe": true,
+      "status_at_snapshot": "paused",
+      "last_verified_steps": 14500,
+      "last_scored_training_checkpoint": 6000,
+      "final_evaluation_complete": false
+    }
+  }
+}
