@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**2026-12-25 实验计划**　[H2、H3 低成本配对实验与服务器命令](h2h3/README.md) · [Flow Matching 偏移、随机性对照和预先判据](h2h3/PROTOCOL.md)
+
 **2026-12-24 更新**　[NavSafe 90.94 版、HUGSIM 与 WorldEngine 实验记录](cross_domain/README.md) · [训练配置](cross_domain/settings.json)
 
 下文保留 2026-12-23 的首批配对研究结论，便于区分当时的消融实验与后续训练。
