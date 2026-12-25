@@ -1,0 +1,36 @@
+kind,head,step,branches,origin
+dense,root,0,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222240_A,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222240_B,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222240_Bp,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222240_AB,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222240_ABp,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222241_ABp,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222241_AB,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222241_Bp,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222241_B,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,wide1_1222241_A,100,c242-7 c065-14 c065-12 c140-0 c024-2 c024-7 c020-15 c038-2 c038-1,p456/results/P4/dense.jsonl.gz
+dense,p5_1222240_A,50,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222240_A,100,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222240_AB,50,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222240_AB,100,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222241_AB,50,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222241_AB,100,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222241_A,50,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,p5_1222241_A,100,c140-0 c065-14 c065-12,p456/results/P5/dense.jsonl.gz
+dense,root,0,c254-0 c026-2 c026-1,p456/results/P6/dense.jsonl.gz
+fm4,root,0,keep,P9/fm4.jsonl.gz
+training,p5_1222240_A,100,c140-0,p456/results/P5/
+training,wide1_1222240_B,100,c065-14,results/P3/
+training,p5_1222240_AB,100,c140-0 c065-14,p456/results/P5/
+training,p5_1222241_A,100,c140-0,p456/results/P5/
+training,wide1_1222241_B,100,c065-14,results/P3/
+training,p5_1222241_AB,100,c140-0 c065-14,p456/results/P5/
+training,wide1_1222240_A,100,c242-7,results/P3/
+training,wide1_1222240_AB,100,c242-7 c065-14,results/P3/
+training,wide1_1222241_A,100,c242-7,results/P3/
+training,wide1_1222241_AB,100,c242-7 c065-14,results/P3/
+training,wide1_1222240_Bp,100,c065-12,results/P3/
+training,wide1_1222240_ABp,100,c242-7 c065-12,results/P3/
+training,wide1_1222241_Bp,100,c065-12,results/P3/
+training,wide1_1222241_ABp,100,c242-7 c065-12,results/P3/

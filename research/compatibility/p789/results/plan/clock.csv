@@ -1,0 +1,3 @@
+source,stage,case,reason
+n018,P7,c065,precomputed p7_jobs and P4 source n018
+n018,P8,c065,not among the four P5 proposers in SERVER_TASK and README

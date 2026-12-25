@@ -1,0 +1,13 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+export OUT789="$R/research/compatibility/p789/results"
+python3 -m research.compatibility.p789.plan "$O/plan"
+python3 "$OUT789/scripts/layout.py" p9
+bash "$OUT789/scripts/run.sh" all
+# After CUDA allocation failures for fit84 and fmp8_5
+bash "$OUT789/scripts/recover.sh"
+bash "$OUT789/scripts/run.sh" all
+# Move four blocked initializations before any policy call
+bash "$OUT789/scripts/migrate.sh"
+bash "$OUT789/scripts/run.sh" all
