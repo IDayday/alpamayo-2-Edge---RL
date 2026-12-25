@@ -1,0 +1,13 @@
+head,source,origin,dense,fm4
+p14_1222240_D1_1001,P14,p13_14/results/P14b,dense*.jsonl.gz,fm4*.jsonl.gz
+p16b_1222240_D1_1011,P16b,p15_16/results/P16b,dense*.jsonl.gz,fm4*.jsonl.gz
+p14_1222241_D1_1001,P14,p13_14/results/P14b,dense*.jsonl.gz,fm4*.jsonl.gz
+p16b_1222241_D1_1011,P16b,p15_16/results/P16b,dense*.jsonl.gz,fm4*.jsonl.gz
+p14_1222240_D2_1100,P14,p13_14/results/P14a,dense*.jsonl.gz,fm4*.jsonl.gz
+p16b_1222240_D2_1000,P16b,p15_16/results/P16b,dense*.jsonl.gz,fm4*.jsonl.gz
+p14_1222241_D2_1100,P14,p13_14/results/P14a,dense*.jsonl.gz,fm4*.jsonl.gz
+p16b_1222241_D2_1000,P16b,p15_16/results/P16b,dense*.jsonl.gz,fm4*.jsonl.gz
+p14_1222240_D3_1110,P14,p13_14/results/P14a,dense*.jsonl.gz,fm4*.jsonl.gz
+p16b_1222240_D3_1111,P16b,p15_16/results/P16b,dense*.jsonl.gz,fm4*.jsonl.gz
+p14_1222241_D3_1110,P14,p13_14/results/P14a,dense*.jsonl.gz,fm4*.jsonl.gz
+p16b_1222241_D3_1111,P16b,p15_16/results/P16b,dense*.jsonl.gz,fm4*.jsonl.gz

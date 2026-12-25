@@ -1,0 +1,5 @@
+head,step,init,source,rank_rng,padding_ref
+p17a_1222240_D1_Z,50,RC102,new,per-rank CPU/CUDA/Python/NumPy,p14_1222240_D1_1001
+p17a_1222240_D1_Z,100,RC102,new,per-rank CPU/CUDA/Python/NumPy,p14_1222240_D1_1001
+p17a_1222241_D1_Z,50,RC102,new,per-rank CPU/CUDA/Python/NumPy,p14_1222241_D1_1001
+p17a_1222241_D1_Z,100,RC102,new,per-rank CPU/CUDA/Python/NumPy,p14_1222241_D1_1001

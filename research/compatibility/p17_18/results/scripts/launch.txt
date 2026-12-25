@@ -1,0 +1,5 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+# Fixed design CSVs are copied only at first initialization. Existing assets remain read-only.
+bash "$OUT/scripts/run.sh" all
