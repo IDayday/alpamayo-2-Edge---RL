@@ -1,0 +1,56 @@
+{
+  "steps": 10000,
+  "parent": {
+    "sha256": "6e4a599d97115390cad2b8eca5c5d72084823ccd2a52438d1ee30a133d9bdd77",
+    "version": 480,
+    "updates": 480,
+    "source": "65faa1f3c3d0c9cfa823d110d53604bdd32917926fbb807dc17eccfbf7b022fd",
+    "initial": "4cd82d0fe1d1c30924b93e5b83b03c25429c781d47f010cdec9a0698ee0d7392",
+    "seed": 0,
+    "study": "19d578c9f880db4e58159306253a793b79d8a89386d53aa80ebdf19493c15272",
+    "replay_refresh": "956b2bdce9a3d1871b66d266b5d68c3fa7e7fc9e2afa7a0702298c7b55e4feec",
+    "run_id": "rc101_tree_1221",
+    "arm": "full",
+    "master": "5e1c46b7b41d6756834dd5b7d89b440bca1d706b39e691685d1e7e7567863249"
+  },
+  "seed": 12210242,
+  "head": "4cd82d0fe1d1c30924b93e5b83b03c25429c781d47f010cdec9a0698ee0d7392",
+  "replay": "956b2bdce9a3d1871b66d266b5d68c3fa7e7fc9e2afa7a0702298c7b55e4feec",
+  "batch": 8,
+  "experts": 5,
+  "retention": 3,
+  "frame_weights": [
+    4,
+    2,
+    2,
+    1
+  ],
+  "warmup": 100,
+  "peak_lr": 3e-06,
+  "plateau_end": 7000,
+  "final_lr": 5.999999999999999e-07,
+  "optimizer": "fresh AdamW",
+  "eval_steps": [
+    2000,
+    4000,
+    6000,
+    10000
+  ],
+  "exposure": {
+    "all_expert": [
+      48,
+      57.2737686139748,
+      191
+    ],
+    "takeover": [
+      191,
+      191.0,
+      191
+    ],
+    "tree_takeover": [
+      191,
+      191.0,
+      191
+    ]
+  }
+}

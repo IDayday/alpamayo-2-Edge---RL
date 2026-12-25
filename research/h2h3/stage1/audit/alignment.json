@@ -1,0 +1,20 @@
+{
+  "G00G01": {
+    "role_changes": 0,
+    "changed": 1630,
+    "kept": 9000,
+    "slots": "a5d3b3f02d5b03cd3776f1c4e471c0d1a830b91cb50cd1770e4dd65496c7eac6"
+  },
+  "G10G11": {
+    "role_changes": 0,
+    "changed": 1630,
+    "kept": 9000,
+    "slots": "c22b1be4d3be0f951c7a338955f2ed8cf3e72692708be28d1b996479a10577b4"
+  },
+  "G00G11": {
+    "role_changes": 244,
+    "changed": 4890,
+    "kept": 9000,
+    "slots": "a5d3b3f02d5b03cd3776f1c4e471c0d1a830b91cb50cd1770e4dd65496c7eac6"
+  }
+}

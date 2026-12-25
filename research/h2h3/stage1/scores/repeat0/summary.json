@@ -1,0 +1,248 @@
+{
+  "input_rows": "scored paired runs",
+  "effect": "B minus A",
+  "primary": "keep.strict_regress",
+  "unit": "per 100 fixed-group cases except DS",
+  "orders": [
+    "1222240"
+  ],
+  "repeats": [
+    "0",
+    "1"
+  ],
+  "drive_draws": 20000,
+  "drive_seed": 241223,
+  "interpretation": "Conditional drive intervals. Order sign flips assume symmetry, omitted over 20 orders. Descriptive screen only.",
+  "groups": {
+    "source": {
+      "n_cases": 5,
+      "n_drives": 5,
+      "parent_success": 0.0,
+      "parent_mismatch_success": 0,
+      "parent_strict": 0.0,
+      "parent_mismatch_strict": 0,
+      "parent_ds": 37.3229,
+      "success": {
+        "A": 100.0,
+        "B": 70.0,
+        "delta": -30.0,
+        "ci95_drive": [
+          -70.0,
+          0.0
+        ],
+        "ci90_drive": [
+          -60.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "strict": {
+        "A": 100.0,
+        "B": 70.0,
+        "delta": -30.0,
+        "ci95_drive": [
+          -70.0,
+          0.0
+        ],
+        "ci90_drive": [
+          -60.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "ds": {
+        "A": 100.0,
+        "B": 88.5187,
+        "delta": -11.481300000000001,
+        "ci95_drive": [
+          -26.0697,
+          0.0
+        ],
+        "ci90_drive": [
+          -22.962600000000002,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "repair": {
+        "A": 100.0,
+        "B": 70.0,
+        "delta": -30.0,
+        "ci95_drive": [
+          -70.0,
+          0.0
+        ],
+        "ci90_drive": [
+          -60.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "regress": {
+        "A": 0.0,
+        "B": 0.0,
+        "delta": 0.0,
+        "ci95_drive": [
+          0.0,
+          0.0
+        ],
+        "ci90_drive": [
+          0.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "strict_repair": {
+        "A": 100.0,
+        "B": 70.0,
+        "delta": -30.0,
+        "ci95_drive": [
+          -70.0,
+          0.0
+        ],
+        "ci90_drive": [
+          -60.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "strict_regress": {
+        "A": 0.0,
+        "B": 0.0,
+        "delta": 0.0,
+        "ci95_drive": [
+          0.0,
+          0.0
+        ],
+        "ci90_drive": [
+          0.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      }
+    },
+    "keep": {
+      "n_cases": 36,
+      "n_drives": 12,
+      "parent_success": 100.0,
+      "parent_mismatch_success": 0,
+      "parent_strict": 100.0,
+      "parent_mismatch_strict": 0,
+      "parent_ds": 100.0,
+      "success": {
+        "A": 86.11111111111111,
+        "B": 94.44444444444444,
+        "delta": 8.333333333333334,
+        "ci95_drive": [
+          0.0,
+          26.08695652173913
+        ],
+        "ci90_drive": [
+          1.9607843137254901,
+          21.73913043478261
+        ],
+        "p_sign_flip": 1.0
+      },
+      "strict": {
+        "A": 86.11111111111111,
+        "B": 94.44444444444444,
+        "delta": 8.333333333333334,
+        "ci95_drive": [
+          0.0,
+          26.08695652173913
+        ],
+        "ci90_drive": [
+          1.9607843137254901,
+          21.73913043478261
+        ],
+        "p_sign_flip": 1.0
+      },
+      "ds": {
+        "A": 90.36302777777777,
+        "B": 95.68262499999999,
+        "delta": 5.319597222222222,
+        "ci95_drive": [
+          0.03154727941176472,
+          16.73309484265732
+        ],
+        "ci90_drive": [
+          1.0262073170731705,
+          14.14074485930736
+        ],
+        "p_sign_flip": 1.0
+      },
+      "repair": {
+        "A": 0.0,
+        "B": 0.0,
+        "delta": 0.0,
+        "ci95_drive": [
+          0.0,
+          0.0
+        ],
+        "ci90_drive": [
+          0.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "regress": {
+        "A": 13.88888888888889,
+        "B": 5.555555555555555,
+        "delta": -8.333333333333334,
+        "ci95_drive": [
+          -26.08695652173913,
+          0.0
+        ],
+        "ci90_drive": [
+          -21.73913043478261,
+          -1.9607843137254901
+        ],
+        "p_sign_flip": 1.0
+      },
+      "strict_repair": {
+        "A": 0.0,
+        "B": 0.0,
+        "delta": 0.0,
+        "ci95_drive": [
+          0.0,
+          0.0
+        ],
+        "ci90_drive": [
+          0.0,
+          0.0
+        ],
+        "p_sign_flip": 1.0
+      },
+      "cross_order": null,
+      "without_four": {
+        "cases": 32,
+        "delta_pp": 0.0,
+        "cross_order": null
+      },
+      "strict_regress": {
+        "A": 13.88888888888889,
+        "B": 5.555555555555555,
+        "delta": -8.333333333333334,
+        "ci95_drive": [
+          -26.08695652173913,
+          0.0
+        ],
+        "ci90_drive": [
+          -21.73913043478261,
+          -1.9607843137254901
+        ],
+        "p_sign_flip": 1.0
+      }
+    }
+  },
+  "source_screen": {
+    "source_pp": 5.0,
+    "source_ds": 2.0,
+    "min_source_rate": 0.8,
+    "min_case_strict_pp": 0.0,
+    "both_reach_floor": false,
+    "strict_inside": false,
+    "ds_inside": false,
+    "passed": false
+  }
+}

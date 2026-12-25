@@ -1,0 +1,56 @@
+contrast,scope,n,discordant,A_only,B_only,mean_abs_ds,official_flips
+root rerun,repeat41,41,0,0,0,0.01217073170731713,0
+root rerun,repeat_keep,36,0,0,0,0.0,0
+G00 rerun,repeat41,41,0,0,0,0.02487804878048775,0
+G00 rerun,repeat_keep,36,0,0,0,0.028333333333333273,0
+G01 rerun,repeat41,41,1,1,0,2.037414634146342,1
+G01 rerun,repeat_keep,36,0,0,0,0.03725000000000003,0
+G10 rerun,repeat41,41,2,2,0,2.3056097560975606,2
+G10 rerun,repeat_keep,36,1,1,0,1.897583333333333,1
+G11 rerun,repeat41,41,0,0,0,0.008999999999999994,0
+G11 rerun,repeat_keep,36,0,0,0,0.010249999999999993,0
+root to rootR,all,280,3,1,2,0.6782178571428571,3
+local to local2,all,280,5,2,3,1.344464285714286,5
+local to local3,all,280,7,3,4,2.4149821428571427,10
+local2 to local3,all,280,8,4,4,2.7339035714285713,11
+joint to joint2,all,280,11,4,7,1.6775285714285715,12
+joint to joint3,all,280,6,1,5,1.2574464285714284,7
+joint2 to joint3,all,280,11,5,6,1.6189321428571428,11
+G00 to G01,all,280,11,3,8,2.2235500000000004,12
+G10 to G11,all,280,8,3,5,1.5122607142857143,8
+root to rootR,source,5,0,0,0,0.09980000000000047,0
+local to local2,source,5,0,0,0,0.0,0
+local to local3,source,5,0,0,0,0.0,0
+local2 to local3,source,5,0,0,0,0.0,0
+joint to joint2,source,5,0,0,0,0.0,0
+joint to joint3,source,5,0,0,0,0.0,0
+joint2 to joint3,source,5,0,0,0,0.0,0
+G00 to G01,source,5,1,1,0,5.112200000000001,1
+G10 to G11,source,5,0,0,0,0.0,0
+root to rootR,keep,218,1,1,0,0.20066513761467888,1
+local to local2,keep,218,1,0,1,0.0789266055045872,1
+local to local3,keep,218,4,2,2,0.9080045871559632,4
+local2 to local3,keep,218,5,3,2,0.9602522935779816,5
+joint to joint2,keep,218,7,4,3,0.7741376146788991,7
+joint to joint3,keep,218,4,0,4,0.6039770642201835,4
+joint2 to joint3,keep,218,7,1,6,0.9689954128440367,7
+G00 to G01,keep,218,8,1,7,1.6011743119266058,8
+G10 to G11,keep,218,4,2,2,0.6574220183486238,4
+root to rootR,without_four,214,0,0,0,0.0,0
+local to local2,without_four,214,1,0,1,0.07333644859813088,1
+local to local3,without_four,214,4,2,2,0.918177570093458,4
+local2 to local3,without_four,214,5,3,2,0.9779345794392522,5
+joint to joint2,without_four,214,7,4,3,0.788607476635514,7
+joint to joint3,without_four,214,4,0,4,0.6152663551401869,4
+joint2 to joint3,without_four,214,7,1,6,0.9871074766355141,7
+G00 to G01,without_four,214,5,1,4,0.734911214953271,5
+G10 to G11,without_four,214,4,2,2,0.6697102803738317,4
+root to rootR,repeat_keep,36,1,1,0,1.2151388888888888,1
+local to local2,repeat_keep,36,0,0,0,0.07405555555555567,0
+local to local3,repeat_keep,36,0,0,0,0.06311111111111117,0
+local2 to local3,repeat_keep,36,0,0,0,0.010944444444444498,0
+joint to joint2,repeat_keep,36,1,1,0,0.4797500000000001,1
+joint to joint3,repeat_keep,36,1,0,1,2.4125555555555556,1
+joint2 to joint3,repeat_keep,36,2,0,2,2.8923055555555557,2
+G00 to G01,repeat_keep,36,3,0,3,5.358777777777778,3
+G10 to G11,repeat_keep,36,0,0,0,0.03977777777777779,0

@@ -1,0 +1,6 @@
+case,drive,group,sentinel,root_ds,root_success,root_termination,root_contacts,root_strict,G00_ds,G00_success,G00_termination,G00_contacts,G00_strict,G01_ds,G01_success,G01_termination,G01_contacts,G01_strict,G10_ds,G10_success,G10_termination,G10_contacts,G10_strict,G11_ds,G11_success,G11_termination,G11_contacts,G11_strict
+c051,d27,source,0,68.422,0,off_drivable,0,0,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1
+c107,d42,source,0,64.105,0,contact_not_at_fault,1,0,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1
+c170,d08,source,0,27.058,0,contact_at_fault,1,0,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1
+c192,d29,source,0,4.758,0,contact_at_fault,1,0,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1
+c267,d11,source,0,22.521,0,off_drivable,0,0,100.0,1,goal_reached,0,1,74.439,0,off_drivable,0,0,100.0,1,goal_reached,0,1,100.0,1,goal_reached,0,1

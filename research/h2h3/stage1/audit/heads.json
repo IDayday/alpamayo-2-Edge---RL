@@ -1,0 +1,170 @@
+{
+  "root": {
+    "run": "root",
+    "n": "280",
+    "ds": "84.98489643",
+    "success": "221",
+    "clean": "218",
+    "contacts": "42",
+    "fault": "35",
+    "weights_sha256": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+    "records_sha256": "41772acff073e7f723a47d25fce5c3130696822502fac4d4ac1e465bf02b15b6",
+    "verified_snapshot": true
+  },
+  "rootR": {
+    "run": "rootR",
+    "n": "280",
+    "ds": "85.2151",
+    "success": "222",
+    "clean": "219",
+    "contacts": "42",
+    "fault": "35",
+    "weights_sha256": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+    "records_sha256": "593f124b69c4ac3e2acbd1e3a114316d87bf808907753e36c157ba0d98074513",
+    "verified_snapshot": true
+  },
+  "local": {
+    "run": "local",
+    "n": "280",
+    "ds": "86.01688571",
+    "success": "224",
+    "clean": "223",
+    "contacts": "38",
+    "fault": "34",
+    "weights_sha256": "be5a64e5679a61d7f165f032bc961feb31ba4f28fd54224f86978a4fd9d3d4c8",
+    "records_sha256": "b8b164f78795a79cf61d710da45023be29ee285cb6a0a001dc1e75a48f58f38a",
+    "verified_snapshot": true,
+    "seed": 1222240,
+    "recipe_sha": "9ebe75f8b3f4dd15dbed28f9dc4d70d6883a7cfbb76c6b6dd58d78d0d8e1f0a2",
+    "parts": [
+      "2e39b2860d855e884547d7fdec86f7089ffa50eec9f9d064a02abd8aed6cc805",
+      "db3eb11ec8f3c783feb4408c1a0d77cbd23f18be4c307cb8c34367e4feb28102"
+    ],
+    "code": {
+      "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+      "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+      "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+      "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92"
+    }
+  },
+  "joint": {
+    "run": "joint",
+    "n": "280",
+    "ds": "87.46902143",
+    "success": "231",
+    "clean": "229",
+    "contacts": "34",
+    "fault": "29",
+    "weights_sha256": "f25f51a344182b26ece7848beae24926b3f988e29dfb1f19fb8d03a4952ca4dc",
+    "records_sha256": "f35fb4726b294559ea0eff5c4d86e1de613ac7677f7c0d6f5c71ed5e539a8e32",
+    "verified_snapshot": true,
+    "seed": 1222240,
+    "recipe_sha": "854c6fb7f9d0e094fc1f900d33395048949f8e67babd1899bc1b65fcee4a25c8",
+    "parts": [
+      "ca47c6644981e4aa872020008217e8c6ae69499afb778f5ef04f4a0cbba9daf5",
+      "095659d5f6afd39e31faf2da2085258a7cf346deca1e2e6305b95fb91e2153e8"
+    ],
+    "code": {
+      "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+      "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+      "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+      "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92"
+    }
+  },
+  "local2": {
+    "run": "local2",
+    "n": "280",
+    "ds": "86.20164286",
+    "success": "225",
+    "clean": "224",
+    "contacts": "36",
+    "fault": "30",
+    "weights_sha256": "145dd190e4710cf1a87e73516d6113977b14404e0b48989030e80a9b27a83d20",
+    "records_sha256": "bc2d9f0b58b8ff33095b64ec3aec2b5a642bf15d07f30acfc475d55f50f8f02d",
+    "verified_snapshot": true,
+    "seed": 1222241,
+    "recipe_sha": "37fb8ae421d80cefabfd0dd67956f044a26af59c533814ddeaedae79fabb392e",
+    "parts": [
+      "7a66878d648c8eb300f54d3a4cb4627388c0e05c6b22065dd978e18d30c4bf7f",
+      "e099b6d368eeb40db04848b681700b13138076ed37286e6c1540196395239858"
+    ],
+    "code": {
+      "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+      "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+      "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+      "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92"
+    }
+  },
+  "joint2": {
+    "run": "joint2",
+    "n": "280",
+    "ds": "88.58267143",
+    "success": "235",
+    "clean": "232",
+    "contacts": "30",
+    "fault": "26",
+    "weights_sha256": "d091905d37166242f36cdecc84386f883b052b5bb96f79726ffae79403437b55",
+    "records_sha256": "2fd4178d67007d021236ecf5ea05a9c708b3766e628ca016bceb72311c9db361",
+    "verified_snapshot": true,
+    "seed": 1222241,
+    "recipe_sha": "41e242490b5ffaa8a3e259ba5e41aca02c09ee407a8868372b3a878d6891a047",
+    "parts": [
+      "8120dae2ac2d4647f55053ced8928b62ee7fb587edae7c1c6ba18ea7091f66a9",
+      "88cef9372b26e0a8749cfd288acf87553eb0e64aa9f27cc04ec196a34434497a"
+    ],
+    "code": {
+      "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+      "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+      "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+      "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92"
+    }
+  },
+  "local3": {
+    "run": "local3",
+    "n": "280",
+    "ds": "87.24829643",
+    "success": "228",
+    "clean": "224",
+    "contacts": "34",
+    "fault": "29",
+    "weights_sha256": "9eddf51434d057a1bff1874c98efe62e6cd124fbf9b89e5a3e4f5bbaf2d08855",
+    "records_sha256": "0de99cf351db0593f794a76b617a6ee75a87640c1d6661f0d51ad5a9065d3b63",
+    "verified_snapshot": true,
+    "seed": 1222242,
+    "recipe_sha": "5ced0f06ef53d172a37cdd4534453aaffa0e81bcb4ffef44b6cfc9a00dd5af31",
+    "parts": [
+      "2072dc2368b539f0c40bca4574e306451e1a2cc5369d59e41721584639e450e3",
+      "d8b24633ba6b457e1f210c327f876e1b116748ceea977c489312936a4120315a"
+    ],
+    "code": {
+      "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+      "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+      "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+      "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92"
+    }
+  },
+  "joint3": {
+    "run": "joint3",
+    "n": "280",
+    "ds": "88.28436786",
+    "success": "236",
+    "clean": "233",
+    "contacts": "32",
+    "fault": "28",
+    "weights_sha256": "e5ab2688f2c08d8c9a532b5ca8dd4479a0549f571929db38b65722655f4d07ee",
+    "records_sha256": "f64af2df37e8da8d48bc67ba20ecf297ee5733591db70c97a1e9341d1532330c",
+    "verified_snapshot": true,
+    "seed": 1222242,
+    "recipe_sha": "c2cb9056945e334eb1e6b0e446b3b87ff5124a6d70d2c6756cafb86038c82c07",
+    "parts": [
+      "526c225155680883bf072551befa4037d67743d57dc55b1a191340d15bca980e",
+      "f10ee54ef5309691bc09b02dd097417819a86d53128639d1a5a7f6c0745695f5"
+    ],
+    "code": {
+      "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+      "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+      "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+      "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92"
+    }
+  }
+}

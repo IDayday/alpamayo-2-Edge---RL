@@ -1,0 +1,31 @@
+{
+  "prefix_error": 0.0,
+  "repeat_error": 0.0,
+  "seeds": [
+    62001,
+    62002,
+    62003,
+    62004
+  ],
+  "noise_digest": [
+    "56c3d56620afabfd6046df206bf391700fa4d19f83bfc6659bc7231f584a9645",
+    "5d3d21d18fd8d4bb0a4cdcb2a9c10844ff99524cc6aadb6fbc6af7e8c22b8a68",
+    "adc027512414940c6bcf0aca14862cb9115fb93d332ad6e1430154c54929d504",
+    "efe1170ca29d42ae9352288f13a3f150d1bbce5b1021cd5de0bb25f67435d325"
+  ],
+  "names": [
+    "root",
+    "G00",
+    "G01",
+    "G10",
+    "G11"
+  ],
+  "hashes": [
+    "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+    "be5a64e5679a61d7f165f032bc961feb31ba4f28fd54224f86978a4fd9d3d4c8",
+    "fecb80c501123564d496605df587a5e712d1b6aa10a34f96d52c49f8e53863d2",
+    "c22f49d7c7dba7f906bf7671e1b35f73c2acfd37b956d432558c3bb7ad6326b7",
+    "f25f51a344182b26ece7848beae24926b3f988e29dfb1f19fb8d03a4952ca4dc"
+  ],
+  "probe": "b0fd0a201d345d9cde955af12d36f7a0d3cf1da7971e65116dcd34f95e711cc4"
+}

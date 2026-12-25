@@ -1,0 +1,74 @@
+{
+  "frozen_utc": "2026-12-24T22:24:53.376743+00:00",
+  "freeze_manifest_sha256": "dbbcfd51091d8932bd70edef0c40380c57d84512cd5ab37fafe76ca04e7da936",
+  "training": {
+    "G01": {
+      "start_utc": "2026-12-24T22:25:11.820956+00:00",
+      "end_utc": "2026-12-24T22:30:32.783555+00:00",
+      "steps": 3000,
+      "parent_sha256": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+      "parameters": 35396098,
+      "trainer_body_sha256": "bd3516905fbef273c0fcf42fd3856624dea53dd1207d493002c35a6af7a80700",
+      "design_sha256": "ec6c966ed89eb496b424f1a558fcdcbd360474961ef22cd5c613cd197e332fe2",
+      "journal_sha256": "4e59ec38dc8c70a3f3144c545fe25d868d81089110be6fb46e024f913a338b5c",
+      "head_sha256": "fecb80c501123564d496605df587a5e712d1b6aa10a34f96d52c49f8e53863d2"
+    },
+    "G10": {
+      "start_utc": "2026-12-24T22:25:11.821100+00:00",
+      "end_utc": "2026-12-24T22:30:37.922721+00:00",
+      "steps": 3000,
+      "parent_sha256": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+      "parameters": 35396098,
+      "trainer_body_sha256": "bd3516905fbef273c0fcf42fd3856624dea53dd1207d493002c35a6af7a80700",
+      "design_sha256": "3e2ba4b00ff079773fc6c719efc3b51dc808797344c8b92b39cb1411391ce682",
+      "journal_sha256": "15fcc19b4a9623433d7604c6e2ba956ba45d95eaee0b1e1d2591b02ff10f0592",
+      "head_sha256": "c22f49d7c7dba7f906bf7671e1b35f73c2acfd37b956d432558c3bb7ad6326b7"
+    }
+  },
+  "drift_lock_utc": "2026-12-24T22:38:10.791600+00:00",
+  "drift_lock_sha256": "90b74b3afba43128d716630e212492ae750dcc6969c78928eb264dd66fd292f4",
+  "rollouts": {
+    "full_G01": {
+      "first_start_utc": "2026-12-24T22:40:08.490926+00:00",
+      "last_finish_utc": "2026-12-25T01:15:17.275031+00:00",
+      "count": 280,
+      "head_sha256": "fecb80c501123564d496605df587a5e712d1b6aa10a34f96d52c49f8e53863d2"
+    },
+    "full_G10": {
+      "first_start_utc": "2026-12-24T22:40:08.487204+00:00",
+      "last_finish_utc": "2026-12-25T01:14:21.370545+00:00",
+      "count": 280,
+      "head_sha256": "c22f49d7c7dba7f906bf7671e1b35f73c2acfd37b956d432558c3bb7ad6326b7"
+    },
+    "repeat_G00": {
+      "first_start_utc": "2026-12-24T22:30:43.642003+00:00",
+      "last_finish_utc": "2026-12-24T23:58:16.063619+00:00",
+      "count": 41,
+      "head_sha256": "be5a64e5679a61d7f165f032bc961feb31ba4f28fd54224f86978a4fd9d3d4c8"
+    },
+    "repeat_G01": {
+      "first_start_utc": "2026-12-24T22:40:14.495549+00:00",
+      "last_finish_utc": "2026-12-25T00:50:24.283058+00:00",
+      "count": 41,
+      "head_sha256": "fecb80c501123564d496605df587a5e712d1b6aa10a34f96d52c49f8e53863d2"
+    },
+    "repeat_G10": {
+      "first_start_utc": "2026-12-24T22:40:14.486559+00:00",
+      "last_finish_utc": "2026-12-25T00:50:34.135264+00:00",
+      "count": 41,
+      "head_sha256": "c22f49d7c7dba7f906bf7671e1b35f73c2acfd37b956d432558c3bb7ad6326b7"
+    },
+    "repeat_G11": {
+      "first_start_utc": "2026-12-24T22:30:43.648482+00:00",
+      "last_finish_utc": "2026-12-25T00:01:54.853812+00:00",
+      "count": 41,
+      "head_sha256": "f25f51a344182b26ece7848beae24926b3f988e29dfb1f19fb8d03a4952ca4dc"
+    },
+    "repeat_root": {
+      "first_start_utc": "2026-12-24T22:30:43.645151+00:00",
+      "last_finish_utc": "2026-12-24T23:57:45.530545+00:00",
+      "count": 41,
+      "head_sha256": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c"
+    }
+  }
+}
