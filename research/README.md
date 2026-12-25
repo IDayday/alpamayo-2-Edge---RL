@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**P10–P12 实验计划**　[强对照复评、搭档交换、局部监督与四场景分配](compatibility/p10_12/README.md) · [服务器执行单](compatibility/p10_12/SERVER_TASK.md) · [固定任务表](compatibility/p10_12/design/) · [后续独立确认](compatibility/p10_12/P12.md)
+
 **P7–P9 实验计划**　[学生连续试开、M0–M3 联合选择与同帧动作对照](compatibility/p789/README.md) · [服务器执行单](compatibility/p789/SERVER_TASK.md) · [固定任务表](compatibility/p789/design/)
 
 **P4–P6 新实验**　[完整后缀、交叉搭档和动作对照](compatibility/p456/README.md) · [服务器执行单](compatibility/p456/SERVER_TASK.md) · [任务生成器](compatibility/p456/plan.py)

@@ -1,0 +1,13 @@
+block,position,case,drive,entry,left,right,split
+D1,1,c116,d04,98,c116-0,c116-1,development
+D1,2,c215,d05,8,c215-3,c215-4,development
+D1,3,c256,d07,178,c256-0,c256-5,development
+D1,4,c238,d10,308,c238-0,c238-1,development
+D2,1,c267,d11,8,c267-0,c267-1,development
+D2,2,c152,d18,63,c152-12,c152-14,development
+D2,3,c031,d21,138,c031-6,c031-7,development
+D2,4,c051,d27,128,c051-0,c051-2,development
+D3,1,c133,d28,18,c133-0,c133-2,development
+D3,2,c004,d32,23,c004-4,c004-6,development
+D3,3,c012,d36,8,c012-2,c012-3,development
+D3,4,c080,d43,8,c080-4,c080-8,development
