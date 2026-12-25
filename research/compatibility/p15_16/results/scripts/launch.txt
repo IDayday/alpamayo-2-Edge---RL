@@ -1,0 +1,13 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+export OUT="$R/research/compatibility/p15_16/results"
+cp "$PLAN"/design/*.csv "$O/plan/"
+bash "$OUT/scripts/run.sh" all
+
+# Applied the updated 600-second policy while existing workers continued.
+# Only the CPU coordinator was replaced; no training was restarted.
+python "$OUT/scripts/rebalance.py" P16b
+bash "$OUT/scripts/run.sh" export
+python -u "$OUT/scripts/inspect_dispatch.py" --follow
+python -u "$OUT/scripts/relay_events.py"

@@ -1,0 +1,13 @@
+kind,head,origin,source
+checkpoint,p14_1222240_D1_1000,p13_14/results,P14
+checkpoint,p14_1222240_D1_1010,p13_14/results,P14
+checkpoint,p14_1222241_D1_1000,p13_14/results,P14
+checkpoint,p14_1222241_D1_1010,p13_14/results,P14
+checkpoint,p14_1222240_D1_1001,p13_14/results,P14
+checkpoint,p14_1222241_D1_1001,p13_14/results,P14
+checkpoint,p14_1222240_D2_1100,p13_14/results,P14
+checkpoint,p14_1222241_D2_1100,p13_14/results,P14
+checkpoint,p14_1222240_D3_1110,p13_14/results,P14
+checkpoint,p14_1222241_D3_1110,p13_14/results,P14
+fixed_inputs,,"Stage1 H, P14 FM4, P9 root",
+virtual_budgets,,p10_12/results/P12a/budgets.csv,
