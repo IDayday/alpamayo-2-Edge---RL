@@ -1,0 +1,8 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+export OUT="$R/research/compatibility/p10_12/results"
+python3 -m research.compatibility.p10_12.plan "$O/plan"
+bash "$OUT/scripts/run.sh" all
+# Additional independent P10 blocks after fit workers finish
+bash "$OUT/scripts/blocks.sh"

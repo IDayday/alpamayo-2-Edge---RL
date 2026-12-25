@@ -1,0 +1,4 @@
+job,source,stage,case,head,seed,prefix,cut,actor,switch_to_P,eval_seed,prefix_mode,actual_cut,frames,expert_ticks,fallback,scored,success,comfort,DS,goal,contacts,attributed,termination,terminal_frame,route,status
+p10_n025_148_S,n025,P10,c242,wide1_1222241_AB,1222241,student,148,S,188,0,plan_replay,148,224,76,0,1,True,1.0,100.0,1,0,True,goal_reached,223,100.0,done
+p10_n025_153_S,n025,P10,c242,wide1_1222241_AB,1222241,student,153,S,188,0,plan_replay,153,227,74,0,1,True,1.0,100.0,1,0,True,goal_reached,226,100.0,done
+p10_n025_158_S,n025,P10,c242,wide1_1222241_AB,1222241,student,158,S,188,0,plan_replay,158,225,67,0,1,True,1.0,100.0,1,0,True,goal_reached,224,100.0,done

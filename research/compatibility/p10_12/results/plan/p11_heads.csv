@@ -1,0 +1,13 @@
+stage,head,seed,role,a,b,active_a,active_b,template,init,steps,source,mask_frame,control_head
+P11a,p11a_1222240_AB_c242-7_mix_n038_1_S,1222240,AB,c242-7,mix_n038_1_S,1,1,wide1_1222240_AB,root,100,new,,
+P11a,p11a_1222241_AB_c242-7_mix_n038_1_S,1222241,AB,c242-7,mix_n038_1_S,1,1,wide1_1222241_AB,root,100,new,,
+P11b,p11b_1222240_B_mix_n036_2_R,1222240,B,c242-7,mix_n036_2_R,0,1,wide1_1222240_B,root,100,new,,
+P11b,p11b_1222240_AB_c140-0_mix_n036_2_R,1222240,AB,c140-0,mix_n036_2_R,1,1,wide1_1222240_AB,root,100,new,,
+P11b,p11b_1222240_AB_c242-7_mix_n036_2_R,1222240,AB,c242-7,mix_n036_2_R,1,1,wide1_1222240_AB,root,100,new,,
+P11b,p11b_1222241_B_mix_n036_2_R,1222241,B,c242-7,mix_n036_2_R,0,1,wide1_1222241_B,root,100,new,,
+P11b,p11b_1222241_AB_c140-0_mix_n036_2_R,1222241,AB,c140-0,mix_n036_2_R,1,1,wide1_1222241_AB,root,100,new,,
+P11b,p11b_1222241_AB_c242-7_mix_n036_2_R,1222241,AB,c242-7,mix_n036_2_R,1,1,wide1_1222241_AB,root,100,new,,
+P11c,p11c_1222240_AB_c140-0_c065-14_mask193,1222240,AB,c140-0,c065-14,1,1,wide1_1222240_AB,root,100,new,193,p5_1222240_AB
+P11c,p11c_1222240_AB_c140-0_mix_n038_1_S_mask193,1222240,AB,c140-0,mix_n038_1_S,1,1,wide1_1222240_AB,root,100,new,193,p8_1222240_AB_c140-0_mix_n038_1_S
+P11c,p11c_1222241_AB_c140-0_c065-14_mask193,1222241,AB,c140-0,c065-14,1,1,wide1_1222241_AB,root,100,new,193,p5_1222241_AB
+P11c,p11c_1222241_AB_c140-0_mix_n038_1_S_mask193,1222241,AB,c140-0,mix_n038_1_S,1,1,wide1_1222241_AB,root,100,new,193,p8_1222241_AB_c140-0_mix_n038_1_S
