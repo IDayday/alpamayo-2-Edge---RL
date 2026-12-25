@@ -1,0 +1,27 @@
+stage,head,seed,role,arm,a,b,active_a,active_b,template,init,steps,source,control_head,group,methods,b1,b2,b3,b4
+P13b,p13b_1222240_AB_sham,1222240,AB,sham,c140-0,c065-14,1,1,wide1_1222240_AB,root,100,new,p5_1222240_AB,,,,,,
+P13b,p13b_1222240_B_mask193,1222240,B,mask193,c242-7,c065-14,0,1,wide1_1222240_B,root,100,new,wide1_1222240_B,,,,,,
+P13b,p13b_1222240_B_sham,1222240,B,sham,c242-7,c065-14,0,1,wide1_1222240_B,root,100,new,wide1_1222240_B,,,,,,
+P13b,p13b_1222241_AB_sham,1222241,AB,sham,c140-0,c065-14,1,1,wide1_1222241_AB,root,100,new,p5_1222241_AB,,,,,,
+P13b,p13b_1222241_B_mask193,1222241,B,mask193,c242-7,c065-14,0,1,wide1_1222241_B,root,100,new,wide1_1222241_B,,,,,,
+P13b,p13b_1222241_B_sham,1222241,B,sham,c242-7,c065-14,0,1,wide1_1222241_B,root,100,new,wide1_1222241_B,,,,,,
+P14a,p14_1222240_D1_1000,1222240,four,D1_1000,,,,,wide1_1222240_AB,root,100,new,,D1,tail_at_J,c116-1,c215-3,c256-0,c238-0
+P14b,p14_1222240_D1_1001,1222240,four,D1_1001,,,,,wide1_1222240_AB,root,100,new,,D1,nearest,c116-1,c215-3,c256-0,c238-1
+P14a,p14_1222240_D1_1010,1222240,four,D1_1010,,,,,wide1_1222240_AB,root,100,new,,D1,action tail,c116-1,c215-3,c256-5,c238-0
+P14b,p14_1222240_D1_1101,1222240,four,D1_1101,,,,,wide1_1222240_AB,root,100,new,,D1,local_L joint_J,c116-1,c215-4,c256-0,c238-1
+P14a,p14_1222241_D1_1000,1222241,four,D1_1000,,,,,wide1_1222241_AB,root,100,new,,D1,tail_at_J,c116-1,c215-3,c256-0,c238-0
+P14b,p14_1222241_D1_1001,1222241,four,D1_1001,,,,,wide1_1222241_AB,root,100,new,,D1,nearest,c116-1,c215-3,c256-0,c238-1
+P14a,p14_1222241_D1_1010,1222241,four,D1_1010,,,,,wide1_1222241_AB,root,100,new,,D1,action tail,c116-1,c215-3,c256-5,c238-0
+P14b,p14_1222241_D1_1101,1222241,four,D1_1101,,,,,wide1_1222241_AB,root,100,new,,D1,local_L joint_J,c116-1,c215-4,c256-0,c238-1
+P14b,p14_1222240_D2_0100,1222240,four,D2_0100,,,,,wide1_1222240_AB,root,100,new,,D2,local_L,c267-0,c152-14,c031-6,c051-0
+P14b,p14_1222240_D2_0111,1222240,four,D2_0111,,,,,wide1_1222240_AB,root,100,new,,D2,action,c267-0,c152-14,c031-7,c051-2
+P14a,p14_1222240_D2_1100,1222240,four,D2_1100,,,,,wide1_1222240_AB,root,100,new,,D2,nearest tail_at_J,c267-1,c152-14,c031-6,c051-0
+P14a,p14_1222240_D2_1101,1222240,four,D2_1101,,,,,wide1_1222240_AB,root,100,new,,D2,joint_J tail,c267-1,c152-14,c031-6,c051-2
+P14b,p14_1222241_D2_0100,1222241,four,D2_0100,,,,,wide1_1222241_AB,root,100,new,,D2,local_L,c267-0,c152-14,c031-6,c051-0
+P14b,p14_1222241_D2_0111,1222241,four,D2_0111,,,,,wide1_1222241_AB,root,100,new,,D2,action,c267-0,c152-14,c031-7,c051-2
+P14a,p14_1222241_D2_1100,1222241,four,D2_1100,,,,,wide1_1222241_AB,root,100,new,,D2,nearest tail_at_J,c267-1,c152-14,c031-6,c051-0
+P14a,p14_1222241_D2_1101,1222241,four,D2_1101,,,,,wide1_1222241_AB,root,100,new,,D2,joint_J tail,c267-1,c152-14,c031-6,c051-2
+P14a,p14_1222240_D3_0110,1222240,four,D3_0110,,,,,wide1_1222240_AB,root,100,new,,D3,tail,c133-0,c004-6,c012-3,c080-4
+P14a,p14_1222240_D3_1110,1222240,four,D3_1110,,,,,wide1_1222240_AB,root,100,new,,D3,nearest local_L action joint_J tail_at_J,c133-2,c004-6,c012-3,c080-4
+P14a,p14_1222241_D3_0110,1222241,four,D3_0110,,,,,wide1_1222241_AB,root,100,new,,D3,tail,c133-0,c004-6,c012-3,c080-4
+P14a,p14_1222241_D3_1110,1222241,four,D3_1110,,,,,wide1_1222241_AB,root,100,new,,D3,nearest local_L action joint_J tail_at_J,c133-2,c004-6,c012-3,c080-4
