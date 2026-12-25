@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**P19–P20 实验计划**　[P17–P18 结果与研究决策](compatibility/p19_20/EVIDENCE.md) · [示范曝光、迁移和修复入口](compatibility/p19_20/README.md) · [服务器执行单](compatibility/p19_20/SERVER_TASK.md) · [固定任务表](compatibility/p19_20/design/)
+
 **P17–P18 实验计划**　[P15–P16 结果与研究决策](compatibility/p17_18/EVIDENCE.md) · [真实分段训练与固定搭档保护](compatibility/p17_18/README.md) · [服务器执行单](compatibility/p17_18/SERVER_TASK.md) · [固定任务表](compatibility/p17_18/design/)
 
 **P15–P16 实验计划**　[P13–P14 结果与研究决策](compatibility/p15_16/EVIDENCE.md) · [同曝光干预和虚拟学生前瞻试验](compatibility/p15_16/README.md) · [服务器执行单](compatibility/p15_16/SERVER_TASK.md) · [固定任务表](compatibility/p15_16/design/)
