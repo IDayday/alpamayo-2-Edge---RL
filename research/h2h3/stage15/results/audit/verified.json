@@ -1,0 +1,86 @@
+{
+  "G00": {
+    "parts": [
+      "2e39b2860d855e884547d7fdec86f7089ffa50eec9f9d064a02abd8aed6cc805",
+      "db3eb11ec8f3c783feb4408c1a0d77cbd23f18be4c307cb8c34367e4feb28102"
+    ],
+    "assignment": "fbd7d4eca5b02c6fc4ad951dc1fa53d942a688c035f549c5090e272ba5d4993d",
+    "study": "9ebe75f8b3f4dd15dbed28f9dc4d70d6883a7cfbb76c6b6dd58d78d0d8e1f0a2",
+    "original": {
+      "2000": "ffca7e3017adfee78c28725c314cf960394bb8d5cbd48a630dae8643a2ed521b",
+      "1000": "d3c69d5e36e5792dd10eb1f1457779afbd1fadfbbcdbb8076a4928b8e8e11737",
+      "3000": "be5a64e5679a61d7f165f032bc961feb31ba4f28fd54224f86978a4fd9d3d4c8"
+    },
+    "missing": [
+      10,
+      50,
+      100,
+      300,
+      500
+    ]
+  },
+  "G01": {
+    "parts": [
+      "47df225ae73055bb3ea353110b9d43327ffd5a4fdea1f2790806445de5468685",
+      "6e4a4f2abe944748359524e29922da9a7344e315e7ef6786b0d65771880c6945"
+    ],
+    "assignment": "905b4f58a2c97a423a057d1edd05b6b13f1b21d526c94119d16b00eea6074fc5",
+    "study": "ec6c966ed89eb496b424f1a558fcdcbd360474961ef22cd5c613cd197e332fe2",
+    "original": {
+      "2500": "4ef5b1212b4f881410e81da39b40dacb51d729de78d743ee8e982bfbc6718cd8",
+      "2000": "a34b5515b351184e48f3ea8bb8980e2cb4f2377bf1971b52ee0bf1eb9b1a6cc6",
+      "1500": "d282f22c933a50544aadd8dd81aff9004eefbedccf39356a6ac0b6b40d71c11c",
+      "500": "88b7b9f79bc0a3db2129a72218101f574085d4e04d6affedbea3a4336f5c8935",
+      "1000": "b7a1e352040d316a6507f61e599754948790aca4927cfa06feb2ed7c48b7e856",
+      "3000": "fecb80c501123564d496605df587a5e712d1b6aa10a34f96d52c49f8e53863d2"
+    },
+    "missing": [
+      10,
+      50,
+      100,
+      300
+    ]
+  },
+  "G10": {
+    "parts": [
+      "18e7473223483be5b772da3caca400cb52b1f0020920ff0a95e2a0d3761851e7",
+      "1ac36824848b3ddac0ce7a256f29d1617e98ffc9d31426cc6ed48b34f0d9252f"
+    ],
+    "assignment": "59253a82fb57b2737d3838386a76a18bda537e16f7de24a1d1c2ced1a9cae68b",
+    "study": "3e2ba4b00ff079773fc6c719efc3b51dc808797344c8b92b39cb1411391ce682",
+    "original": {
+      "2500": "d8c94b7982c75b51772bd4d40849d0e1d75d6b2585c5380bcebe5b605741aa8a",
+      "2000": "a593b4f53251c24b34eaf511a8194d177cfa7f29a7d00f695816e29624ace8a3",
+      "1500": "80eec8e550c1352578ebade1d8cd3c0ec382bcea7e56e83d2baaf3018952707e",
+      "500": "d66e072a30a13c6b86601efbdce81a280052a284128416c90b971f8215b22d6e",
+      "1000": "549e92bdd09defd96fddd95069bea1281698bde57f041b3c8d785c4b1efe0ebf",
+      "3000": "c22f49d7c7dba7f906bf7671e1b35f73c2acfd37b956d432558c3bb7ad6326b7"
+    },
+    "missing": [
+      10,
+      50,
+      100,
+      300
+    ]
+  },
+  "G11": {
+    "parts": [
+      "ca47c6644981e4aa872020008217e8c6ae69499afb778f5ef04f4a0cbba9daf5",
+      "095659d5f6afd39e31faf2da2085258a7cf346deca1e2e6305b95fb91e2153e8"
+    ],
+    "assignment": "e05adb70ad4b46bb0b373d60cca8de17e7474e865797bc3f25fef5bd95cb6a23",
+    "study": "854c6fb7f9d0e094fc1f900d33395048949f8e67babd1899bc1b65fcee4a25c8",
+    "original": {
+      "2000": "c8baf2e7953134efbdcd7c2e05798f97cea8e2b7e68850650810af1644023a51",
+      "1000": "deb10633ace45a8cd33b275603e5a7ecf51cfb1d010eafd9013f29f40a782e59",
+      "3000": "f25f51a344182b26ece7848beae24926b3f988e29dfb1f19fb8d03a4952ca4dc"
+    },
+    "missing": [
+      10,
+      50,
+      100,
+      300,
+      500
+    ]
+  }
+}

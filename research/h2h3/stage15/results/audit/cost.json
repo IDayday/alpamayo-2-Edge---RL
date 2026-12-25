@@ -1,0 +1,50 @@
+{
+  "meter_gpu_h": {
+    "train": 0.2304594996240404,
+    "A+train": 0.006057674354977078,
+    "A": 4.514908558527629,
+    "A+C": 0.06923677603403727,
+    "C": 1.9414220661587185,
+    "mixed": 2.228978013330036,
+    "B": 3.863681632479032
+  },
+  "total_gpu_h": 12.85474422050847,
+  "training_payload_gpu_h": 0.18463204887178208,
+  "scene_workers": {
+    "replay": [
+      1095,
+      46815.0268330574
+    ],
+    "fork": [
+      460,
+      9578.629418373108
+    ]
+  },
+  "series": {
+    "anchors": {
+      "frames": 504,
+      "reused": 1280,
+      "fm_calls": 8800,
+      "elapsed_process_s": 11953.35138964653
+    },
+    "rest": {
+      "frames": 304,
+      "reused": 240,
+      "fm_calls": 62992,
+      "elapsed_process_s": 37799.82520151138
+    },
+    "audit32": {
+      "frames": 64,
+      "reused": 1260,
+      "fm_calls": 16148,
+      "elapsed_process_s": 9266.182325601578
+    },
+    "C3": {
+      "frames": 2728,
+      "reused": 0,
+      "fm_calls": 54560,
+      "elapsed_process_s": 59018.87511253357
+    }
+  },
+  "note": "Metered worker allocation union, sampled at 5s; approximate. Excludes smoke tests outside meters. Frame calls exclude one full input generation per frame. Process seconds are concurrent, not GPU hours. Replay includes lane extractions, excludes failed attempts."
+}

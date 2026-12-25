@@ -1,0 +1,22 @@
+{
+  "panel": "audit32",
+  "k": 4,
+  "tags": [
+    "3000",
+    "500",
+    "10",
+    "50",
+    "100",
+    "300",
+    "500_out",
+    "500_blocks",
+    "3000_out",
+    "3000_blocks"
+  ],
+  "noise": [
+    "56c3d56620afabfd6046df206bf391700fa4d19f83bfc6659bc7231f584a9645",
+    "5d3d21d18fd8d4bb0a4cdcb2a9c10844ff99524cc6aadb6fbc6af7e8c22b8a68",
+    "adc027512414940c6bcf0aca14862cb9115fb93d332ad6e1430154c54929d504",
+    "efe1170ca29d42ae9352288f13a3f150d1bbce5b1021cd5de0bb25f67435d325"
+  ]
+}

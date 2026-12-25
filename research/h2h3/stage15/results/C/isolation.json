@@ -1,0 +1,12 @@
+{
+  "protocol": "independent per-branch first-appearance state",
+  "starts": 3600,
+  "branches": 72000,
+  "same_vectors": 3567,
+  "changed_branches": 616,
+  "max_change_m": 5.727812236101253,
+  "runtime_s": 9760.296005010605,
+  "original_seal": "fa8d44d3beb6be9fc46ff1ff75f8e299638c927ecea90a80079c31e1a7b98a57",
+  "original_scores": "b7805c51d04f5e849548555471041b3ae62becc89ee58fab789afc70beb4fcdb",
+  "new_seal": "b4a4e593c2be39c40a56a7c769db1c9c927580a49b8e829c3b5f04242b84a35c"
+}

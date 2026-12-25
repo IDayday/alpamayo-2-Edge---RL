@@ -1,0 +1,39 @@
+{
+  "input_sha256": "c7e428247916ccb215628d64fada4893f95437df0be28d3bc366dfb8f0492461",
+  "n": 112,
+  "sign": "strict B minus A",
+  "scope": "Exploratory, two new runs only. The initial run selected the cases.",
+  "groups": {
+    "source": {
+      "head_case_pairs": 20,
+      "repeat_disagreements": 3,
+      "passes": {
+        "G00": 10,
+        "G01": 8,
+        "G10": 9,
+        "G11": 10
+      },
+      "per_plan_denominator": 10
+    },
+    "keep": {
+      "head_case_pairs": 36,
+      "repeat_disagreements": 6,
+      "passes": {
+        "G00": 6,
+        "G01": 15,
+        "G10": 10,
+        "G11": 11
+      },
+      "per_plan_denominator": 18
+    }
+  },
+  "bg0": {
+    "initial_discordant": 8,
+    "both_new_same_as_initial": 5
+  },
+  "bg1": {
+    "initial_discordant": 4,
+    "both_new_same_as_initial": 1
+  },
+  "c239_reversal_in_original_direction_both_times": false
+}

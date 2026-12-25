@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-25T03:30:16.196325+00:00",
+  "inputs_sha": "2ed3e3243a9fea445cb346c81a6d751952a0b3b150a7acdcc5717aee1b8f2b78",
+  "sha256": {
+    "event_trace.csv": "0773429f634ebac4d2bb1122bdcfd5953278e84d63a5777d956a786128f9bc0e",
+    "events.csv": "3e9fd8899aef9c73d215ce3a863a7bec05c72d51afb7bedbdb5833470ffb3a93",
+    "input_trace.csv": "277d34b910a3b506c6c453644fab44fe984aed61de7c2b3b7ca86e92cf876ab8",
+    "margins.csv": "1ad554a0ba74bc072e30b14b91ce8721e8d0715bcd8cf3404dd26c85549f6079",
+    "window_scores.csv": "0998c69755a7ceed2956a17a9978bac4e7771742f070631d07fe60805dc10f30"
+  }
+}

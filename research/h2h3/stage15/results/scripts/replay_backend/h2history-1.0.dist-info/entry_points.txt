@@ -1,0 +1,2 @@
+[navsafe.policies]
+h2history = geo_capture:Replay

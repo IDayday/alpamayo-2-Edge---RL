@@ -1,0 +1,104 @@
+{
+  "utc": "2026-12-25T01:54:46.896148+00:00",
+  "commit": "564604bda7823d797f134c8a64c747ed0793dfcc",
+  "snapshot": {
+    "stage1_commit": "d6338115518a7df8668cb8ce813d704cba1383bb",
+    "stage1_sha256sums": "1c4998f084620e56fdfecea66822e462be1c20ba9f56f0c84f87a9dd99dba9dd",
+    "historical_order": 1222240,
+    "stage1_eval_seed": 0,
+    "source": [
+      "c051",
+      "c107",
+      "c170",
+      "c192",
+      "c267"
+    ],
+    "events": [
+      "c028",
+      "c039",
+      "c084",
+      "c101",
+      "c146",
+      "c157",
+      "c194",
+      "c236",
+      "c239"
+    ],
+    "new_scored_rollouts": 112,
+    "extra_orders": 0,
+    "extra_full_fits": 0,
+    "original_schedule_steps": 3000,
+    "prefix_checkpoints": [
+      10,
+      50,
+      100,
+      300,
+      500
+    ],
+    "max_prefix_steps_total": 2000,
+    "audit32_noise_seeds": [
+      62001,
+      62002,
+      62003,
+      62004
+    ],
+    "extended_noise_seeds": [
+      62001,
+      62002,
+      62003,
+      62004,
+      62005,
+      62006,
+      62007,
+      62008,
+      62009,
+      62010,
+      62011,
+      62012,
+      62013,
+      62014,
+      62015,
+      62016
+    ],
+    "expanded_drift_split": [
+      "audit32",
+      "audit_rest"
+    ],
+    "exploratory": true
+  },
+  "runtime": [
+    "2.10.0+cu128",
+    "2.3.1",
+    "64f2a772c9b73bb3be3c7220b5bfadb3f8f3af9b"
+  ],
+  "code": {
+    "preflight.py": "45fc43a551c07ac3b860aa5bf976b65b8f29a60a6e9eea177536b028ef6e7e28",
+    "common15.py": "9c71dcff5dbaa86d4e64b0fb81f9ad55dc5ae848f65324d7e4057fbcc80cca95",
+    "prefix.sh": "28028ff93144d6e2a0a09961c5ce4818872813cc46177a8b6fb3ab0e4fb83bc8",
+    "meter.py": "cc1662030466aea7ca64c8e298d72ce1ba22747e9c5a883cf2795b6d20cc8054",
+    "prefix.py": "6fc834497ca2dccdd4c109fdd89570dc12be561fe4013da639e6b17bd67901e4",
+    "lock15.py": "de9ac23ea4f0114ffbd2f6556960bdadd58ceb14f115e2d68358a68adfdc24d7"
+  },
+  "inputs": {
+    "verified.json": "44330eeb56d471c1b65b3cc76a0d64da0e6c3a7b9df176f7c9efb5d3548454c6",
+    "plan/a_template.csv": "2997001273bd0e3dd0386ccc24181db692f374db70a0e0e5bf779371b0ad5bb9",
+    "plan/a_jobs.csv": "4c07f934a7e5b58b31ff14cae14b3e948a8b244678270eaa998e447a1369e2e5",
+    "plan/c_contrasts.csv": "3ac4e6f5ededcbe9e615a3f44e1c43e1ea637cf51e759b605a2e0f2c4d4d091d",
+    "plan/c_windows.csv": "9264d409996f8922cc9339554c333635258ff0341e12c09afcd11bf45b48665d",
+    "plan/inputs_sha256.json": "5d8cbe4a38b9e7cb93ad60aeb204b150639d5f451d4f04925fd1dd185f2f9df1",
+    "plan/limits.json": "96140997da4851970c748df9fba9ff41ad0a6b977a0c45509a2171543049bb45",
+    "plan/b_probes.csv": "0369e397a4f7ae028b70cd1a39231e5b9e3b508141d4298e44470bd72d51df52"
+  },
+  "stage1_manifest": "dbbcfd51091d8932bd70edef0c40380c57d84512cd5ab37fafe76ca04e7da936",
+  "anchors": "d86f6ce3daa33d23d72f07e1a156a34fa5499163422c9ac94e05a75732d40f66",
+  "A": "112 fixed tasks, same native seed=0, reset, ordered slots within each rep/case. Two reps independently executed, concurrent allowed. Report unaltered first valid. No policy fallback.",
+  "B": {
+    "short": "identical 3000-step schedule, exactly one prefix per arm to last missing checkpoint. Compare logged stats. 500 original when available.",
+    "linear": "retain original scales and ridge. Recompute 384 leading eigenvectors of weighted bank response, same four assignments.",
+    "layers": "root plus output projection only vs root plus expert layers 23-27 and expert norm only at step 500 and final. Post hoc.",
+    "probes": "audit32 all prefixes K4, expanded 184 endpoints K4 and K16, all five prefixes expanded K4. K16 paired prefix fixed at 500 (longest in budget). split-half swap. K4 four anchors C. Same K4 62001-4 on all noncalibration probes, calibration 61001-4, text seed frame. No changes based on observed scores.",
+    "comparison": "scene mean cosine for weighted L,J,J-L, magnitude error, three splits, drive intervals 20000 seed 241223"
+  },
+  "C": "C1 frozen. C2 signed linear mapping applied to actual mean student-minus-root control. C3 same mapping all recoverable anchors. C4 integrate full student commands at common starts 5/10/20 ticks vs fixed actors; also same-start semi-reactive where supported. C5 native executed body vs lane and actors, min over frame 8 to termination. Report only diagnostic, contact vs off-drivable separate. Score predicted B minus A min margin and opposite, RMS, fragility and constants on 218 and excluding four. No tuning.",
+  "D": "sorted drive SHA256 of stage15-split-241223/<drive> first 8 hex mod 10, 0..4 candidate,5..6 calibration,7..9 confirmation. Parent strict failures only. Verified qualified teachers goal, 0 contacts, DS>=95, route >=95%, pair DS gap <=2, route gap <=2pp, switch gap >=10 ticks or shared time executed XY RMS >=0.5m post first switch. Exclude historical drives for independent use."
+}
