@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**共享学生监督冲突预实验**　[P1–P3 方案与成本上限](compatibility/README.md) · [服务器执行单](compatibility/SERVER_TASK.md) · [任务生成器](compatibility/plan.py)
+
 **H2 / H3 实验进度**　[第一阶段结果](h2h3/stage1/README.md) · [Stage 1.5 实验计划](h2h3/stage15/README.md) · [服务器执行任务](h2h3/stage15/SERVER_TASK.md)
 
 **2026-12-25 实验计划**　[H2、H3 低成本配对实验与服务器命令](h2h3/README.md) · [Flow Matching 偏移、随机性对照和预先判据](h2h3/PROTOCOL.md)
