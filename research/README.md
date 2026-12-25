@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**P7–P9 实验计划**　[学生连续试开、M0–M3 联合选择与同帧动作对照](compatibility/p789/README.md) · [服务器执行单](compatibility/p789/SERVER_TASK.md) · [固定任务表](compatibility/p789/design/)
+
 **P4–P6 新实验**　[完整后缀、交叉搭档和动作对照](compatibility/p456/README.md) · [服务器执行单](compatibility/p456/SERVER_TASK.md) · [任务生成器](compatibility/p456/plan.py)
 
 **共享学生监督冲突预实验**　[P1–P3 方案与成本上限](compatibility/README.md) · [服务器执行单](compatibility/SERVER_TASK.md) · [任务生成器](compatibility/plan.py)
