@@ -1,0 +1,16 @@
+{
+  "e063": {
+    "cpu_affinity": "NUMA 0",
+    "allocation": "PR_SET_THP_DISABLE",
+    "result": 0,
+    "process": "CPU evaluation",
+    "live_log_sha": "d710dc9e5e7295eebf0c155953b3342edf07d75fd95cd446c305f0fa16374972"
+  },
+  "e064": {
+    "cpu_affinity": "NUMA 0",
+    "allocation": "PR_SET_THP_DISABLE",
+    "result": 0,
+    "process": "CPU evaluation",
+    "live_log_sha": "7aad9026b2d8fb78d379a38c79e6fc7d71c99d9872121b03d653ecd2b0b66d1c"
+  }
+}

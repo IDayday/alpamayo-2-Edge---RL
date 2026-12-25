@@ -1,0 +1,37 @@
+{
+  "claim_patch": "scripts/dispatch_guard.py",
+  "worker_errors": [
+    {
+      "worker": 1,
+      "utc": 1798176179.5724387,
+      "reason": "BlockingIOError(11, 'Resource temporarily unavailable')",
+      "state_sha": "1964393c4bf28f23dec47e820c2c713f59463163c3debfe4d88e850032b6e256"
+    },
+    {
+      "worker": 2,
+      "utc": 1798176179.5719507,
+      "reason": "BlockingIOError(11, 'Resource temporarily unavailable')",
+      "state_sha": "e7470b8340d7bd1c6adc24c8e444e30619d1d5da5e663890b59b6ef0271ab531"
+    },
+    {
+      "worker": 3,
+      "utc": 1798176179.5715218,
+      "reason": "BlockingIOError(11, 'Resource temporarily unavailable')",
+      "state_sha": "3e117c1e573832d7dd3fdbf75c5e2ca8d15ce36459b3dd7c7fe31837ca49f24d"
+    }
+  ],
+  "pre_dispatch": [
+    {
+      "stage": "schedule",
+      "reason": "initial lookup had no non-core historical L keys",
+      "resolution": "verified additional background rows before any optimizer step",
+      "attempts": 0
+    },
+    {
+      "stage": "timer",
+      "reason": "child process name changed after exec",
+      "resolution": "matched actual benchmark child, retained original two tickets and metered full interval",
+      "attempts": 0
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "assets": "2e04047a73452b353fd8050f4aacfb353ef9a1de217def009696054995e94c22",
+  "files": {
+    "pilot.py": "36816fe7e806f8dd2212955dac0b46529877d815aebaad685ce6694ab15b687d",
+    "assets.py": "77e9bc477898cdc189047d54e4bda0419645dc2ad5f9a59b29553f6eb4b5cad0",
+    "budget.py": "3dde9a53e4c04753e416e2b0f7730d902b7b637fb08f702470a2ccd8a8e58b81",
+    "observe.py": "4eb90cd900bcb38cf0230f28493db7e6c224d288ef970b3d39be2a6b02cfd830"
+  },
+  "q": [
+    0.125,
+    0.375,
+    0.625,
+    0.875
+  ],
+  "phase": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "ns": 4,
+  "cache_paths": 1,
+  "cap": 0,
+  "subsets": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6
+    ],
+    [
+      7,
+      8,
+      9
+    ]
+  ],
+  "seed": 241225,
+  "probe_phase": 2,
+  "probe_max": 4,
+  "keep_probe": 4,
+  "repeat": "first+keep",
+  "p3_steps": [
+    0,
+    10,
+    50,
+    100
+  ],
+  "p2_steps": [
+    0,
+    1,
+    10,
+    100
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "tasks": [
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_A",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e072",
+      "run_id": "29d327034a664c0290c27db13f71bf8c",
+      "ticket": 1798175419.2972417
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_A",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e071",
+      "run_id": "de314264ebe04fc8ac758677801ea6b6",
+      "ticket": 1798175419.299072
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_B",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e070",
+      "run_id": "2446baee98a54ba1893d0a0033cca991",
+      "ticket": 1798175419.3006556
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_B",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e069",
+      "run_id": "df7e33d647ca48db9e866e443413dd7e",
+      "ticket": 1798175419.3020184
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_Bp",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e068",
+      "run_id": "7d7ea4c12b00467e895c512808304eb7",
+      "ticket": 1798175419.3035326
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_Bp",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e067",
+      "run_id": "7cbe25d084a24df997a82cd6ec4d9d6b",
+      "ticket": 1798175419.3049304
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_AB",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e066",
+      "run_id": "85ba3818b72a4243b9682c5b20df6732",
+      "ticket": 1798175419.3062654
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_AB",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e065",
+      "run_id": "1f87ea6b2cb54931bb1b7ca9d35c695e",
+      "ticket": 1798175419.3076158
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_ABp",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e064",
+      "run_id": "d21bc6d2de104485ab4ffe6aa422df29",
+      "ticket": 1798175419.3090756
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222241_ABp",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e063",
+      "run_id": "c460f2b848154acbbf42923ad0f9ef9e",
+      "ticket": 1798175419.31046
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222240_ABp",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e062",
+      "run_id": "47ec76867d9c4e23950b27374098ad55",
+      "ticket": 1798175419.311949
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222240_ABp",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e061",
+      "run_id": "52ee5241391e4679b1a340bc74880268",
+      "ticket": 1798175419.3135467
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222240_AB",
+      "case": "c038",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e060",
+      "run_id": "173aaf0b0ca7477d949129173195e43d",
+      "ticket": 1798175419.3149514
+    },
+    {
+      "group": "quiet",
+      "head": "quiet_1222240_AB",
+      "case": "c020",
+      "rep": "1",
+      "eval_seed": "0",
+      "job": "e059",
+      "run_id": "760ed2e9792a4354a75b12833621fd7d",
+      "ticket": 1798175419.3162923
+    }
+  ],
+  "groups": {
+    "pool1": [
+      65,
+      72,
+      8
+    ],
+    "pool2": [
+      63,
+      64,
+      2
+    ],
+    "pool3": [
+      59,
+      62,
+      2
+    ]
+  },
+  "seconds": 780,
+  "lock": "2f70584c6f767e6aee7ac6ef5d95c5120add5c9c168995b8f39fb1052a0b83d9",
+  "code": {
+    "lease.py": "f11e5fa06cb380d2d8af8c66c4273f051479af25b96ce1394c8123297e21ec16",
+    "parallel.py": "26463aadecec3450c8484b32c163dd4099468205b324804f5ccc68273f83a717",
+    "reserve.py": "a1fed89acc5db8672bdc54e7f3b847703d0a3a92bc6a0347d2339437d9ae10a0"
+  },
+  "renderer": {
+    "renderer.sh": "cf541112b2529ba3749f13173211ff70e5a958edafc4d9ce68882fb1b10b3dad",
+    "renderer9.sh": "4d435a17fcd64b19240cbcc5ea34af54b6337b601488d0697f6beb62ee2e4e2e"
+  }
+}

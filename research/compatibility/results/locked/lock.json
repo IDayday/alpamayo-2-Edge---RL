@@ -1,0 +1,19 @@
+{
+  "base": "5dd51b6e9ae91832673b73f0828897be282c8430",
+  "files": {
+    "eval.csv": "e7bdb8b5b1032a2b080d9a12fe3d2bc2a451a0fe62931608588df65a1308db23",
+    "p2.csv": "7d0adf26ad288f63f8428e51844d4748558ff253f4532ddb5c1f7a7fb58892cf",
+    "slots.csv": "794cdd656bd89a5d55eeda26899bec72f6d2aabb93de41c2f19b43086e24a0a8",
+    "train.csv": "348be3d39f2f8823178329ba2af43dc767d0eb552854a3d6e998e0d128adc7ee",
+    "triples.csv": "e1c311510706956873cd962d404354fff8bce538a3423cede49c53f257afe103"
+  },
+  "limits": {
+    "gpu_hours": 8,
+    "native_episodes": 84,
+    "p2_updates": 1100,
+    "p3_updates": 3000
+  },
+  "p1_root": "0d84603065b90d54f45f57f1a20b383cc78bd6231fb53cd3e6b9bb15ea5bbab3",
+  "plan": "1c6c0fb1153bfcfb1621ab4926493193a48b90cc8818d969d381fd31ea816cab",
+  "tool": "fae8e2279eb1fd9151274c0dbef62be917bb0253b0f5e21c35cd1b475ca93d6b"
+}

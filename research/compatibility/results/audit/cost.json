@@ -1,0 +1,175 @@
+{
+  "gpu_hours": 6.13924934261375,
+  "jobs": [
+    {
+      "job": "core",
+      "devices": 1,
+      "start": 1798173275.114377,
+      "end": 1798173352.993165,
+      "seconds_charged": 77.87878799438477,
+      "status": 0,
+      "command": [
+        "bash",
+        "$P/env.sh",
+        "$CODE/observe.py",
+        "core"
+      ],
+      "allocation": [
+        "A0"
+      ]
+    },
+    {
+      "job": "extra",
+      "devices": 1,
+      "start": 1798173382.409895,
+      "end": 1798173514.9948757,
+      "seconds_charged": 132.58498072624207,
+      "status": 0,
+      "command": [
+        "bash",
+        "$P/env.sh",
+        "$CODE/observe.py",
+        "extra"
+      ],
+      "allocation": [
+        "A0"
+      ]
+    },
+    {
+      "job": "p2",
+      "devices": 2,
+      "start": 1798173567.2807598,
+      "end": 1798173750.4079306,
+      "seconds_charged": 366.25434160232544,
+      "status": 0,
+      "command": [
+        "bash",
+        "$P/env.sh",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc_per_node=2",
+        "$CODE/fit.py",
+        "p2"
+      ],
+      "allocation": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "job": "p3",
+      "devices": 2,
+      "start": 1798173753.3037944,
+      "end": 1798174199.3234463,
+      "seconds_charged": 892.039303779602,
+      "status": 0,
+      "command": [
+        "bash",
+        "$P/env.sh",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc_per_node=2",
+        "$CODE/fit.py",
+        "p3"
+      ],
+      "allocation": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "job": "native",
+      "devices": 6,
+      "start": 1798174226.6086018,
+      "end": 1798176615.5196998,
+      "seconds_charged": 14333.466588020325,
+      "status": 1,
+      "command": [
+        "python3",
+        "-u",
+        "code/episodes.py",
+        "54500",
+        "24"
+      ],
+      "allocation": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ]
+    },
+    {
+      "job": "pool1",
+      "devices": 8,
+      "start": 1798175428.1091938,
+      "end": 1798175909.8416336,
+      "seconds_charged": 3853.8595180511475,
+      "status": 0,
+      "command": [
+        "python3",
+        "-u",
+        "code/parallel.py",
+        "54600",
+        "8"
+      ],
+      "allocation": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "job": "pool2",
+      "devices": 2,
+      "start": 1798175428.3266075,
+      "end": 1798176180.160398,
+      "seconds_charged": 1503.6675810813904,
+      "status": 0,
+      "command": [
+        "python3",
+        "-u",
+        "code/parallel.py",
+        "54610",
+        "2"
+      ],
+      "allocation": [
+        "C0",
+        "C1"
+      ]
+    },
+    {
+      "job": "pool3",
+      "devices": 2,
+      "start": 1798175428.3343074,
+      "end": 1798175899.1075735,
+      "seconds_charged": 941.5465321540833,
+      "status": 0,
+      "command": [
+        "python3",
+        "-u",
+        "code/parallel.py",
+        "54620",
+        "4"
+      ],
+      "allocation": [
+        "A6",
+        "A7"
+      ]
+    }
+  ],
+  "updates": {
+    "P1": 0,
+    "P2": 1100,
+    "P3": 3000
+  },
+  "starts": 84
+}

@@ -1,0 +1,29 @@
+{
+  "base": "5dd51b6e9ae91832673b73f0828897be282c8430",
+  "files": {
+    "edges.csv": "26de7ddbe01cb05a1a2d9051c54d4278c687b2423f22fc700f6dfc6f1f208bd9",
+    "keep.csv": "1b2356343319a8ace1365218435a5127b4a68a77e8fe0c7d519c744c97840f70",
+    "root_template.csv": "6f99d62068147fc819e0e921aaa1b154490437b9e97c4dd0d68fb47e40845b47",
+    "teachers.csv": "6700d06455f567a5f7d247aeb5afc3b5e088e6ce8d7ae9dbf2b72c868403dc2a"
+  },
+  "library": "681b0fda6d6ed10f5d0a9b48942ddaf198cc220df6104cd29dca715cf8fa0e2e",
+  "limits": {
+    "gpu_hours": 8,
+    "native_episodes": 84,
+    "p2_updates": 1100,
+    "p3_updates": 3000
+  },
+  "parent": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+  "pins": {
+    "h2h3/stage1/audit/teachers.csv": "23e06f62f7b3c7026a8bead1e64548f425dd564896c0f48236f3773dabfa81e0",
+    "h2h3/stage1/design/G00.json": "83b061dac81234520654420b9ae1f753dfa315dda2436b64c6ded4bd10fa7562",
+    "h2h3/stage1/design/cases.csv": "52281bd73e448571e091920e1809213c84f0ed322ba0bfd7b8584efec292e504",
+    "h2h3/stage1/design/choices.csv": "479e87b9374e5d1677f97a1f3676e0b2eaacc60770c4c69337123c130147f2d5",
+    "h2h3/stage15/results/B/checkpoints.csv": "1e8e6a0c10a0ad6422b7e760d9c375e7ee2263b9f2f4a5ca0f1d1712a7f949d5",
+    "h2h3/stage15/results/D/catalog.csv": "f004fa4f328581a512846637b5a1832d903f000c8a46b97790fae0d5d5242338",
+    "h2h3/stage15/results/D/pairs.csv": "25564a755d9d97fb0e1dc6dd782e745870e1d3427207077399c0af12c02eb76f",
+    "h2h3/stage15/results/D/teachers.csv": "a6b5c453fec0f687f43367012ff70f640281fd78aaa43bb908836e2572da18ae",
+    "recipe.json": "ff41b50697e77fbe5310fed38014973af9248288dac214f436de67d133dce2e9"
+  },
+  "tool": "fae8e2279eb1fd9151274c0dbef62be917bb0253b0f5e21c35cd1b475ca93d6b"
+}

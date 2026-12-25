@@ -1,0 +1,12 @@
+{
+  "schedule": "a0e0dc9662761f3946ed85dcc779799d7d9e5d6a497a264ae1b781a27d012d7e",
+  "files": {
+    "warm_gram.npz": "13d640e26e46c7c8f88521fd5efc2a620d85a531a5bf52881d2e4dd755e13e6f",
+    "pre_probes.jsonl": "414f4b82bb78e4c0ae6a898e4469f9c1c1bf71a9047064afa05318c78b6fd24a",
+    "planned.jsonl": "a2cdc115d900306e77353197a0c64beabaca2f6e227837251d305545e920ee81",
+    "background.csv": "08ca3efef2f4aec9baa6974ac8c6cab43fb8db6728ffad61d73a406ec58435d3",
+    "inject.csv": "0d9f08c2fb1f07b1637f2ef4789edafe95895c81b9f0d3724b103f3569a933be"
+  },
+  "warm": "896e72530a457f3d42f9d47a82dc29cf002798f8cb06126f754424af0205cecc",
+  "time": 1798173622.2949128
+}

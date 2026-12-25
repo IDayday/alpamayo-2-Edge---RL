@@ -1,0 +1,40 @@
+{
+  "files": {
+    "P2/background.csv": "08ca3efef2f4aec9baa6974ac8c6cab43fb8db6728ffad61d73a406ec58435d3",
+    "P2/inject.csv": "0d9f08c2fb1f07b1637f2ef4789edafe95895c81b9f0d3724b103f3569a933be",
+    "P3/slots.csv": "bdf83f5fa7fbb1a2bdbc90870dfe8307236b53cacc452b7b23965296792c013f",
+    "P3/prefix.csv": "a5134886ec35f8e698911821c2e1c5a3b4dd96d70b6a227f6d9cebea8b3d490d",
+    "audit/probes.csv": "c406c42ccd9f51b5a6df10cffb28f4477c8e06f31189447954ecb74446fbb091",
+    "audit/features.csv": "fc5f87b71e7a265eb6efa752ff36a9b3fb10d1398618f71fefad9970d9589e51",
+    "audit/background_features.csv": "99ddfbfbcfbda79d88aba499bf1c33eca52a14fa54507812a12961d8316d77df",
+    "audit/partitions.csv": "ce0f26d720b44a73dde255b78d2232422312a1c6f18abdbc6f2b4b22582c30c3",
+    "audit/assets.json": "2e04047a73452b353fd8050f4aacfb353ef9a1de217def009696054995e94c22",
+    "locked/lock.json": "a37cf736393f33c72accd8875c369f3e0689806eb14564e1ef3af0246608374b",
+    "background.json": "9fdd3d07a3de5fa5caa22ad37eaed62c0dab3d09ac407d11e0caf229b4cc2a23",
+    "code/assets.py": "77e9bc477898cdc189047d54e4bda0419645dc2ad5f9a59b29553f6eb4b5cad0",
+    "code/budget.py": "3dde9a53e4c04753e416e2b0f7730d902b7b637fb08f702470a2ccd8a8e58b81",
+    "code/fit.py": "9a70ebd6580d4b7556ba13641ba0176b5e3fb02069a6673052171c2323868fad",
+    "code/gram.py": "7f4df68a7f87633dbe31c7808548bdcf8d1402dd5e111d9c2a48e9db7b3d832b",
+    "code/observe.py": "4eb90cd900bcb38cf0230f28493db7e6c224d288ef970b3d39be2a6b02cfd830",
+    "code/partitions.py": "910594ab07ae0c451557259fb33b85233436326dd348d536b33ae36f80d3344c",
+    "code/pilot.py": "36816fe7e806f8dd2212955dac0b46529877d815aebaad685ce6694ab15b687d",
+    "code/schedule.py": "607bacba8ba70e0da2033ea284ef4904d2b9aca78cdd219045b7fe45126aa869"
+  },
+  "time": 1798173547.3465204,
+  "recipe": {
+    "world": 2,
+    "steps": 3000,
+    "lr": 8e-06,
+    "ns": 4,
+    "depth": 5,
+    "mode": "tracking",
+    "preserve": 1.0,
+    "warm": 80,
+    "cool": 900
+  },
+  "clip": 1,
+  "denominator": 8,
+  "cap": 0,
+  "optimizer": "AdamW fused, no decay",
+  "warm_seed": 241225
+}

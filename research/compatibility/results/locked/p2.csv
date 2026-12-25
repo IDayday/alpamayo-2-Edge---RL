@@ -1,0 +1,11 @@
+group,arm,seed,steps
+wide1,null,241225,100
+wide1,B,241225,100
+wide1,Bp,241225,100
+wide1,B_repeat,241225,100
+wide2,null,241225,100
+wide2,B,241225,100
+wide2,Bp,241225,100
+quiet,null,241225,100
+quiet,B,241225,100
+quiet,Bp,241225,100

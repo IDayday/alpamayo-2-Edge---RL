@@ -1,0 +1,50 @@
+{
+  "git": "347032ac5c0aa21cdded26c5cb17357bb7b81d14",
+  "heads": {
+    "root": "18e54e4b60ca24103d5b23f91a6c90b7fb4ea02604668b77896b5c665bdb097c",
+    "G00_100": "db6b4f230a8c416051acc69ee90a67cb64be8414dc03a4c618862802bcef3dc3",
+    "G00_500": "ed72ea9cebe22f784e5d6c74cced59ca5ca8e709d99ebedd1da14a58e9d08176"
+  },
+  "code": {
+    "learn.py": "6981303531d222fc5f05a38be264cbbfeb0b31696cadabbdcd9d9f81eb0407e3",
+    "tail.py": "112c63b88c4529502e75ac7cb205ca508271d04901e27b85ec12e178d6c219cf",
+    "response.py": "a1ff1e8bd191754ad62b956abe4b9e0219004e15bcd63f82c0095a8de83b7c92",
+    "tracker.py": "30c253c0c58d1607f2502d46be6e9d3bb6f7be9324f461e3f6e7cd09b5b49f49",
+    "library.py": "b0bbdb986aef6216f2881c48e0b07d7e58576b4ea30660708a099b0f0ca2d48a",
+    "commands.py": "4746c90283c15d8faf0a4d3dffd9bd12e5856219fef0452b09a23badb587ad00",
+    "choose.py": "36fb0439262fab29e8e41c70d39a7cfb1f7cae414c42dfb212a7cb1cdc929514",
+    "episode_base.sh": "677500699830f2e224b7975d641c218b8dd171980257dbb7bcd402e1b12e4be1",
+    "pool_base.py": "f496c3a03bde7359e556626853eb2efa7627799311db7b934ecf4431c980bcc9",
+    "final_resident.py": "b84e891723994168fc95d0c10de22b60108959f4d76b285f599ff90261fc9ddf",
+    "edge_server.py": "3f30039467905b3f69619f3f62d90c8575764a5148251f12a2179e48b2dd3a4a"
+  },
+  "study": "9ebe75f8b3f4dd15dbed28f9dc4d70d6883a7cfbb76c6b6dd58d78d0d8e1f0a2",
+  "built": {
+    "tag": "main",
+    "library": "681b0fda6d6ed10f5d0a9b48942ddaf198cc220df6104cd29dca715cf8fa0e2e",
+    "proxy": "00b582c3e9c55266d5bba80cec12a5cc8ff0340058ad9943509edaaaa197aea3",
+    "tune": "1f5e8c3af9a9067a7e5dfae2c7bd264237b7fbf8a76e1657b557025ffbd4d6f5",
+    "n": 7251,
+    "partial": false
+  },
+  "basis": "4bba5a4bfff63b4e70aa34b04cd3486be4531118b78d969570e8bcacac669b82",
+  "feature_list": "1a32da7ef02cbd18033350a545f2ffc91661e2d31ae51fb00bc8647b461f281f",
+  "plan": "1c6c0fb1153bfcfb1621ab4926493193a48b90cc8818d969d381fd31ea816cab",
+  "recipe": {
+    "world": 2,
+    "steps": 3000,
+    "lr": 8e-06,
+    "ns": 4,
+    "depth": 5,
+    "mode": "tracking",
+    "preserve": 1.0,
+    "warm": 80,
+    "cool": 900
+  },
+  "n": 1532,
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "python": "3.12.12",
+  "cap": 0,
+  "noise_paths": 1
+}
