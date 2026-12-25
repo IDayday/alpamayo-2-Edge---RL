@@ -1,0 +1,4 @@
+job,component,state,reason,action
+n029,renderer,startup_error,port temporarily occupied during server startup,keep original evaluator waiting
+n029,renderer_recovery,import_error,earlier native module resolved first,prioritize local adapter
+n029,renderer_recovery,serving,port available,reconnect original evaluator before frame 0

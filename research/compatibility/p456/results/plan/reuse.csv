@@ -1,0 +1,5 @@
+stage,seed,arm,head,case,mode,source_stage,source_job
+P5,1222240,B,wide1_1222240_B,c065,full,P4,n005
+P5,1222240,Bp,wide1_1222240_Bp,c065,full,P4,n007
+P5,1222241,Bp,wide1_1222241_Bp,c065,full,P4,n020
+P5,1222241,B,wide1_1222241_B,c065,full,P4,n022

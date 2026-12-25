@@ -1,0 +1,17 @@
+job,stage,head,case,train_seed,mode,rep,eval_seed,first_control,initial_head,swap_before_query,actual_swap,fallback,rc,success,goal,termination,contacts,attributed,terminal_frame,DS,route,status
+n027,P5,p5_1222240_A,c140,1222240,full,1,0,8,p5_1222240_A,,,0,0,1,1,goal_reached,0,True,386,100.0,100.0,done
+n028,P5,p5_1222240_A,c065,1222240,full,1,0,8,p5_1222240_A,,,0,0,0,1,goal_reached,0,True,224,98.369,100.0,done
+n029,P5,wide1_1222240_B,c140,1222240,full,1,0,8,wide1_1222240_B,,,0,0,0,0,contact_at_fault,1,True,50,5.32,10.64,done
+n030,P5,wide1_1222240_Bp,c140,1222240,full,1,0,8,wide1_1222240_Bp,,,0,0,0,0,contact_at_fault,1,True,53,5.584,11.17,done
+n031,P5,p5_1222240_AB,c140,1222240,full,1,0,8,p5_1222240_AB,,,0,0,1,1,goal_reached,0,True,388,100.0,100.0,done
+n032,P5,p5_1222240_AB,c065,1222240,full,1,0,8,p5_1222240_AB,,,0,0,0,0,off_drivable,0,True,185,70.424,72.59,done
+n033,P5,p5_1222240_ABp,c140,1222240,full,1,0,8,p5_1222240_ABp,,,0,0,1,1,goal_reached,0,True,397,100.0,100.0,done
+n034,P5,p5_1222240_ABp,c065,1222240,full,1,0,8,p5_1222240_ABp,,,0,0,1,1,goal_reached,0,True,216,100.0,100.0,done
+n035,P5,p5_1222241_ABp,c140,1222241,full,1,0,8,p5_1222241_ABp,,,0,0,1,1,goal_reached,0,True,392,100.0,100.0,done
+n036,P5,p5_1222241_ABp,c065,1222241,full,1,0,8,p5_1222241_ABp,,,0,0,0,1,goal_reached,0,True,222,95.581,100.0,done
+n037,P5,p5_1222241_AB,c140,1222241,full,1,0,8,p5_1222241_AB,,,0,0,1,1,goal_reached,0,True,373,100.0,100.0,done
+n038,P5,p5_1222241_AB,c065,1222241,full,1,0,8,p5_1222241_AB,,,0,0,0,0,off_drivable,0,True,185,71.17,73.35,done
+n039,P5,wide1_1222241_Bp,c140,1222241,full,1,0,8,wide1_1222241_Bp,,,0,0,0,0,contact_at_fault,1,True,53,5.584,11.17,done
+n040,P5,wide1_1222241_B,c140,1222241,full,1,0,8,wide1_1222241_B,,,0,0,0,0,contact_at_fault,1,True,51,5.32,10.64,done
+n041,P5,p5_1222241_A,c140,1222241,full,1,0,8,p5_1222241_A,,,0,0,1,1,goal_reached,0,True,386,100.0,100.0,done
+n042,P5,p5_1222241_A,c065,1222241,full,1,0,8,p5_1222241_A,,,0,0,0,0,off_drivable,0,True,179,69.855,72.59,done
