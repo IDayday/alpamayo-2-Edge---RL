@@ -1,0 +1,13 @@
+head,step,source,init,control_head,group
+p13b_1222240_AB_sham,50,new,root,p5_1222240_AB,
+p13b_1222240_AB_sham,100,new,root,p5_1222240_AB,
+p13b_1222240_B_mask193,50,new,root,wide1_1222240_B,
+p13b_1222240_B_mask193,100,new,root,wide1_1222240_B,
+p13b_1222240_B_sham,50,new,root,wide1_1222240_B,
+p13b_1222240_B_sham,100,new,root,wide1_1222240_B,
+p13b_1222241_AB_sham,50,new,root,p5_1222241_AB,
+p13b_1222241_AB_sham,100,new,root,p5_1222241_AB,
+p13b_1222241_B_mask193,50,new,root,wide1_1222241_B,
+p13b_1222241_B_mask193,100,new,root,wide1_1222241_B,
+p13b_1222241_B_sham,50,new,root,wide1_1222241_B,
+p13b_1222241_B_sham,100,new,root,wide1_1222241_B,

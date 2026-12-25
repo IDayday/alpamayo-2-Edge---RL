@@ -1,0 +1,9 @@
+job,stage,head,case,purpose,rep,eval_seed,mode,reuse_job,train_seed,block,position,initial_head,swap_before_query,first_control,group,actual_swap,fallback,rc,success,goal,termination,contacts,attributed,terminal_frame,comfort,DS,route,status
+p13c_1222241_148_r1_p1,P13c,p11c_1222241_AB_c140-0_c065-14_mask193,c065,switch,1,0,swap,,1222241,p13c_1222241_148_r1,1,p5_1222241_AB,148,8,AB,148,0,0,1,1,goal_reached,0,True,227,1.0,100.0,100.0,done
+p13c_1222241_148_r1_p2,P13c,p5_1222241_AB,c065,switch,1,0,swap,,1222241,p13c_1222241_148_r1,2,p11c_1222241_AB_c140-0_c065-14_mask193,148,8,AB,148,0,0,1,1,goal_reached,0,True,227,1.0,100.0,100.0,done
+p13c_1222241_173_r1_p1,P13c,p11c_1222241_AB_c140-0_c065-14_mask193,c065,switch,1,0,swap,,1222241,p13c_1222241_173_r1,1,p5_1222241_AB,173,8,AB,173,0,0,0,0,off_drivable,0,True,185,1.0,71.17,73.35,done
+p13c_1222241_173_r1_p2,P13c,p5_1222241_AB,c065,switch,1,0,swap,,1222241,p13c_1222241_173_r1,2,p11c_1222241_AB_c140-0_c065-14_mask193,173,8,AB,173,0,0,0,1,goal_reached,0,True,227,1.0,97.187,100.0,done
+p13c_1222241_148_r2_p1,P13c,p5_1222241_AB,c065,switch,2,0,swap,,1222241,p13c_1222241_148_r2,1,p11c_1222241_AB_c140-0_c065-14_mask193,148,8,AB,148,0,0,0,1,goal_reached,0,True,227,1.0,98.465,100.0,done
+p13c_1222241_148_r2_p2,P13c,p11c_1222241_AB_c140-0_c065-14_mask193,c065,switch,2,0,swap,,1222241,p13c_1222241_148_r2,2,p5_1222241_AB,148,8,AB,148,0,0,0,0,off_drivable,0,True,185,1.0,71.164,73.35,done
+p13c_1222241_173_r2_p1,P13c,p5_1222241_AB,c065,switch,2,0,swap,,1222241,p13c_1222241_173_r2,1,p11c_1222241_AB_c140-0_c065-14_mask193,173,8,AB,173,0,0,0,1,goal_reached,0,True,227,1.0,97.187,100.0,done
+p13c_1222241_173_r2_p2,P13c,p11c_1222241_AB_c140-0_c065-14_mask193,c065,switch,2,0,swap,,1222241,p13c_1222241_173_r2,2,p5_1222241_AB,173,8,AB,173,0,0,0,0,off_drivable,0,True,185,1.0,71.17,73.35,done

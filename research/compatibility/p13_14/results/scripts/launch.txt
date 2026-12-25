@@ -1,0 +1,19 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+export OUT="$R/research/compatibility/p13_14/results"
+cp "$PLAN"/design/*.csv "$O/plan/"
+bash "$OUT/scripts/run.sh" all
+# Recover FM4 initialization after registering the aggregate task identifier
+bash "$OUT/scripts/recover_fm.sh"
+# Additional worker-1 authorization. Transfer untouched whole blocks at existing block boundaries.
+python "$OUT/scripts/extend.py"
+# The task indices and device allocation are recorded in scripts/commands.csv.
+bash "$OUT/scripts/run.sh" all
+# Dispatch remaining untouched blocks as earlier lanes become free.
+bash "$OUT/scripts/rebalance.sh"
+# Finish each active block on its original lane and route only its untouched future blocks.
+python "$OUT/scripts/route.py"
+# Serialize archive generation after a duplicate-controller temporary-file conflict.
+python "$OUT/scripts/export.py"
+python "$OUT/scripts/finalize.py"
