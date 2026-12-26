@@ -1,6 +1,6 @@
 """Shared memory reservations and dynamic admission within the retained resource pool."""
 from jobs import *
-import subprocess
+import subprocess,shlex
 HOSTS={'35e0':'zhangt-tsinghua-35e0','worker-1':'zhangt-tsinghua-worker-1','worker-6':'zhangt-tsinghua-worker-6','worker-7':'zhangt-tsinghua-worker-7'}
 def commands():
     p=O/'commands'
@@ -12,16 +12,32 @@ def capacity(hosts):
     base=js(O/'dispatch/baseline.json') if (O/'dispatch/baseline.json').exists() else {}
     for host in hosts:
         if not core.get('withdrawn_container_hosts',{}).get(HOSTS[host],{}).get('allowed',True):continue
-        raw=subprocess.check_output(['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=15',host,'nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv,noheader,nounits'],text=True,timeout=30)
+        allocations=[];roots=[]
+        for path in (O/'allocations').glob('*.json'):
+            a=js(path)
+            if a['worker']==host and not (O/'logs'/(a['tag']+'.rc')).exists():
+                allocations.append(a);pid=O/'logs'/(a['tag']+'.pid')
+                if pid.exists():roots.append(int(pid.read_text().strip()))
+        command='python3 '+shlex.quote(str(CODE/'gpu_meter.py'))+' '+shlex.quote(json.dumps(roots))
+        try:
+            raw=subprocess.check_output(['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=15',host,command],text=True,timeout=30)
+            measurements=json.loads(raw)
+        except (subprocess.SubprocessError,OSError,ValueError) as exc:
+            with (O/'resources.jsonl').open('a') as f:print(json.dumps(dict(time=time.time(),worker=host,event='resource_query_error',error=type(exc).__name__)),file=f)
+            continue
         reserves={g:0 for g in range(8)}
         for p in (O/'allocations').glob('*.json'):
             a=js(p)
             if a['worker']==host and not (O/'logs'/(a['tag']+'.rc')).exists():
                 for g,amount in zip(a['devices'],a['reserve']):reserves[int(g)]+=amount
-        for line in raw.splitlines():
-            g,used,free,load=map(int,line.split(','));key=host+':'+str(g)
-            if key not in base:base[key]=free
-            out.append(dict(worker=host,gpu=g,load=load,free=min(free,base[key]-reserves[g]),actual_free=free,used=used,reserved=reserves[g],added=0))
+        for r in measurements:
+            g=r['gpu'];free=r['actual_free'];key=host+':'+str(g)
+            # Current private process trees distinguish owned allocations from external occupancy.
+            # Full peak+margin reservations remain charged even before a child allocates CUDA memory.
+            base[key]=free+r['owned_MiB']
+            out.append(dict(worker=host,gpu=g,load=r['load'],free=min(free,base[key]-reserves[g]),
+                actual_free=free,used=r['used'],owned_MiB=r['owned_MiB'],owned_processes=r['owned_processes'],
+                external_MiB=max(0,r['used']-r['owned_MiB']),reserved=reserves[g],added=0))
     write(O/'dispatch/baseline.json',base)
     with (O/'resources.jsonl').open('a') as f:
         for r in out:print(json.dumps(dict(time=time.time(),**r)),file=f)
