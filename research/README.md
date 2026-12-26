@@ -1,6 +1,8 @@
 # 如何选择学生能学会的闭环修正轨迹
 
-**当前执行 · 全量示范选择实验**　[三项研究问题和证据缺口](full_selection/README.md) · [判据与研究分支](full_selection/PROTOCOL.md) · [服务器执行单](full_selection/SERVER_TASK.md) · [训练清单](full_selection/design/train.csv)
+**当前执行 · C 轮候选范围复查**　[研究决策和实验设计](selection_scope/README.md) · [预定判据](selection_scope/PROTOCOL.md) · [服务器执行单](selection_scope/SERVER_TASK.md) · [固定任务生成器](selection_scope/plan.py)
+
+**已完成 · A 轮全量示范选择实验**　[全量结果](full_selection/results/) · [三项研究问题和证据缺口](full_selection/README.md) · [判据与研究分支](full_selection/PROTOCOL.md) · [服务器执行单](full_selection/SERVER_TASK.md) · [训练清单](full_selection/design/train.csv)
 
 **已暂停 · P29–P30**　[有限接管、交还与续训后的自主修复](compatibility/p29_30/README.md) · [服务器执行单](compatibility/p29_30/SERVER_TASK.md) · [固定队列生成器](compatibility/p29_30/plan.py)
 

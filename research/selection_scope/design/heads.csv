@@ -1,0 +1,4 @@
+head,arm,seed,source,run,template,step,episodes,eval_seed
+C41_B,B,1222241,Y_C,u_either2,u_either2,3000,280,0
+C41_J,J,1222241,O,scopeC_41_J,u_main,3000,280,0
+C41_P,P,1222241,O,scopeC_41_P,u_team,3000,280,0
