@@ -1,0 +1,29 @@
+root,joint,next_run,n,success,lost
+0,0,j_plain,40,8,
+0,0,j_adapt,40,8,
+0,0,j_clip,40,7,
+0,0,j_protected,40,7,
+0,0,j_protected_rep,40,7,
+0,0,j_protected2,40,9,
+0,0,j_protected3,40,8,
+0,1,j_plain,19,15,c065 c107 c134 c267
+0,1,j_adapt,19,16,c065 c203 c267
+0,1,j_clip,19,14,c065 c107 c134 c203 c267
+0,1,j_protected,19,17,c065 c267
+0,1,j_protected_rep,19,16,c065 c134 c267
+0,1,j_protected2,19,15,c065 c203 c238 c267
+0,1,j_protected3,19,15,c065 c149 c238 c267
+1,0,j_plain,9,6,
+1,0,j_adapt,9,3,
+1,0,j_clip,9,6,
+1,0,j_protected,9,7,
+1,0,j_protected_rep,9,6,
+1,0,j_protected2,9,4,
+1,0,j_protected3,9,4,
+1,1,j_plain,212,203,c037 c039 c059 c101 c109 c129 c138 c185 c268
+1,1,j_adapt,212,208,c059 c109 c129 c138
+1,1,j_clip,212,206,c052 c059 c069 c101 c129 c138
+1,1,j_protected,212,207,c052 c059 c069 c101 c138
+1,1,j_protected_rep,212,207,c052 c059 c069 c101 c138
+1,1,j_protected2,212,202,c037 c039 c052 c059 c101 c109 c129 c138 c214 c262
+1,1,j_protected3,212,204,c052 c059 c068 c069 c101 c109 c138 c180

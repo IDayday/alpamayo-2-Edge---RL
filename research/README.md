@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**P23–P24 实验计划**　[P21–P22 结果与研究决策](compatibility/p23_24/EVIDENCE.md) · [成功行为回放的机制和复现](compatibility/p23_24/README.md) · [服务器执行单](compatibility/p23_24/SERVER_TASK.md) · [固定任务表](compatibility/p23_24/design/)
+
 **P21–P22 实验计划**　[P19–P20 结果与研究决策](compatibility/p21_22/EVIDENCE.md) · [继续监督与学生成功行为保留](compatibility/p21_22/README.md) · [服务器执行单](compatibility/p21_22/SERVER_TASK.md) · [固定任务表](compatibility/p21_22/design/)
 
 **P19–P20 实验计划**　[P17–P18 结果与研究决策](compatibility/p19_20/EVIDENCE.md) · [示范曝光、迁移和修复入口](compatibility/p19_20/README.md) · [服务器执行单](compatibility/p19_20/SERVER_TASK.md) · [固定任务表](compatibility/p19_20/design/)
