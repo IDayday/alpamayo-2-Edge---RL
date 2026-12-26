@@ -1,5 +1,7 @@
 # 如何选择学生能学会的闭环修正轨迹
 
+**P29–P30 实验计划**　[有限接管、交还与续训后的自主修复](compatibility/p29_30/README.md) · [服务器执行单](compatibility/p29_30/SERVER_TASK.md) · [固定队列生成器](compatibility/p29_30/plan.py)
+
 **P27–P28 实验计划**　[P25–P26 逐项结果与研究决策](compatibility/p27_28/EVIDENCE.md) · [噪声分段干预与同一输入的双噪声训练](compatibility/p27_28/README.md) · [服务器执行单](compatibility/p27_28/SERVER_TASK.md) · [固定队列](compatibility/p27_28/design/)
 
 **P25–P26 实验计划**　[P23–P24 结果与研究决策](compatibility/p25_26/EVIDENCE.md) · [成功前段能否迁移给另一名学生](compatibility/p25_26/README.md) · [服务器执行单](compatibility/p25_26/SERVER_TASK.md) · [固定任务表](compatibility/p25_26/design/)
