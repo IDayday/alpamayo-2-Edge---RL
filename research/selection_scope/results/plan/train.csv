@@ -1,0 +1,3 @@
+run,arm,bank,template,parent,seed,steps,save_for_eval,world,depth,ns,lr,warm,cool,cap
+scopeC_41_J,J,C,u_main,j_protected,1222241,3000,3000,2,5,4,8e-6,80,900,0.2068367600440979
+scopeC_41_P,P,C,u_team,j_protected,1222241,3000,3000,2,5,4,8e-6,80,900,0.2068367600440979
