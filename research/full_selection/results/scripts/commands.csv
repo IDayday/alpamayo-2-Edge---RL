@@ -18,12 +18,12 @@ worker-1,fixed_A42_J,0,fixed,A42_J,0
 worker-6,fixed_A42_N2k,7,fixed,A42_N2k,0
 worker-6,fixed_A41_N2k,6,fixed,A41_N2k,0
 worker-1,fixed_A42_N,3,fixed,A42_N,0
-worker-1,fixed_A41_R1,2,fixed,A41_R1,running
-worker-1,fixed_A41_Y,4,fixed,A41_Y,running
-worker-1,fixed_A42_R1,5,fixed,A42_R1,running
-worker-1,fixed_A42_R2,6,fixed,A42_R2,running
-worker-1,fixed_A41_R2,0,fixed,A41_R2,running
-worker-1,fixed_A41_X,1,fixed,A41_X,running
+worker-1,fixed_A41_R1,2,fixed,A41_R1,0
+worker-1,fixed_A41_Y,4,fixed,A41_Y,0
+worker-1,fixed_A42_R1,5,fixed,A42_R1,0
+worker-1,fixed_A42_R2,6,fixed,A42_R2,0
+worker-1,fixed_A41_R2,0,fixed,A41_R2,0
+worker-1,fixed_A41_X,1,fixed,A41_X,0
 35e0,fixed_A41_N,0,fixed,A41_N,0
 35e0,fixed_A42_Y,1,fixed,A42_Y,0
 35e0,native_56000,2,native,Native 56000 1 1 2 3 4 5 6 7 8,running
@@ -125,3 +125,9 @@ worker-1,native_56376,3,native,Native 56376 1 209 210 211 212 213 214 215 216,ru
 35e0,native_56380,0,native,Native 56380 1 233 234 235 236 237 238 239 240,running
 35e0,native_56384,1,native,Native 56384 1 241 242 243 244 245 246 247 248,running
 worker-6,native_56388,0,native,Native 56388 1 265 266 267 268 269 270 271 272,running
+worker-1,native_56392,1,native,Native 56392 1 273 274 275 276 277 278 279 280,running
+worker-1,native_56396,2,native,Native 56396 1 297 298 299 300 301 302 303 304,running
+worker-1,native_56400,4,native,Native 56400 1 305 306 307 308 309 310 311 312,running
+worker-1,native_56404,0,native,Native 56404 1 329 330 331 332 333 334 335 336,running
+worker-1,native_56408,5,native,Native 56408 1 337 338 339 340 341 342 343 344,running
+worker-1,native_56412,6,native,Native 56412 1 361 362 363 364 365 366 367 368,running
