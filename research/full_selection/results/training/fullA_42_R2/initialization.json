@@ -1,0 +1,1 @@
+{"run": "fullA_42_R2", "parent": "RC102", "seed": 1222242, "optimizer": "fresh fused AdamW", "resume_step": 0, "mode_training": false, "source": "original full A learn.order and learn.train recipe", "time": 1798299381.8626468}

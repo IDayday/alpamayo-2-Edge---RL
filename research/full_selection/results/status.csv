@@ -1,0 +1,11 @@
+job,head,run,stage,mode,state,progress,start,end,devices,source
+fullA_41_N,fullA_41_N,fullA_41_N,Training,train,done,3000,1798299382.357936,1798299681.7205567,2,O
+fullA_41_R1,fullA_41_R1,fullA_41_R1,Training,train,done,3000,1798299371.9511926,1798299676.4745138,2,O
+fullA_41_R2,fullA_41_R2,fullA_41_R2,Training,train,done,3000,1798299388.1555324,1798299678.1271207,2,O
+fullA_41_X,fullA_41_X,fullA_41_X,Training,train,done,3000,1798299363.1405618,1798299676.6624877,2,O
+fullA_41_Y,fullA_41_Y,fullA_41_Y,Training,train,done,3000,1798299378.936919,1798299675.2583702,2,O
+fullA_42_N,fullA_42_N,fullA_42_N,Training,train,done,3000,1798299381.740397,1798299663.904079,2,O
+fullA_42_R1,fullA_42_R1,fullA_42_R1,Training,train,done,3000,1798299381.8737366,1798299665.9900146,2,O
+fullA_42_R2,fullA_42_R2,fullA_42_R2,Training,train,done,3000,1798299381.8657405,1798299666.507371,2,O
+fullA_42_X,fullA_42_X,fullA_42_X,Training,train,done,3000,1798299366.5664976,1798299723.868091,2,O
+fullA_42_Y,fullA_42_Y,fullA_42_Y,Training,train,done,3000,1798299366.571047,1798299709.9539032,2,O

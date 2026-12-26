@@ -34,7 +34,7 @@ while not (O/'DONE').exists():
         elif name=='status.json' and path.exists():
             r=js(path)
             if r['mode']=='train' and r['state']=='done':event=dict(event='head_done',head=r['head'])
-        elif name=='result.json' and path.exists():
+        elif name=='result.json' and path.exists() and parent.parent==O/'native':
             r=js(path);event=dict(event='episode_done',job=r['job'],state=r['status'])
         elif parent==O/'logs' and name.endswith('.rc') and mask&(0x8|0x80):
             value=path.read_text().strip()

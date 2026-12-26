@@ -1,0 +1,17 @@
+head,run,seed,step,source
+A41_L,local2,1222241,3000,original A archive
+A41_J,joint2,1222241,3000,original A archive
+A41_N,fullA_41_N,1222241,3000,current independent RC102 training
+A41_N2k,fullA_41_N,1222241,2000,current independent RC102 training
+A41_R1,fullA_41_R1,1222241,3000,current independent RC102 training
+A41_R2,fullA_41_R2,1222241,3000,current independent RC102 training
+A41_X,fullA_41_X,1222241,3000,current independent RC102 training
+A41_Y,fullA_41_Y,1222241,3000,current independent RC102 training
+A42_L,local3,1222242,3000,original A archive
+A42_J,joint3,1222242,3000,original A archive
+A42_N,fullA_42_N,1222242,3000,current independent RC102 training
+A42_N2k,fullA_42_N,1222242,2000,current independent RC102 training
+A42_R1,fullA_42_R1,1222242,3000,current independent RC102 training
+A42_R2,fullA_42_R2,1222242,3000,current independent RC102 training
+A42_X,fullA_42_X,1222242,3000,current independent RC102 training
+A42_Y,fullA_42_Y,1222242,3000,current independent RC102 training

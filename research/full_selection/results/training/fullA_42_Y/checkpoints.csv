@@ -1,0 +1,7 @@
+step,cursor,published,state_files,retention,time
+500,500,False,"['state_500_rank0.pt', 'state_500_rank1.pt']",latest committed full state; evaluation weights immutable,1798299425.112403
+1000,1000,False,"['state_1000_rank0.pt', 'state_1000_rank1.pt']",latest committed full state; evaluation weights immutable,1798299480.5996625
+1500,1500,False,"['state_1500_rank0.pt', 'state_1500_rank1.pt']",latest committed full state; evaluation weights immutable,1798299538.2718894
+2000,2000,False,"['state_2000_rank0.pt', 'state_2000_rank1.pt']",latest committed full state; evaluation weights immutable,1798299594.9880586
+2500,2500,False,"['state_2500_rank0.pt', 'state_2500_rank1.pt']",latest committed full state; evaluation weights immutable,1798299652.880995
+3000,3000,True,"['state_3000_rank0.pt', 'state_3000_rank1.pt']",latest committed full state; evaluation weights immutable,1798299709.9502015

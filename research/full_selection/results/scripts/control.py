@@ -16,6 +16,7 @@ def listen(host):
     q.put(dict(event='listener_exited',worker=host,rc=p.wait()))
 def start_listeners():
     for host in active():
+        if host in listeners and listeners[host] is not None and listeners[host].poll() is not None:listeners.pop(host,None)
         if host not in listeners:
             listeners[host]=None;threading.Thread(target=listen,args=(host,),daemon=True).start()
 
@@ -63,7 +64,8 @@ if __name__=='__main__':
                     for event in events:
                         print(json.dumps(event),file=f)
                         if event['event']!='subscribed':print(event,flush=True)
-                        trigger|=event['event'] in ('head_done','snapshot_ready','worker_done')
+                        trigger|=event['event'] in ('head_done','snapshot_ready','worker_done','listener_exited')
+                        if event['event']=='listener_exited':listeners.pop(event['worker'],None)
                 if trigger:dispatch()
             except queue.Empty:
                 dispatch(inspect=True);last=time.time()

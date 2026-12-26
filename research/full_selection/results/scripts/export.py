@@ -98,7 +98,8 @@ def execution():
                 for r in lines(p):output.write(clean(r))
     with Jsonl(DEST/'plan','placements') as output:
         for p in (O/'allocations').glob('*.json'):output.write(clean(js(p)))
-    savecsv(DEST/'status.csv',clean(statuses))
+    runtime_states=[js(p) for root in ('training','fixed','native') for p in (O/root).glob('*/status.json')]
+    savecsv(DEST/'status.csv',clean(runtime_states))
     savecsv(DEST/'plan/weight_sources.csv',[dict(head=h['head'],run=h['run'],seed=h['seed'],step=h['step'],source='original A archive' if h['source']=='Y' else 'current independent RC102 training') for h in rows('heads')])
     write(DEST/'scripts/config.json',dict(scope='full_selection only; P29/P30 paused',parent='original A RC102',repair_scenes=46,candidates=562,keep_scenes=221,new_runs=10,new_updates=30000,endpoint_count=16,episodes=4480,training='original A learn.order + native learn.train runtime body; tracking, two ranks, global8, five repair and three retention slots',optimizer='FP32 master, fused AdamW, zero decay, clip1, no cap',clock='lr8e-6, warm80, cool900, 3000 steps; N saves 2000 and 3000 without restarting',fixed='seven assignment repair union plus original 221 keep scenes x4; indices0,2,5,7; original row alpha/prob/ctx',evaluation='native full driving, seed0, action offset0, single trajectory, ten denoising steps, original camera/history/LQR/semi-reactive traffic; block eight heads same lane, independent resets',inspection_seconds=600,sampler='discrete resource snapshots only; no continuous-utilization claim',debug='large per-tick traces retained privately; anonymous job index exported',recovery='run.sh resume admitted_devices train run, or native Native original_lane 1 plan_row_indices'))
 

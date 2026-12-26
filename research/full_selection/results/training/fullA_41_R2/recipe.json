@@ -1,0 +1,1 @@
+{"run": "fullA_41_R2", "arm": "R2", "seed": 1222241, "parent": "RC102", "world": 2, "batch": 8, "mode": "tracking", "depth": 5, "ns": 4, "lr": 8e-06, "warm": 80, "cool": 900, "preserve": 1, "cap": 0, "weight_decay": 0, "clip": 1, "source": "original learn.order, native loss and Master"}

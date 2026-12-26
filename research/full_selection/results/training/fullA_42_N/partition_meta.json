@@ -1,0 +1,1 @@
+{"run": "fullA_42_N", "stage": "Training", "ranks": [{"rank": 0, "rows": 705, "padding": 3293, "reserve_MiB": 55583}, {"rank": 1, "rows": 700, "padding": 3294, "reserve_MiB": 55275}], "time": 1798298957.2825165}
