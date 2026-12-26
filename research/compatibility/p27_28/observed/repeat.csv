@@ -1,0 +1,9 @@
+head,action_offset,case,train_seed,arm,success_r1,success_r2,DS_r1,DS_r2,termination_r1,termination_r2
+p23_1222244_D3_FirstOK_k260,33013,c080,1222244,FirstOK,1,1,100,100,goal_reached,goal_reached
+p23_1222244_D3_FirstFail_k260,33013,c080,1222244,FirstFail,0,1,81.344,100,off_drivable,goal_reached
+p23_1222245_D3_FirstOK_k260,33013,c080,1222245,FirstOK,0,0,80.827,80.95,off_drivable,off_drivable
+p23_1222245_D3_FirstFail_k260,33013,c080,1222245,FirstFail,0,0,82.806,80.892,off_drivable,off_drivable
+p26_1222246_D3_PoolOK_k260,33013,c080,1222246,PoolOK,1,0,100,80.945,goal_reached,off_drivable
+p26_1222246_D3_PoolFail_k260,33013,c080,1222246,PoolFail,1,1,100,100,goal_reached,goal_reached
+p26_1222247_D3_PoolOK_k260,33013,c080,1222247,PoolOK,1,1,100,100,goal_reached,goal_reached
+p26_1222247_D3_PoolFail_k260,33013,c080,1222247,PoolFail,0,0,82.777,82.777,off_drivable,off_drivable
