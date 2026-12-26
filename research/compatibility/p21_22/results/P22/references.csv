@@ -1,0 +1,5 @@
+run,source_run,source_job,reason,time,source_head,step,head,kind,task
+p22_1222244_D2_Window,p22_1222244_D2_Stop,,capture gate not triggered,1798246226.5782168,p22_1222244_D2_Stop_k260,260,,,
+p22_1222244_D2_Span,p22_1222244_D2_Stop,,capture gate not triggered,1798246226.5841913,p22_1222244_D2_Stop_k260,260,,,
+,p22_1222244_D2_Stop,,capture gate not triggered,,p22_1222244_D2_Stop_k260,260,p22_1222244_D2_Window_k260,dense,7
+,p22_1222244_D2_Stop,,capture gate not triggered,,p22_1222244_D2_Stop_k260,260,p22_1222244_D2_Span_k260,dense,8

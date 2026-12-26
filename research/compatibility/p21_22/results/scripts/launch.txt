@@ -1,0 +1,5 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+# Copy committed CSVs only once, then keep this O for continuations.
+bash "$OUT/scripts/run.sh" all

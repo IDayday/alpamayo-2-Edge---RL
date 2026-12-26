@@ -1,0 +1,5 @@
+capture_id,head,case,clock,n,source_stage,eligible,fallback
+D2_1222244,p19b_1222244_D2_Z_k100,c031,138 143 148 153 158 168 183 198 218 243,10,P19b,strict_full_window,stop
+D3_1222244,p20b_1222244_D3_B_k100,c080,8 13 18 23 28 38 53 68 88 113,10,P20b,strict_full_window,Peers
+D2_1222245,p19b_1222245_D2_Z_k100,c031,138 143 148 153 158 168 183 198 218 243,10,P19b,strict_full_window,stop
+D3_1222245,p20b_1222245_D3_B_k100,c080,8 13 18 23 28 38 53 68 88 113,10,P20b,strict_full_window,Peers
