@@ -1,0 +1,11 @@
+source "$O/env"
+cd "$R"
+python "$PLAN/plan.py" "$O/plan"
+bash "$CODE/run.sh" prepare
+bash "$CODE/run.sh" export predictions
+# Commit/push the implementation and predictions before setting the private gate.
+# Keep the same persistent O and existing plan on resume.
+bash "$CODE/run.sh" all
+# Individual recovery, on an admitted device/pair and original block lane:
+# bash "$CODE/run.sh" resume <devices> train <run>
+# bash "$CODE/run.sh" resume <device> native Native <lane> 1 <plan-row-indices>

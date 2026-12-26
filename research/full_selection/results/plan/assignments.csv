@@ -1,0 +1,323 @@
+arm,case,candidate,branch,source
+L,c003,0,c003-0,fixed menus.csv
+L,c004,6,c004-6,fixed menus.csv
+L,c012,3,c012-3,fixed menus.csv
+L,c017,5,c017-5,fixed menus.csv
+L,c020,15,c020-15,fixed menus.csv
+L,c024,7,c024-7,fixed menus.csv
+L,c026,1,c026-1,fixed menus.csv
+L,c031,6,c031-6,fixed menus.csv
+L,c038,1,c038-1,fixed menus.csv
+L,c051,0,c051-0,fixed menus.csv
+L,c065,14,c065-14,fixed menus.csv
+L,c066,5,c066-5,fixed menus.csv
+L,c080,4,c080-4,fixed menus.csv
+L,c091,13,c091-13,fixed menus.csv
+L,c107,0,c107-0,fixed menus.csv
+L,c115,11,c115-11,fixed menus.csv
+L,c116,0,c116-0,fixed menus.csv
+L,c117,2,c117-2,fixed menus.csv
+L,c119,3,c119-3,fixed menus.csv
+L,c133,2,c133-2,fixed menus.csv
+L,c134,6,c134-6,fixed menus.csv
+L,c140,0,c140-0,fixed menus.csv
+L,c149,2,c149-2,fixed menus.csv
+L,c152,14,c152-14,fixed menus.csv
+L,c159,11,c159-11,fixed menus.csv
+L,c165,0,c165-0,fixed menus.csv
+L,c170,3,c170-3,fixed menus.csv
+L,c174,2,c174-2,fixed menus.csv
+L,c187,0,c187-0,fixed menus.csv
+L,c190,16,c190-16,fixed menus.csv
+L,c192,16,c192-16,fixed menus.csv
+L,c196,3,c196-3,fixed menus.csv
+L,c204,0,c204-0,fixed menus.csv
+L,c205,0,c205-0,fixed menus.csv
+L,c215,4,c215-4,fixed menus.csv
+L,c217,0,c217-0,fixed menus.csv
+L,c221,0,c221-0,fixed menus.csv
+L,c225,18,c225-18,fixed menus.csv
+L,c238,1,c238-1,fixed menus.csv
+L,c242,7,c242-7,fixed menus.csv
+L,c247,1,c247-1,fixed menus.csv
+L,c254,0,c254-0,fixed menus.csv
+L,c256,0,c256-0,fixed menus.csv
+L,c267,0,c267-0,fixed menus.csv
+L,c269,5,c269-5,fixed menus.csv
+L,c276,7,c276-7,fixed menus.csv
+J,c003,0,c003-0,fixed menus.csv
+J,c004,6,c004-6,fixed menus.csv
+J,c012,3,c012-3,fixed menus.csv
+J,c017,5,c017-5,fixed menus.csv
+J,c020,15,c020-15,fixed menus.csv
+J,c024,7,c024-7,fixed menus.csv
+J,c026,1,c026-1,fixed menus.csv
+J,c031,15,c031-15,fixed menus.csv
+J,c038,1,c038-1,fixed menus.csv
+J,c051,2,c051-2,fixed menus.csv
+J,c065,14,c065-14,fixed menus.csv
+J,c066,5,c066-5,fixed menus.csv
+J,c080,4,c080-4,fixed menus.csv
+J,c091,1,c091-1,fixed menus.csv
+J,c107,2,c107-2,fixed menus.csv
+J,c115,11,c115-11,fixed menus.csv
+J,c116,1,c116-1,fixed menus.csv
+J,c117,2,c117-2,fixed menus.csv
+J,c119,3,c119-3,fixed menus.csv
+J,c133,2,c133-2,fixed menus.csv
+J,c134,6,c134-6,fixed menus.csv
+J,c140,0,c140-0,fixed menus.csv
+J,c149,2,c149-2,fixed menus.csv
+J,c152,6,c152-6,fixed menus.csv
+J,c159,20,c159-20,fixed menus.csv
+J,c165,1,c165-1,fixed menus.csv
+J,c170,1,c170-1,fixed menus.csv
+J,c174,2,c174-2,fixed menus.csv
+J,c187,0,c187-0,fixed menus.csv
+J,c190,2,c190-2,fixed menus.csv
+J,c192,18,c192-18,fixed menus.csv
+J,c196,3,c196-3,fixed menus.csv
+J,c204,5,c204-5,fixed menus.csv
+J,c205,0,c205-0,fixed menus.csv
+J,c215,0,c215-0,fixed menus.csv
+J,c217,0,c217-0,fixed menus.csv
+J,c221,0,c221-0,fixed menus.csv
+J,c225,1,c225-1,fixed menus.csv
+J,c238,1,c238-1,fixed menus.csv
+J,c242,7,c242-7,fixed menus.csv
+J,c247,1,c247-1,fixed menus.csv
+J,c254,0,c254-0,fixed menus.csv
+J,c256,0,c256-0,fixed menus.csv
+J,c267,1,c267-1,fixed menus.csv
+J,c269,5,c269-5,fixed menus.csv
+J,c276,7,c276-7,fixed menus.csv
+N,c003,0,c003-0,original nearest assignment
+N,c004,6,c004-6,original nearest assignment
+N,c012,3,c012-3,original nearest assignment
+N,c017,5,c017-5,original nearest assignment
+N,c020,15,c020-15,original nearest assignment
+N,c024,7,c024-7,original nearest assignment
+N,c026,1,c026-1,original nearest assignment
+N,c031,6,c031-6,original nearest assignment
+N,c038,1,c038-1,original nearest assignment
+N,c051,6,c051-6,original nearest assignment
+N,c065,14,c065-14,original nearest assignment
+N,c066,5,c066-5,original nearest assignment
+N,c080,7,c080-7,original nearest assignment
+N,c091,13,c091-13,original nearest assignment
+N,c107,0,c107-0,original nearest assignment
+N,c115,0,c115-0,original nearest assignment
+N,c116,1,c116-1,original nearest assignment
+N,c117,2,c117-2,original nearest assignment
+N,c119,3,c119-3,original nearest assignment
+N,c133,2,c133-2,original nearest assignment
+N,c134,6,c134-6,original nearest assignment
+N,c140,6,c140-6,original nearest assignment
+N,c149,2,c149-2,original nearest assignment
+N,c152,6,c152-6,original nearest assignment
+N,c159,11,c159-11,original nearest assignment
+N,c165,1,c165-1,original nearest assignment
+N,c170,3,c170-3,original nearest assignment
+N,c174,2,c174-2,original nearest assignment
+N,c187,0,c187-0,original nearest assignment
+N,c190,4,c190-4,original nearest assignment
+N,c192,7,c192-7,original nearest assignment
+N,c196,3,c196-3,original nearest assignment
+N,c204,0,c204-0,original nearest assignment
+N,c205,0,c205-0,original nearest assignment
+N,c215,0,c215-0,original nearest assignment
+N,c217,0,c217-0,original nearest assignment
+N,c221,0,c221-0,original nearest assignment
+N,c225,1,c225-1,original nearest assignment
+N,c238,1,c238-1,original nearest assignment
+N,c242,7,c242-7,original nearest assignment
+N,c247,1,c247-1,original nearest assignment
+N,c254,0,c254-0,original nearest assignment
+N,c256,0,c256-0,original nearest assignment
+N,c267,1,c267-1,original nearest assignment
+N,c269,6,c269-6,original nearest assignment
+N,c276,7,c276-7,original nearest assignment
+R1,c003,5,c003-5,fixed menus.csv
+R1,c004,12,c004-12,fixed menus.csv
+R1,c012,3,c012-3,fixed menus.csv
+R1,c017,11,c017-11,fixed menus.csv
+R1,c020,16,c020-16,fixed menus.csv
+R1,c024,2,c024-2,fixed menus.csv
+R1,c026,0,c026-0,fixed menus.csv
+R1,c031,16,c031-16,fixed menus.csv
+R1,c038,6,c038-6,fixed menus.csv
+R1,c051,9,c051-9,fixed menus.csv
+R1,c065,27,c065-27,fixed menus.csv
+R1,c066,7,c066-7,fixed menus.csv
+R1,c080,0,c080-0,fixed menus.csv
+R1,c091,5,c091-5,fixed menus.csv
+R1,c107,2,c107-2,fixed menus.csv
+R1,c115,10,c115-10,fixed menus.csv
+R1,c116,1,c116-1,fixed menus.csv
+R1,c117,1,c117-1,fixed menus.csv
+R1,c119,0,c119-0,fixed menus.csv
+R1,c133,7,c133-7,fixed menus.csv
+R1,c134,7,c134-7,fixed menus.csv
+R1,c140,6,c140-6,fixed menus.csv
+R1,c149,4,c149-4,fixed menus.csv
+R1,c152,13,c152-13,fixed menus.csv
+R1,c159,7,c159-7,fixed menus.csv
+R1,c165,0,c165-0,fixed menus.csv
+R1,c170,3,c170-3,fixed menus.csv
+R1,c174,0,c174-0,fixed menus.csv
+R1,c187,0,c187-0,fixed menus.csv
+R1,c190,12,c190-12,fixed menus.csv
+R1,c192,7,c192-7,fixed menus.csv
+R1,c196,0,c196-0,fixed menus.csv
+R1,c204,4,c204-4,fixed menus.csv
+R1,c205,0,c205-0,fixed menus.csv
+R1,c215,4,c215-4,fixed menus.csv
+R1,c217,0,c217-0,fixed menus.csv
+R1,c221,0,c221-0,fixed menus.csv
+R1,c225,9,c225-9,fixed menus.csv
+R1,c238,8,c238-8,fixed menus.csv
+R1,c242,5,c242-5,fixed menus.csv
+R1,c247,1,c247-1,fixed menus.csv
+R1,c254,0,c254-0,fixed menus.csv
+R1,c256,19,c256-19,fixed menus.csv
+R1,c267,1,c267-1,fixed menus.csv
+R1,c269,6,c269-6,fixed menus.csv
+R1,c276,7,c276-7,fixed menus.csv
+R2,c003,7,c003-7,fixed menus.csv
+R2,c004,18,c004-18,fixed menus.csv
+R2,c012,1,c012-1,fixed menus.csv
+R2,c017,9,c017-9,fixed menus.csv
+R2,c020,1,c020-1,fixed menus.csv
+R2,c024,9,c024-9,fixed menus.csv
+R2,c026,1,c026-1,fixed menus.csv
+R2,c031,8,c031-8,fixed menus.csv
+R2,c038,4,c038-4,fixed menus.csv
+R2,c051,3,c051-3,fixed menus.csv
+R2,c065,5,c065-5,fixed menus.csv
+R2,c066,3,c066-3,fixed menus.csv
+R2,c080,3,c080-3,fixed menus.csv
+R2,c091,5,c091-5,fixed menus.csv
+R2,c107,1,c107-1,fixed menus.csv
+R2,c115,6,c115-6,fixed menus.csv
+R2,c116,0,c116-0,fixed menus.csv
+R2,c117,6,c117-6,fixed menus.csv
+R2,c119,3,c119-3,fixed menus.csv
+R2,c133,8,c133-8,fixed menus.csv
+R2,c134,8,c134-8,fixed menus.csv
+R2,c140,3,c140-3,fixed menus.csv
+R2,c149,20,c149-20,fixed menus.csv
+R2,c152,23,c152-23,fixed menus.csv
+R2,c159,18,c159-18,fixed menus.csv
+R2,c165,1,c165-1,fixed menus.csv
+R2,c170,3,c170-3,fixed menus.csv
+R2,c174,4,c174-4,fixed menus.csv
+R2,c187,0,c187-0,fixed menus.csv
+R2,c190,18,c190-18,fixed menus.csv
+R2,c192,13,c192-13,fixed menus.csv
+R2,c196,6,c196-6,fixed menus.csv
+R2,c204,6,c204-6,fixed menus.csv
+R2,c205,0,c205-0,fixed menus.csv
+R2,c215,1,c215-1,fixed menus.csv
+R2,c217,0,c217-0,fixed menus.csv
+R2,c221,0,c221-0,fixed menus.csv
+R2,c225,15,c225-15,fixed menus.csv
+R2,c238,5,c238-5,fixed menus.csv
+R2,c242,5,c242-5,fixed menus.csv
+R2,c247,0,c247-0,fixed menus.csv
+R2,c254,0,c254-0,fixed menus.csv
+R2,c256,6,c256-6,fixed menus.csv
+R2,c267,1,c267-1,fixed menus.csv
+R2,c269,1,c269-1,fixed menus.csv
+R2,c276,5,c276-5,fixed menus.csv
+X,c003,0,c003-0,fixed menus.csv
+X,c004,6,c004-6,fixed menus.csv
+X,c012,3,c012-3,fixed menus.csv
+X,c017,5,c017-5,fixed menus.csv
+X,c020,15,c020-15,fixed menus.csv
+X,c024,7,c024-7,fixed menus.csv
+X,c026,1,c026-1,fixed menus.csv
+X,c031,6,c031-6,fixed menus.csv
+X,c038,1,c038-1,fixed menus.csv
+X,c051,2,c051-2,fixed menus.csv
+X,c065,14,c065-14,fixed menus.csv
+X,c066,5,c066-5,fixed menus.csv
+X,c080,4,c080-4,fixed menus.csv
+X,c091,1,c091-1,fixed menus.csv
+X,c107,2,c107-2,fixed menus.csv
+X,c115,11,c115-11,fixed menus.csv
+X,c116,0,c116-0,fixed menus.csv
+X,c117,2,c117-2,fixed menus.csv
+X,c119,3,c119-3,fixed menus.csv
+X,c133,2,c133-2,fixed menus.csv
+X,c134,6,c134-6,fixed menus.csv
+X,c140,0,c140-0,fixed menus.csv
+X,c149,2,c149-2,fixed menus.csv
+X,c152,6,c152-6,fixed menus.csv
+X,c159,11,c159-11,fixed menus.csv
+X,c165,1,c165-1,fixed menus.csv
+X,c170,3,c170-3,fixed menus.csv
+X,c174,2,c174-2,fixed menus.csv
+X,c187,0,c187-0,fixed menus.csv
+X,c190,2,c190-2,fixed menus.csv
+X,c192,16,c192-16,fixed menus.csv
+X,c196,3,c196-3,fixed menus.csv
+X,c204,0,c204-0,fixed menus.csv
+X,c205,0,c205-0,fixed menus.csv
+X,c215,4,c215-4,fixed menus.csv
+X,c217,0,c217-0,fixed menus.csv
+X,c221,0,c221-0,fixed menus.csv
+X,c225,1,c225-1,fixed menus.csv
+X,c238,1,c238-1,fixed menus.csv
+X,c242,7,c242-7,fixed menus.csv
+X,c247,1,c247-1,fixed menus.csv
+X,c254,0,c254-0,fixed menus.csv
+X,c256,0,c256-0,fixed menus.csv
+X,c267,1,c267-1,fixed menus.csv
+X,c269,5,c269-5,fixed menus.csv
+X,c276,7,c276-7,fixed menus.csv
+Y,c003,0,c003-0,fixed menus.csv
+Y,c004,6,c004-6,fixed menus.csv
+Y,c012,3,c012-3,fixed menus.csv
+Y,c017,5,c017-5,fixed menus.csv
+Y,c020,15,c020-15,fixed menus.csv
+Y,c024,7,c024-7,fixed menus.csv
+Y,c026,1,c026-1,fixed menus.csv
+Y,c031,15,c031-15,fixed menus.csv
+Y,c038,1,c038-1,fixed menus.csv
+Y,c051,0,c051-0,fixed menus.csv
+Y,c065,14,c065-14,fixed menus.csv
+Y,c066,5,c066-5,fixed menus.csv
+Y,c080,4,c080-4,fixed menus.csv
+Y,c091,13,c091-13,fixed menus.csv
+Y,c107,0,c107-0,fixed menus.csv
+Y,c115,11,c115-11,fixed menus.csv
+Y,c116,1,c116-1,fixed menus.csv
+Y,c117,2,c117-2,fixed menus.csv
+Y,c119,3,c119-3,fixed menus.csv
+Y,c133,2,c133-2,fixed menus.csv
+Y,c134,6,c134-6,fixed menus.csv
+Y,c140,0,c140-0,fixed menus.csv
+Y,c149,2,c149-2,fixed menus.csv
+Y,c152,14,c152-14,fixed menus.csv
+Y,c159,20,c159-20,fixed menus.csv
+Y,c165,0,c165-0,fixed menus.csv
+Y,c170,1,c170-1,fixed menus.csv
+Y,c174,2,c174-2,fixed menus.csv
+Y,c187,0,c187-0,fixed menus.csv
+Y,c190,16,c190-16,fixed menus.csv
+Y,c192,18,c192-18,fixed menus.csv
+Y,c196,3,c196-3,fixed menus.csv
+Y,c204,5,c204-5,fixed menus.csv
+Y,c205,0,c205-0,fixed menus.csv
+Y,c215,0,c215-0,fixed menus.csv
+Y,c217,0,c217-0,fixed menus.csv
+Y,c221,0,c221-0,fixed menus.csv
+Y,c225,18,c225-18,fixed menus.csv
+Y,c238,1,c238-1,fixed menus.csv
+Y,c242,7,c242-7,fixed menus.csv
+Y,c247,1,c247-1,fixed menus.csv
+Y,c254,0,c254-0,fixed menus.csv
+Y,c256,0,c256-0,fixed menus.csv
+Y,c267,0,c267-0,fixed menus.csv
+Y,c269,5,c269-5,fixed menus.csv
+Y,c276,7,c276-7,fixed menus.csv
