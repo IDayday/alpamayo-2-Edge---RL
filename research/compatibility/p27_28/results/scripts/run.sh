@@ -7,6 +7,7 @@ case "${1:-all}" in
  train) python prepare_sync.py;exec python dispatch_train.py all;;
  evaluate|observe) exec python -u control.py "${2:-all}";;
  export) exec python export.py;;
+ export-stage) exec python export_stage.py "$2";;
  all)
   python prepare_sync.py
   python dispatch_train.py all

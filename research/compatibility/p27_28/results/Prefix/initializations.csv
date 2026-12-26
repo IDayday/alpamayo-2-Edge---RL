@@ -1,0 +1,5 @@
+run,init_run,init_step,first_update,resume_step,optimizer,time
+p28_D4_1222248_Start,root,0,1,0,fresh empty AdamW,1798291884.779441
+p28_D4_1222249_Start,root,0,1,0,fresh empty AdamW,1798291884.485517
+p28_D5_1222248_Start,root,0,1,0,fresh empty AdamW,1798291899.2228186
+p28_D5_1222249_Start,root,0,1,0,fresh empty AdamW,1798291885.6969159

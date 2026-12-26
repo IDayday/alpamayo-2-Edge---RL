@@ -134,7 +134,7 @@ def main():
         for cmd in commands:
             text=sanitize((O/'logs'/cmd['tag']).read_text(errors='replace'))
             for i in range(0,len(text),65536):log.write(dict(tag=cmd['tag'],rc=cmd['rc'],part=i//65536,text=text[i:i+65536]))
-    for name in ('resources','notifications'):
+    for name in ('resources','notifications','archive_commands'):
         with Jsonl(dest,name) as log:
             for r in json_stream(O/(name+'.jsonl')):log.write(clean(r))
     with Jsonl(dest/'plan','placements') as log:
