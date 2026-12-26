@@ -1,0 +1,9 @@
+run,source_run,source_job,source_head,capture_id,gate,reason,time,step,head,kind,task
+p24_1222246_D3_Span,p24_1222246_D3_Peers,,p24_1222246_D3_Peers_k260,D3_1222246,0,capture gate not triggered,1798254131.078227,260,,,
+p24_1222246_D3_Blend,p24_1222246_D3_Peers,,p24_1222246_D3_Peers_k260,D3_1222246,0,capture gate not triggered,1798254131.086988,260,,,
+p24_1222247_D3_Span,p24_1222247_D3_Peers,,p24_1222247_D3_Peers_k260,D3_1222247,0,capture gate not triggered,1798253963.1777232,260,,,
+p24_1222247_D3_Blend,p24_1222247_D3_Peers,,p24_1222247_D3_Peers_k260,D3_1222247,0,capture gate not triggered,1798253963.1844447,260,,,
+,p24_1222246_D3_Peers,,p24_1222246_D3_Peers_k260,,,capture gate not triggered,,260,p24_1222246_D3_Span_k260,dense,18
+,p24_1222246_D3_Peers,,p24_1222246_D3_Peers_k260,,,capture gate not triggered,,260,p24_1222246_D3_Blend_k260,dense,19
+,p24_1222247_D3_Peers,,p24_1222247_D3_Peers_k260,,,capture gate not triggered,,260,p24_1222247_D3_Span_k260,dense,23
+,p24_1222247_D3_Peers,,p24_1222247_D3_Peers_k260,,,capture gate not triggered,,260,p24_1222247_D3_Blend_k260,dense,24

@@ -1,0 +1,3 @@
+run,init_run,init_step,first_update,resume_step,optimizer,time
+p24start_1222246_D3_B100,RC102,0,1,0,fresh empty AdamW,1798253559.5315387
+p24start_1222247_D3_B100,RC102,0,1,0,fresh empty AdamW,1798253559.8289793

@@ -1,0 +1,5 @@
+run,init_run,init_step,first_update,resume_step,optimizer,time
+p24_1222246_D3_Both,p24start_1222246_D3_B100,100,101,100,restored AdamW state,1798254173.8405364
+p24_1222246_D3_Peers,p24start_1222246_D3_B100,100,101,100,restored AdamW state,1798254173.8261445
+p24_1222247_D3_Both,p24start_1222247_D3_B100,100,101,100,restored AdamW state,1798254006.029176
+p24_1222247_D3_Peers,p24start_1222247_D3_B100,100,101,100,restored AdamW state,1798254006.0182922

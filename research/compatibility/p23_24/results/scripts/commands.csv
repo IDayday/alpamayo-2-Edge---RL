@@ -1,0 +1,115 @@
+worker,tag,devices,mode,args,rc
+35e0,prepare_1798253518230805353,-,prepare,,0
+35e0,fit_p24start_1222246_D3_B100,"0,1",train,p24start_1222246_D3_B100,0
+35e0,fit_p24start_1222247_D3_B100,"2,3",train,p24start_1222247_D3_B100,0
+35e0,fit_p23_1222244_D3_Blend,"4,5",train,p23_1222244_D3_Blend,0
+35e0,fit_p23_1222244_D3_Half,"6,7",train,p23_1222244_D3_Half,0
+worker-1,fit_p23_1222244_D3_Slow,"0,1",train,p23_1222244_D3_Slow,0
+worker-1,fit_p23_1222245_D3_Blend,"2,3",train,p23_1222245_D3_Blend,0
+worker-1,fit_p23_1222245_D2_Blend,"4,5",train,p23_1222245_D2_Blend,0
+worker-1,fit_p23_1222245_D3_Half,"6,7",train,p23_1222245_D3_Half,0
+worker-6,fit_p23_1222245_D2_Half,"5,3",train,p23_1222245_D2_Half,0
+worker-6,fit_p23_1222245_D2_NoPre,"6,7",train,p23_1222245_D2_NoPre,0
+worker-6,fit_p23_1222245_D3_Slow,"4,0",train,p23_1222245_D3_Slow,0
+worker-6,fit_p23_1222245_D2_Uniform31,"1,2",train,p23_1222245_D2_Uniform31,0
+35e0,sources,-,sources,,0
+35e0,prepare_1798253624167847881,-,prepare,,0
+35e0,fit_p23_1222244_D3_FirstFail,"0,1",train,p23_1222244_D3_FirstFail,0
+35e0,fit_p23_1222244_D3_FirstOK,"2,3",train,p23_1222244_D3_FirstOK,0
+35e0,fit_p23_1222245_D3_FirstFail,"4,5",train,p23_1222245_D3_FirstFail,0
+35e0,fit_p23_1222245_D3_FirstOK,"6,7",train,p23_1222245_D3_FirstOK,0
+worker-1,fit_p23_1222245_D2_LivePre,"0,1",train,p23_1222245_D2_LivePre,0
+worker-1,native_43000,2,native,Capture 43000 1 165,0
+worker-1,native_43004,2,native,Capture 43004 1 191,0
+worker-1,native_43008,3,native,Capture 43008 1 166,0
+worker-1,native_43012,3,native,Capture 43012 1 192,0
+worker-1,native_43016,4,native,Mechanism 43016 1 34 35 36 37 38 39 40 41,0
+worker-1,native_43020,4,native,Mechanism 43020 1 42 43 44 45 46 47 48 49,0
+worker-1,native_43024,5,native,Risk 43024 1 63,0
+worker-1,native_43028,5,native,Risk 43028 1 163,0
+worker-1,native_43032,6,native,Risk 43032 1 62,0
+worker-1,native_43036,6,native,Risk 43036 1 162,0
+worker-1,native_43040,7,native,Risk 43040 1 50 51 52 53 54 55,0
+worker-1,native_43044,7,native,Risk 43044 1 146 147 148 149 150 151 152 153,0
+worker-1,native_43048,7,native,Risk 43048 1 56 57 58 59 60 61,0
+worker-1,native_43052,7,native,Risk 43052 1 154 155 156 157 158 159 160 161,0
+35e0,native_43056,0,native,Risk 43056 1 64,0
+35e0,native_43060,0,native,Risk 43060 1 164,0
+35e0,dense_2,1,dense,rows 2,0
+35e0,dense_3,2,dense,rows 3,0
+35e0,dense_4,3,dense,rows 4,0
+35e0,dense_7,4,dense,rows 7,0
+35e0,dense_8,5,dense,rows 8,0
+35e0,dense_9,6,dense,rows 9,0
+35e0,dense_10,7,dense,rows 10,0
+worker-1,dense_11,0,dense,rows 11,0
+worker-1,dense_13,1,dense,rows 13,0
+worker-6,dense_14,5,dense,rows 14,0
+worker-6,dense_15,4,dense,rows 15,0
+worker-6,dense_20,6,dense,rows 20,0
+worker-6,fm_P24start_k100_0,7,fm4,P24start 100 0 8,0
+worker-6,fm_P24start_k100_1,3,fm4,P24start 100 1 8,0
+worker-6,fm_P24start_k100_2,0,fm4,P24start 100 2 8,0
+worker-6,fm_P24start_k100_3,2,fm4,P24start 100 3 8,0
+worker-6,fm_P24start_k100_4,1,fm4,P24start 100 4 8,0
+35e0,fm_P24start_k100_5,1,fm4,P24start 100 5 8,0
+35e0,fm_P24start_k100_6,2,fm4,P24start 100 6 8,0
+35e0,fm_P24start_k100_7,3,fm4,P24start 100 7 8,0
+worker-1,native_43064,4,native,Mechanism 43064 1 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113,0
+worker-1,native_43068,4,native,Mechanism 43068 1 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129,0
+worker-1,native_43072,0,native,Mechanism 43072 1 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145,0
+worker-1,dense_12,1,dense,rows 12,0
+worker-1,dense_6,0,dense,rows 6,0
+worker-1,native_43076,2,native,Mechanism 43076 1 65 66 67 68 69 70 71 72 73 74 75,0
+worker-1,native_43080,2,native,Mechanism 43080 1 76 77 78 79 80 81 82 83 84 85 86,0
+worker-1,native_43084,1,native,Mechanism 43084 1 87 88 89 90 91 92 93 94 95 96 97,0
+35e0,dense_5,2,dense,rows 5,0
+35e0,dense_1,4,dense,rows 1,0
+35e0,native_43088,1,native,Mechanism 43088 1 1 2 3 4 5 6 7 8 9 10 11,0
+35e0,native_43092,3,native,Mechanism 43092 1 12 13 14 15 16 17 18 19 20 21 22,0
+35e0,native_43096,5,native,Mechanism 43096 1 23 24 25 26 27 28 29 30 31 32 33,0
+35e0,dense_0,6,dense,rows 0,0
+35e0,fm_P23_k260_0,7,fm4,P23 260 0 8,0
+35e0,fm_P23_k260_1,2,fm4,P23 260 1 8,0
+35e0,fm_P23_k260_2,4,fm4,P23 260 2 8,0
+35e0,fm_P23_k260_3,0,fm4,P23 260 3 8,0
+worker-1,fm_P23_k260_4,3,fm4,P23 260 4 8,0
+worker-1,fm_P23_k260_5,5,fm4,P23 260 5 8,0
+worker-1,fm_P23_k260_6,6,fm4,P23 260 6 8,0
+worker-1,fm_P23_k260_7,0,fm4,P23 260 7 8,0
+35e0,gates_1798253952438114473,-,gates,,0
+35e0,prepare_1798253964358336324,-,prepare,,0
+35e0,fit_p24_1222247_D3_Both,"2,4",train,p24_1222247_D3_Both,0
+35e0,fit_p24_1222247_D3_Peers,"6,7",train,p24_1222247_D3_Peers,0
+35e0,dense_22,5,dense,rows 22,0
+worker-1,dense_23,0,dense,rows 23,0
+worker-1,dense_24,3,dense,rows 24,0
+35e0,native_43100,2,native,Repeat 43100 1 208 209 210,0
+worker-1,native_43104,0,native,Repeat 43104 1 211 212 213,0
+worker-1,native_43108,2,native,Repeat 43108 1 193 194 195 196 197,0
+worker-1,native_43112,3,native,Repeat 43112 1 198 199 200 201 202,0
+35e0,native_43116,6,native,Repeat 43116 1 203 204 205 206 207,0
+worker-6,native_43120,6,native,Repeat 43120 1 214 215 216,0
+worker-6,dense_21,0,dense,rows 21,0
+35e0,gates_1798254120350411947,-,gates,,0
+35e0,prepare_1798254132212354939,-,prepare,,0
+35e0,fit_p24_1222246_D3_Both,"4,7",train,p24_1222246_D3_Both,0
+35e0,fit_p24_1222246_D3_Peers,"6,2",train,p24_1222246_D3_Peers,0
+35e0,dense_16,0,dense,rows 16,0
+35e0,native_43124,2,native,Repeat 43124 1 182 183 184,0
+worker-1,native_43128,0,native,Repeat 43128 1 185 186 187,0
+worker-1,native_43132,2,native,Repeat 43132 1 167 168 169 170 171,0
+35e0,native_43136,4,native,Repeat 43136 1 172 173 174 175 176,0
+35e0,native_43140,7,native,Repeat 43140 1 177 178 179 180 181,0
+worker-6,native_43144,6,native,Repeat 43144 1 188 189 190,0
+worker-1,dense_17,5,dense,rows 17,0
+worker-1,dense_18,6,dense,rows 18,0
+35e0,dense_19,0,dense,rows 19,0
+worker-1,fm_P24_k260_0,5,fm4,P24 260 0 8,0
+worker-1,fm_P24_k260_1,6,fm4,P24 260 1 8,0
+35e0,fm_P24_k260_2,4,fm4,P24 260 2 8,0
+35e0,fm_P24_k260_3,7,fm4,P24 260 3 8,0
+35e0,fm_P24_k260_4,0,fm4,P24 260 4 8,0
+worker-6,fm_P24_k260_5,0,fm4,P24 260 5 8,0
+35e0,fm_P24_k260_6,3,fm4,P24 260 6 8,0
+worker-6,fm_P24_k260_7,3,fm4,P24 260 7 8,0

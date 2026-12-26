@@ -1,0 +1,5 @@
+run,step,state,rank_states,time,init_run,init_step,first_update,template,init_source,weights,continuity
+p24_1222246_D3_Both,260,ready,"['state_260_rank0.pt', 'state_260_rank1.pt']",1798254208.4324548,p24start_1222246_D3_B100,100,101,fresh,new,train/p24_1222246_D3_Both/260.pt,"restored master, published parameters, AdamW, RNG, original clock"
+p24_1222246_D3_Peers,260,ready,"['state_260_rank0.pt', 'state_260_rank1.pt']",1798254215.9422276,p24start_1222246_D3_B100,100,101,fresh,new,train/p24_1222246_D3_Peers/260.pt,"restored master, published parameters, AdamW, RNG, original clock"
+p24_1222247_D3_Both,260,ready,"['state_260_rank0.pt', 'state_260_rank1.pt']",1798254040.4800277,p24start_1222247_D3_B100,100,101,fresh,new,train/p24_1222247_D3_Both/260.pt,"restored master, published parameters, AdamW, RNG, original clock"
+p24_1222247_D3_Peers,260,ready,"['state_260_rank0.pt', 'state_260_rank1.pt']",1798254038.6255243,p24start_1222247_D3_B100,100,101,fresh,new,train/p24_1222247_D3_Peers/260.pt,"restored master, published parameters, AdamW, RNG, original clock"

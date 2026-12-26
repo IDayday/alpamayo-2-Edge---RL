@@ -1,0 +1,3 @@
+run,step,state,rank_states,time,init_run,init_step,first_update,template,init_source,weights,continuity
+p24start_1222246_D3_B100,100,ready,"['state_100_rank0.pt', 'state_100_rank1.pt']",1798253582.0303044,RC102,0,1,fresh,RC102,train/p24start_1222246_D3_B100/100.pt,single fresh RC102 prefix
+p24start_1222247_D3_B100,100,ready,"['state_100_rank0.pt', 'state_100_rank1.pt']",1798253582.2241316,RC102,0,1,fresh,RC102,train/p24start_1222247_D3_B100/100.pt,single fresh RC102 prefix
