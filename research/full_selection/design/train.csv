@@ -1,0 +1,11 @@
+run,bank,arm,seed,parent,source,steps,save_for_eval,mode,world,depth,ns,lr,warm,cool,preserve,cap
+fullA_41_N,A,N,1222241,root,training/nearest/design.json,3000,2000 3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_41_R1,A,R1,1222241,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_41_R2,A,R2,1222241,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_41_X,A,X,1222241,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_41_Y,A,Y,1222241,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_42_N,A,N,1222242,root,training/nearest/design.json,3000,2000 3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_42_R1,A,R1,1222242,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_42_R2,A,R2,1222242,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_42_X,A,X,1222242,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0
+fullA_42_Y,A,Y,1222242,root,menus.csv,3000,3000,tracking,2,5,4,8e-6,80,900,1,0

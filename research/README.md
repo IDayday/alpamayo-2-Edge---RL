@@ -1,6 +1,8 @@
 # 如何选择学生能学会的闭环修正轨迹
 
-**P29–P30 实验计划**　[有限接管、交还与续训后的自主修复](compatibility/p29_30/README.md) · [服务器执行单](compatibility/p29_30/SERVER_TASK.md) · [固定队列生成器](compatibility/p29_30/plan.py)
+**当前执行 · 全量示范选择实验**　[三项研究问题和证据缺口](full_selection/README.md) · [判据与研究分支](full_selection/PROTOCOL.md) · [服务器执行单](full_selection/SERVER_TASK.md) · [训练清单](full_selection/design/train.csv)
+
+**已暂停 · P29–P30**　[有限接管、交还与续训后的自主修复](compatibility/p29_30/README.md) · [服务器执行单](compatibility/p29_30/SERVER_TASK.md) · [固定队列生成器](compatibility/p29_30/plan.py)
 
 **P27–P28 实验计划**　[P25–P26 逐项结果与研究决策](compatibility/p27_28/EVIDENCE.md) · [噪声分段干预与同一输入的双噪声训练](compatibility/p27_28/README.md) · [服务器执行单](compatibility/p27_28/SERVER_TASK.md) · [固定队列](compatibility/p27_28/design/)
 

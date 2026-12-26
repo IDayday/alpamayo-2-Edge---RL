@@ -25,7 +25,12 @@ def rotate(menu,i):
     return menu[j:]+menu[:j]
 
 
+PAUSED = True  # Historical protocol only. The active queue is research/full_selection.
+
+
 def make(dest):
+    if PAUSED:
+        raise SystemExit("P29-P30 paused. See research/full_selection/SERVER_TASK.md.")
     dest.mkdir(parents=True,exist_ok=True)
     with (OLD/'panel.csv').open() as f:
         panel = list(csv.DictReader(f))
