@@ -1,0 +1,160 @@
+worker,tag,devices,mode,args,rc
+35e0,prepare_1798291838911085110,-,prepare,,0
+worker-6,fit_p28_D4_1222248_Start,"4,7",train,p28_D4_1222248_Start,0
+worker-6,fit_p28_D4_1222249_Start,"3,0",train,p28_D4_1222249_Start,0
+35e0,fit_p28_D5_1222248_Start,"4,7",train,p28_D5_1222248_Start,0
+worker-6,fit_p28_D5_1222249_Start,"1,5",train,p28_D5_1222249_Start,0
+35e0,alternate_c003-0,5,alternate,c003-0,0
+35e0,alternate_c017-4,7,alternate,c017-4,0
+worker-6,alternate_c020-0,5,alternate,c020-0,0
+35e0,alternate_c024-0,3,alternate,c024-0,0
+35e0,alternate_c026-0,6,alternate,c026-0,0
+35e0,alternate_c091-0,1,alternate,c091-0,0
+worker-6,alternate_c140-0,0,alternate,c140-0,0
+worker-6,alternate_c204-0,1,alternate,c204-0,0
+35e0,native_51000,4,native,P27 51000 1 1 2 3 4,0
+35e0,native_51004,4,native,P27 51004 1 13 14 15 16,0
+35e0,native_51008,2,native,P27 51008 1 21 22 23 24,0
+35e0,native_51012,0,native,P27 51012 1 25 26 27 28,0
+35e0,native_51016,5,native,P27 51016 1 5 6 7 8,0
+worker-6,native_51020,7,native,P27 51020 1 9 10 11 12,0
+35e0,native_51024,7,native,P27 51024 1 17 18 19 20,0
+worker-6,native_51028,3,native,P27 51028 1 29 30 31 32,0
+worker-6,native_51032,5,native,Root 51032 1 157,0
+35e0,native_51036,3,native,Root 51036 1 158,0
+35e0,native_51040,6,native,Root 51040 1 159,0
+35e0,native_51044,6,native,Root 51044 1 160,0
+worker-6,native_51048,6,native,Root 51048 1 161,0
+worker-6,native_51052,6,native,Root 51052 1 162,0
+35e0,native_51056,1,native,Root 51056 1 163,0
+35e0,native_51060,1,native,Root 51060 1 164,0
+worker-6,native_51064,0,native,Root 51064 1 289,0
+worker-6,native_51068,4,native,Root 51068 1 290,0
+worker-6,native_51072,2,native,Root 51072 1 291,0
+worker-6,native_51076,2,native,Root 51076 1 292,0
+worker-6,native_51080,1,native,Root 51080 1 297,0
+worker-1,native_51084,0,native,Root 51084 1 293,0
+worker-1,native_51088,0,native,Root 51088 1 294,0
+worker-1,native_51092,1,native,Root 51092 1 298,0
+worker-1,native_51096,2,native,Root 51096 1 295,0
+worker-1,native_51100,2,native,Root 51100 1 296,0
+worker-1,probe_c020-0,1,probe,c020-0,1
+worker-1,probe_c140-0,1,probe,c140-0,1
+worker-1,probe_c204-0,0,probe,c204-0,1
+worker-1,probe_c003-0,2,probe,c003-0,1
+worker-1,probe_c026-0,1,probe,c026-0,1
+worker-1,probe_c017-4,0,probe,c017-4,1
+worker-1,probe_c024-0,1,probe,c024-0,1
+worker-1,probe_c091-0,1,probe,c091-0,1
+worker-1,fit_p28_D4_1222248_Single,"1,0",train,p28_D4_1222248_Single,0
+worker-6,fit_p28_D4_1222248_Slow,"6,2",train,p28_D4_1222248_Slow,0
+worker-1,dense_0,2,dense,rows 0,0
+worker-1,fit_p28_D4_1222249_Single,"1,2",train,p28_D4_1222249_Single,0
+35e0,fit_p28_D4_1222249_Slow,"0,7",train,p28_D4_1222249_Slow,0
+worker-6,fit_p28_D5_1222249_Single,"2,3",train,p28_D5_1222249_Single,0
+worker-6,fit_p28_D5_1222249_Slow,"7,4",train,p28_D5_1222249_Slow,0
+worker-6,dense_6,0,dense,rows 6,0
+worker-6,dense_18,3,dense,rows 18,0
+worker-1,fit_p28_D4_1222248_Coin,"1,0",train,p28_D4_1222248_Coin,0
+worker-6,fit_p28_D4_1222248_Mean,"0,7",train,p28_D4_1222248_Mean,0
+worker-6,fit_p28_D4_1222248_Tail,"6,5",train,p28_D4_1222248_Tail,0
+35e0,fit_p28_D4_1222249_Coin,"1,2",train,p28_D4_1222249_Coin,0
+worker-1,fit_p28_D4_1222249_Mean,"2,5",train,p28_D4_1222249_Mean,0
+worker-1,fit_p28_D4_1222249_Tail,"4,6",train,p28_D4_1222249_Tail,0
+35e0,fit_p28_D5_1222249_Coin,"7,5",train,p28_D5_1222249_Coin,0
+35e0,fit_p28_D5_1222249_Mean,"0,6",train,p28_D5_1222249_Mean,0
+35e0,fit_p28_D5_1222249_Tail,"3,4",train,p28_D5_1222249_Tail,0
+worker-1,fit_p28_D5_1222248_Coin,"4,6",train,p28_D5_1222248_Coin,0
+worker-1,fit_p28_D5_1222248_Mean,"2,5",train,p28_D5_1222248_Mean,0
+35e0,fit_p28_D5_1222248_Single,"1,4",train,p28_D5_1222248_Single,0
+worker-6,fit_p28_D5_1222248_Slow,"1,7",train,p28_D5_1222248_Slow,0
+worker-1,fit_p28_D5_1222248_Tail,"4,6",train,p28_D5_1222248_Tail,0
+35e0,dense_12,3,dense,rows 12,0
+worker-6,fm_Prefix_k100_0,4,fm4,Prefix 100 0 8,0
+worker-7,fm_Prefix_k100_1,1,fm4,Prefix 100 1 8,0
+worker-1,fm_Prefix_k100_2,7,fm4,Prefix 100 2 8,0
+worker-1,fm_Prefix_k100_3,3,fm4,Prefix 100 3 8,0
+worker-7,fm_Prefix_k100_4,0,fm4,Prefix 100 4 8,0
+worker-7,fm_Prefix_k100_5,2,fm4,Prefix 100 5 8,0
+worker-7,fm_Prefix_k100_6,3,fm4,Prefix 100 6 8,0
+worker-7,fm_Prefix_k100_7,4,fm4,Prefix 100 7 8,0
+worker-6,probe_retry1_c003-0,3,probe,c003-0,0
+worker-6,probe_retry1_c017-4,1,probe,c017-4,0
+worker-1,probe_retry1_c020-0,3,probe,c020-0,0
+worker-1,probe_retry1_c024-0,7,probe,c024-0,0
+worker-7,probe_retry1_c026-0,5,probe,c026-0,0
+worker-7,probe_retry1_c091-0,6,probe,c091-0,0
+worker-7,probe_retry1_c140-0,7,probe,c140-0,0
+worker-7,probe_retry1_c204-0,0,probe,c204-0,0
+worker-7,dense_1,5,dense,rows 1,0
+worker-1,dense_7,3,dense,rows 7,0
+worker-1,dense_20,7,dense,rows 20,0
+worker-1,dense_2,7,dense,rows 2,0
+worker-7,dense_19,1,dense,rows 19,0
+worker-1,dense_4,3,dense,rows 4,0
+worker-1,dense_14,7,dense,rows 14,0
+worker-1,native_51104,1,native,Reset 51104 1 155 156,0
+worker-7,dense_8,1,dense,rows 8,0
+worker-7,dense_9,2,dense,rows 9,0
+worker-7,dense_11,3,dense,rows 11,0
+worker-1,dense_5,7,dense,rows 5,0
+worker-7,native_51108,4,native,P28 51108 1 33 34 35 36 37 38,0
+worker-1,native_51112,1,native,Reset 51112 1 93 94,0
+worker-7,native_51116,4,native,P28 51116 1 39 40 41 42 43 44,0
+worker-1,native_51120,0,native,P28 51120 1 45 46 47 48 49 50,0
+worker-7,native_51124,1,native,P28 51124 1 51 52 53 54 55 56,0
+worker-7,native_51128,2,native,P28 51128 1 57 58 59 60 61 62,0
+worker-7,native_51132,3,native,P28 51132 1 63 64 65 66 67 68,0
+worker-7,native_51136,0,native,P28 51136 1 69 70 71 72 73 74,0
+worker-7,native_51140,5,native,P28 51140 1 75 76 77 78 79 80,0
+worker-7,native_51144,6,native,Risk 51144 1 81 82 83 84 85 86,0
+worker-7,native_51148,7,native,Risk 51148 1 87 88 89 90 91 92,0
+worker-1,dense_3,7,dense,rows 3,0
+worker-1,dense_15,5,dense,rows 15,0
+worker-1,dense_21,3,dense,rows 21,0
+worker-1,dense_13,3,dense,rows 13,0
+worker-1,native_51152,7,native,P28 51152 1 95 96 97 98 99 100,0
+worker-1,native_51156,2,native,P28 51156 1 101 102 103 104 105 106,0
+worker-1,native_51160,3,native,P28 51160 1 107 108 109 110 111 112,0
+worker-7,native_51164,1,native,P28 51164 1 113 114 115 116 117 118,0
+worker-7,native_51168,3,native,P28 51168 1 119 120 121 122 123 124,0
+worker-7,native_51172,2,native,P28 51172 1 125 126 127 128 129 130,0
+worker-6,native_51176,7,native,P28 51176 1 131 132 133 134 135 136,0
+worker-6,native_51180,0,native,P28 51180 1 137 138 139 140 141 142,0
+worker-6,native_51184,4,native,Risk 51184 1 143 144 145 146 147 148,0
+worker-6,native_51188,3,native,Risk 51188 1 149 150 151 152 153 154,0
+worker-6,dense_10,5,dense,rows 10,0
+worker-1,native_51192,5,native,P28 51192 1 165 166 167 168 169 170,0
+worker-1,native_51196,7,native,Reset 51196 1 225 226,0
+worker-1,native_51200,5,native,P28 51200 1 171 172 173 174 175 176,0
+worker-6,native_51204,0,native,P28 51204 1 177 178 179 180 181 182,0
+worker-6,native_51208,4,native,P28 51208 1 183 184 185 186 187 188,0
+worker-6,native_51212,7,native,Risk 51212 1 213 214 215 216 217 218,0
+worker-6,native_51216,1,native,P28 51216 1 189 190 191 192 193 194,0
+worker-6,native_51220,5,native,P28 51220 1 195 196 197 198 199 200,0
+worker-6,native_51224,6,native,Risk 51224 1 219 220 221 222 223 224,0
+worker-6,native_51228,2,native,P28 51228 1 201 202 203 204 205 206,0
+worker-1,native_51232,5,native,P28 51232 1 207 208 209 210 211 212,0
+worker-1,dense_16,7,dense,rows 16,0
+worker-1,dense_17,4,dense,rows 17,0
+worker-1,dense_22,6,dense,rows 22,0
+worker-1,native_51236,4,native,P28 51236 1 227 228 229 230 231 232,0
+worker-1,native_51240,6,native,Reset 51240 1 287 288,0
+worker-1,native_51244,4,native,P28 51244 1 233 234 235 236 237 238,0
+35e0,native_51248,0,native,P28 51248 1 239 240 241 242 243 244,0
+worker-1,native_51252,3,native,P28 51252 1 245 246 247 248 249 250,0
+worker-1,native_51256,6,native,Risk 51256 1 275 276 277 278 279 280,0
+worker-6,native_51260,1,native,P28 51260 1 251 252 253 254 255 256,0
+worker-6,native_51264,3,native,P28 51264 1 257 258 259 260 261 262,0
+35e0,native_51268,0,native,Risk 51268 1 281 282 283 284 285 286,0
+35e0,native_51272,7,native,P28 51272 1 263 264 265 266 267 268,0
+35e0,native_51276,7,native,P28 51276 1 269 270 271 272 273 274,0
+worker-1,dense_23,7,dense,rows 23,0
+worker-1,fm_Fit_k260_0,4,fm4,Fit 260 0 8,0
+worker-1,fm_Fit_k260_1,6,fm4,Fit 260 1 8,0
+35e0,fm_Fit_k260_2,2,fm4,Fit 260 2 8,0
+35e0,fm_Fit_k260_3,5,fm4,Fit 260 3 8,0
+35e0,fm_Fit_k260_4,1,fm4,Fit 260 4 8,0
+35e0,fm_Fit_k260_5,6,fm4,Fit 260 5 8,0
+35e0,fm_Fit_k260_6,2,fm4,Fit 260 6 8,0
+35e0,fm_Fit_k260_7,5,fm4,Fit 260 7 8,0
