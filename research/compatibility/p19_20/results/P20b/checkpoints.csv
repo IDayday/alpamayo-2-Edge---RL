@@ -1,0 +1,17 @@
+run,step,state,rank_states,time,init,weights,continuity
+p20b_1222244_D3_A,100,ready,train/p20b_1222244_D3_A/state_100_rank0.pt train/p20b_1222244_D3_A/state_100_rank1.pt,1798240719.7245018,RC102,train/p20b_1222244_D3_A/100.pt,same master and optimizer from k=1
+p20b_1222244_D3_A,260,ready,train/p20b_1222244_D3_A/state_260_rank0.pt train/p20b_1222244_D3_A/state_260_rank1.pt,1798240767.1617239,RC102,train/p20b_1222244_D3_A/260.pt,same master and optimizer from k=1
+p20b_1222244_D3_B,100,ready,train/p20b_1222244_D3_B/state_100_rank0.pt train/p20b_1222244_D3_B/state_100_rank1.pt,1798240720.135894,RC102,train/p20b_1222244_D3_B/100.pt,same master and optimizer from k=1
+p20b_1222244_D3_B,260,ready,train/p20b_1222244_D3_B/state_260_rank0.pt train/p20b_1222244_D3_B/state_260_rank1.pt,1798240766.8270695,RC102,train/p20b_1222244_D3_B/260.pt,same master and optimizer from k=1
+p20b_1222244_D3_SA,100,ready,train/p20b_1222244_D3_SA/state_100_rank0.pt train/p20b_1222244_D3_SA/state_100_rank1.pt,1798240719.7254276,RC102,train/p20b_1222244_D3_SA/100.pt,same master and optimizer from k=1
+p20b_1222244_D3_SA,260,ready,train/p20b_1222244_D3_SA/state_260_rank0.pt train/p20b_1222244_D3_SA/state_260_rank1.pt,1798240766.1601014,RC102,train/p20b_1222244_D3_SA/260.pt,same master and optimizer from k=1
+p20b_1222244_D3_SB,100,ready,train/p20b_1222244_D3_SB/state_100_rank0.pt train/p20b_1222244_D3_SB/state_100_rank1.pt,1798240711.7216127,RC102,train/p20b_1222244_D3_SB/100.pt,same master and optimizer from k=1
+p20b_1222244_D3_SB,260,ready,train/p20b_1222244_D3_SB/state_260_rank0.pt train/p20b_1222244_D3_SB/state_260_rank1.pt,1798240751.56698,RC102,train/p20b_1222244_D3_SB/260.pt,same master and optimizer from k=1
+p20b_1222245_D3_A,100,ready,train/p20b_1222245_D3_A/state_100_rank0.pt train/p20b_1222245_D3_A/state_100_rank1.pt,1798240720.8099215,RC102,train/p20b_1222245_D3_A/100.pt,same master and optimizer from k=1
+p20b_1222245_D3_A,260,ready,train/p20b_1222245_D3_A/state_260_rank0.pt train/p20b_1222245_D3_A/state_260_rank1.pt,1798240768.7151034,RC102,train/p20b_1222245_D3_A/260.pt,same master and optimizer from k=1
+p20b_1222245_D3_B,100,ready,train/p20b_1222245_D3_B/state_100_rank0.pt train/p20b_1222245_D3_B/state_100_rank1.pt,1798240711.7963862,RC102,train/p20b_1222245_D3_B/100.pt,same master and optimizer from k=1
+p20b_1222245_D3_B,260,ready,train/p20b_1222245_D3_B/state_260_rank0.pt train/p20b_1222245_D3_B/state_260_rank1.pt,1798240751.9055378,RC102,train/p20b_1222245_D3_B/260.pt,same master and optimizer from k=1
+p20b_1222245_D3_SA,100,ready,train/p20b_1222245_D3_SA/state_100_rank0.pt train/p20b_1222245_D3_SA/state_100_rank1.pt,1798240717.2776344,RC102,train/p20b_1222245_D3_SA/100.pt,same master and optimizer from k=1
+p20b_1222245_D3_SA,260,ready,train/p20b_1222245_D3_SA/state_260_rank0.pt train/p20b_1222245_D3_SA/state_260_rank1.pt,1798240768.488589,RC102,train/p20b_1222245_D3_SA/260.pt,same master and optimizer from k=1
+p20b_1222245_D3_SB,100,ready,train/p20b_1222245_D3_SB/state_100_rank0.pt train/p20b_1222245_D3_SB/state_100_rank1.pt,1798240718.35056,RC102,train/p20b_1222245_D3_SB/100.pt,same master and optimizer from k=1
+p20b_1222245_D3_SB,260,ready,train/p20b_1222245_D3_SB/state_260_rank0.pt train/p20b_1222245_D3_SB/state_260_rank1.pt,1798240767.8471,RC102,train/p20b_1222245_D3_SB/260.pt,same master and optimizer from k=1

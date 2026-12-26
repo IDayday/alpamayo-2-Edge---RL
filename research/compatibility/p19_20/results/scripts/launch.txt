@@ -1,0 +1,5 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+# Fixed design files are copied once during server setup. Keep the same O when resuming.
+bash "$OUT/scripts/run.sh" all

@@ -1,0 +1,1 @@
+{"time": 1798240479.8571033, "actions": [{"worker": "35e0", "action": "pause confirmed GPU pressure agent and eight workers", "released_MiB_per_card": 10240}, {"worker": "worker-7", "action": "pause pressure automation; unknown GPU allocations preserved"}], "restore": false}

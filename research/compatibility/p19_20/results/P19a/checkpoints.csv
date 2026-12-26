@@ -1,0 +1,5 @@
+run,step,state,rank_states,time,init,weights,continuity
+p19a_1222242_D2_XA,100,ready,train/p19a_1222242_D2_XA/state_100_rank0.pt train/p19a_1222242_D2_XA/state_100_rank1.pt,1798240717.5027266,RC102,train/p19a_1222242_D2_XA/100.pt,same master and optimizer from k=1
+p19a_1222242_D2_XB,100,ready,train/p19a_1222242_D2_XB/state_100_rank0.pt train/p19a_1222242_D2_XB/state_100_rank1.pt,1798240711.944058,RC102,train/p19a_1222242_D2_XB/100.pt,same master and optimizer from k=1
+p19a_1222243_D2_XA,100,ready,train/p19a_1222243_D2_XA/state_100_rank0.pt train/p19a_1222243_D2_XA/state_100_rank1.pt,1798240718.2819867,RC102,train/p19a_1222243_D2_XA/100.pt,same master and optimizer from k=1
+p19a_1222243_D2_XB,100,ready,train/p19a_1222243_D2_XB/state_100_rank0.pt train/p19a_1222243_D2_XB/state_100_rank1.pt,1798240712.8054402,RC102,train/p19a_1222243_D2_XB/100.pt,same master and optimizer from k=1
