@@ -1,0 +1,5 @@
+source "$O/env"
+cd "$R"
+export PYTHONPATH="$R${PYTHONPATH:+:$PYTHONPATH}"
+# Copy fixed design CSVs once. Reuse this private O when resuming.
+bash "$OUT/scripts/run.sh" all

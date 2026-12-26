@@ -1,0 +1,5 @@
+id,old_capture,source_job,source_head,rep,success,extra_frames,state,origin,provider_run,time
+actor00005,D3_1222244,capture_D3_1222244_c080_training_r2_p1,p20b_1222244_D3_B_k100,2,1,8 13 18 23 28 33 38 43 48 53,ready,OLD2324 pre-extracted training Capture,p20b_1222244_D3_B,1798283440.5116832
+actor00006,D3_1222245,capture_D3_1222245_c080_training_r1_p1,p20b_1222245_D3_B_k100,1,1,8 13 18 23 28 33 38 43 48 53,ready,OLD2324 pre-extracted training Capture,p20b_1222245_D3_B,1798283440.6133091
+actor00007,D3_1222244,capture_D3_1222244_c080_training_r1_p1,p20b_1222244_D3_B_k100,1,0,8 13 18 23 28 33 38 43 48 53,ready,OLD2324 pre-extracted training Capture,p20b_1222244_D3_B,1798283440.5635817
+actor00008,D3_1222245,capture_D3_1222245_c080_training_r2_p1,p20b_1222245_D3_B_k100,2,0,8 13 18 23 28 33 38 43 48 53,ready,OLD2324 pre-extracted training Capture,p20b_1222245_D3_B,1798283440.6659768
