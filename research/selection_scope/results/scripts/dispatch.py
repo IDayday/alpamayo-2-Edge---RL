@@ -57,6 +57,7 @@ def launch(cards,tag,mode,args,reserves):
 def fit_pair(cards,needs):
     choices=[]
     for host in HOSTS:
+        if host not in ('worker-1','worker-7'):continue # Original C KV residents; other hosts remain eligible for native evaluation.
         local=[c for c in cards if c['worker']==host]
         for c0 in local:
             if c0['free']<needs[0]:continue

@@ -1,0 +1,1 @@
+{"run": "scopeC_41_J", "stage": "Training", "ranks": [{"rank": 0, "rows": 675, "padding": 3296, "reserve_MiB": 53693}, {"rank": 1, "rows": 659, "padding": 3291, "reserve_MiB": 52598}], "time": 1798328315.417646}

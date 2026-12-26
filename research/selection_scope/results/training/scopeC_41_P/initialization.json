@@ -1,0 +1,1 @@
+{"run": "scopeC_41_P", "parent": "j_protected", "seed": 1222241, "optimizer": "fresh fused AdamW", "resume_step": 0, "mode_training": false, "source": "original C learn.order and learn.train recipe", "time": 1798328398.9488916}
