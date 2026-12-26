@@ -1,0 +1,5 @@
+id,old_capture,source_job,source_head,rep,success,extra_frames
+D3_1222244_ok,D3_1222244,capture_D3_1222244_c080_training_r2_p1,p20b_1222244_D3_B_k100,2,1,8 13 18 23 28 33 38 43 48 53
+D3_1222244_fail,D3_1222244,capture_D3_1222244_c080_training_r1_p1,p20b_1222244_D3_B_k100,1,0,8 13 18 23 28 33 38 43 48 53
+D3_1222245_ok,D3_1222245,capture_D3_1222245_c080_training_r1_p1,p20b_1222245_D3_B_k100,1,1,8 13 18 23 28 33 38 43 48 53
+D3_1222245_fail,D3_1222245,capture_D3_1222245_c080_training_r2_p1,p20b_1222245_D3_B_k100,2,0,8 13 18 23 28 33 38 43 48 53
