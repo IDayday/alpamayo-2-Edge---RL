@@ -1,5 +1,5 @@
 {
-  "current": "SCREEN",
+  "current": "DISCOVER",
   "nodes": {
     "E1": {
       "completed": "2026-12-27T16:37:51+00:00",
@@ -15,12 +15,17 @@
       "completed": "2026-12-27T16:43:50+00:00",
       "report": "E2/SCREEN.md",
       "passed": true
+    },
+    "DISCOVER": {
+      "completed": "2026-12-27T16:46:06+00:00",
+      "report": "E2/DISCOVER.md",
+      "passed": true
     }
   },
   "budget": {
     "screened_cases": 19,
-    "nominal": 0,
-    "discovery": 0,
+    "nominal": 38,
+    "discovery": 76,
     "holdout": 0,
     "completed_heads": 0,
     "effective_steps": 0,

@@ -1,0 +1,77 @@
+{
+  "windows": 76,
+  "contacts": 2,
+  "early": 6,
+  "saturated": 3,
+  "sources": {
+    "A_historical_native": 76
+  },
+  "command_n": 380,
+  "mean_C": 0.45525441951104967,
+  "mean_C5": 0.6141228554761676,
+  "zero": 38,
+  "contacts_zero": 0,
+  "zero_max": 0.0,
+  "screened": 19,
+  "eligible": 8,
+  "m": 8,
+  "drive_count": 7,
+  "locked_at": "2026-12-27T16:44:38+00:00",
+  "threshold": 0.1,
+  "unknown": 6,
+  "predictions": [
+    "H>L",
+    "H>N"
+  ],
+  "orders": [
+    "1222251",
+    "1222252"
+  ],
+  "C5_agrees": 8,
+  "mean_selected_gap": 0.18221965859175066,
+  "descriptive": {
+    "all": {
+      "n": 16,
+      "delta": 0.18221965859175066,
+      "initial": 0.16037494275358966,
+      "amplitude": -0.07063232197378277,
+      "matched_intercept": 0.11186329341314852,
+      "H_rms": 0.2654399987776152,
+      "L_rms": 0.336072320751398,
+      "equal_count": 0,
+      "equal_gap": null,
+      "covers_zero": true,
+      "wins": 13
+    },
+    "contact_free": {
+      "n": 16,
+      "delta": 0.18221965859175066,
+      "initial": 0.16037494275358966,
+      "amplitude": -0.07063232197378277,
+      "matched_intercept": 0.11186329341314852,
+      "H_rms": 0.2654399987776152,
+      "L_rms": 0.336072320751398,
+      "equal_count": 0,
+      "equal_gap": null,
+      "covers_zero": true,
+      "wins": 13
+    },
+    "full": {
+      "n": 16,
+      "delta": 0.18221965859175066,
+      "initial": 0.16037494275358966,
+      "amplitude": -0.07063232197378277,
+      "matched_intercept": 0.11186329341314852,
+      "H_rms": 0.2654399987776152,
+      "L_rms": 0.336072320751398,
+      "equal_count": 0,
+      "equal_gap": null,
+      "covers_zero": true,
+      "wins": 13
+    }
+  },
+  "passed": true,
+  "holdout_windows": 32,
+  "maximum_new_steps": 12000,
+  "maximum_new_episodes": 3360
+}
