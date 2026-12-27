@@ -71,5 +71,11 @@
     "reason": "L3 已冻结配方、方向、别名和分块评测。",
     "evidence": "research/student_value/results/S3/frozen/design.json",
     "utc": "2026-12-27T07:59:26.438866+00:00"
+  },
+  "E3": {
+    "outcome": "done",
+    "reason": "已归档训练、原生面板和配对估计。",
+    "evidence": "research/student_value/results/S3/analysis/contrasts.json",
+    "utc": "2026-12-27T10:58:42.290361+00:00"
   }
 }
