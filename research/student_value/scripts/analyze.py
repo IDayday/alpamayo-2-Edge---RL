@@ -59,7 +59,25 @@ def intervention_sets(s,d):
         a,b=arms[x],arms[y]
         if a['parent']!=b['parent'] or a['dynamic']!='fixed' or b['dynamic']!='fixed':continue
         sets[x+'_different_'+y]={c for c,t in a['assignment'].items() if b['assignment'][c]!=t}
+    if s==4:
+        # Descriptive only: distinguish menu fallback from a score-driven
+        # difference. Both are part of the same full-arm intervention.
+        for r in crossover_sources():
+            if r['different']:
+                sets.setdefault('cross_'+r['source'],set()).add(r['case'])
     return {k:v for k,v in sets.items() if v}
+
+def crossover_sources():
+    directory=OUT/'S4'
+    method=js(directory/'frozen/design.json')['conditions']['method']
+    a,b=[{r['case']:r for r in read(OUT/w/'estimation/selection.csv') if r['method']==method} for w in ('S1','S4')]
+    output=[]
+    for c in read(directory/'crossover.csv'):
+        k=c['case'];x,y=a[k],b[k]
+        missing=[r['reason']=='not identifiable' for r in (x,y)]
+        output.append(dict(c,different=c['different']=='True',reason_A=x['reason'],reason_B=y['reason'],
+             top_A=x['top'],top_B=y['top'],source='both_fallback' if all(missing) else 'one_fallback' if any(missing) else 'scored'))
+    return output
 def changes(s,plan):
     if s in (2,3):return set(js(OUT/'S2/frozen/design.json')['conditions']['affected'])
     return set(plan['conditions'].get('affected',[]))
