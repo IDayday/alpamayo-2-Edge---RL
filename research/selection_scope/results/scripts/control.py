@@ -34,7 +34,7 @@ def dispatch(inspect=False):
         c=card(cards,20000)
         if c is None:break
         d=O/'blocks'/block;d.mkdir(exist_ok=True)
-        port=60000+4*len([p for p in (O/'allocations').glob('native_*.json') if 'retry' not in p.name])
+        port=20000+4*len([p for p in (O/'allocations').glob('native_*.json') if 'retry' not in p.name])
         write(d/'owner.json',dict(worker=HOSTS[c['worker']]+'-worker-0',lane=port,device=str(c['gpu'])))
         write(d/'placement.json',dict(block=block,worker=c['worker'],device=c['gpu'],lane=port,time=time.time()))
         launch([c],'native_'+str(port),'native',['Native',port,1,*[i for i,j in jj]],[20000])
