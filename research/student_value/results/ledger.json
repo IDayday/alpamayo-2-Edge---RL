@@ -137,5 +137,11 @@
     "reason": "必要输入不可用",
     "evidence": "research/student_value/results/decisions/E6.json",
     "utc": "2026-12-27T15:02:44.464432+00:00"
+  },
+  "TEST": {
+    "outcome": "skip",
+    "reason": "必要输入不可用",
+    "evidence": "research/student_value/results/decisions/TEST.json",
+    "utc": "2026-12-27T15:02:54.215163+00:00"
   }
 }
