@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-27T17:40:09+00:00",
-  "latest": "DESIGN_LOCK",
+  "as_of": "2026-12-27T17:44:36+00:00",
+  "latest": "F1_V",
   "nodes": {
     "BOOT": {
       "utc": "2026-12-27T17:36:59+00:00",
@@ -16,22 +16,23 @@
       "utc": "2026-12-27T17:40:09+00:00",
       "report": "DESIGN_LOCK.md",
       "decision": "选择、对照、预测与全部备选队列冻结"
+    },
+    "F1_V": {
+      "utc": "2026-12-27T17:44:36+00:00",
+      "report": "F1/REPORT.md",
+      "decision": "H1 支持"
     }
   },
   "used": {
     "discovery_windows": 270,
     "discovery_reused": 270,
     "nominal_reused": 128,
-    "new_holdout_windows": 0,
+    "new_holdout_windows": 99,
     "new_heads": 0,
     "updates": 0,
     "autonomous_episodes": 0,
-    "technical_retries": 0
+    "technical_retries": 4
   },
-  "next_permitted": [
-    "F1_V",
-    "F2_V",
-    "PREP"
-  ],
+  "next_permitted": [],
   "first_unmet": null
 }
