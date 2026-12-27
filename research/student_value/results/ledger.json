@@ -113,5 +113,11 @@
     "reason": "必要输入不可用",
     "evidence": "research/student_value/results/decisions/S5.json",
     "utc": "2026-12-27T11:00:20.946736+00:00"
+  },
+  "E4": {
+    "outcome": "done",
+    "reason": "已归档训练、原生面板和配对估计。",
+    "evidence": "research/student_value/results/S4/analysis/contrasts.json",
+    "utc": "2026-12-27T15:01:58.547427+00:00"
   }
 }
