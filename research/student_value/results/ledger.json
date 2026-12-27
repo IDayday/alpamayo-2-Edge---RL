@@ -10,5 +10,12 @@
     "reason": "适配 A 配方、配对分析、单策略原生评测、租约和双路恢复。",
     "evidence": "research/student_value/results/S1/engine.json",
     "utc": "2026-12-27T02:47:05.456446+00:00"
+  },
+  "SPLIT": {
+    "outcome": "done",
+    "reason": "D 按 drive 交叉校准。WorldEngine 只作历史外域复核。",
+    "evidence": "research/student_value/results/S1/split/roles.json",
+    "utc": "2026-12-27T02:47:15.778476+00:00",
+    "panel": "external"
   }
 }
