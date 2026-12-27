@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-27T17:52:27+00:00",
-  "latest": "TRAIN",
+  "as_of": "2026-12-27T19:10:26+00:00",
+  "latest": "NATIVE",
   "nodes": {
     "BOOT": {
       "utc": "2026-12-27T17:36:59+00:00",
@@ -41,6 +41,11 @@
       "utc": "2026-12-27T17:52:27+00:00",
       "report": "TRAIN.md",
       "decision": "2 个新增端点完成"
+    },
+    "NATIVE": {
+      "utc": "2026-12-27T19:10:26+00:00",
+      "report": "NATIVE.md",
+      "decision": "1120 个完整观测"
     }
   },
   "used": {
@@ -50,11 +55,11 @@
     "new_holdout_windows": 99,
     "new_heads": 2,
     "updates": 6000,
-    "autonomous_episodes": 0,
+    "autonomous_episodes": 1120,
     "technical_retries": 4
   },
   "next_permitted": [
-    "NATIVE"
+    "DECIDE"
   ],
   "first_unmet": "P 的覆盖不足（0 场、0 来源，要求至少 6 场、4 来源）"
 }

@@ -1,0 +1,17 @@
+{
+  "episodes": 1120,
+  "blocks": 560,
+  "endpoints": {
+    "H_1222251": 280,
+    "N_1222251": 280,
+    "N_1222252": 280,
+    "H_1222252": 280
+  },
+  "lanes": 136,
+  "attempts": 1120,
+  "technical_episode_retries": 0,
+  "technical_service_exits": 0,
+  "GPU_lane_hours": 141.8373340071572,
+  "devices": 40,
+  "utc": "2026-12-27T19:10:26+00:00"
+}
