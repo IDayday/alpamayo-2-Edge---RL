@@ -15,7 +15,7 @@ def pair_table(stage,keys):
         r=contrasts[key];mu=r['mean'];tx=r['transition']['mean']
         name=key.replace('_vs_',' − ').replace('BASE_random','BASE − 随机均值')
         label='同一分配' if not r['distinct'] else 'L' if r['lead'] else 'D' if r['direction'] else '未过'
-        records.append(f"| {name} | {numbers([o['ds'] for o in r['orders'].values()])} | {mu['ds']:+.3f} | {numbers(r['interval'])} | {numbers(r['delete_one'])} | {mu['success']:+.1f} | {mu['strict']:+.1f} | {mu['fault']:+.1f} | {tx['repair']:+.1f} | {tx['lost']:+.1f} | {label} |")
+        records.append(f"| {name} | {numbers([o['ds'] for o in r['orders'].values()])} | {mu['ds']:+.3f} | {numbers(r['interval'])} | {numbers(r['delete_one'])} | {mu['success']:+.2f} | {mu['strict']:+.2f} | {mu['fault']:+.2f} | {tx['repair']:+.2f} | {tx['lost']:+.2f} | {label} |")
     return ['', '| 同批配对 | 各顺序 ΔDS | 平均 | 来源组区间 | 删除范围 | Δ成功 | Δ严格 | Δ责任 | Δ修复 | Δ丢失 | 门槛 |',
         '|---|---|---:|---|---|---:|---:|---:|---:|---:|---|',*records,''] if records else []
 
@@ -26,7 +26,7 @@ def pathways(stage,name):
     pair=pairs[name];x=pair['transition']['mean']
     rows={r['stratum']:r for r in read(folder/'paired_strata.csv') if r['contrast']==name and r['order']=='mean'}
     label=name.replace('_vs_',' − ').replace('BASE_random','BASE − 随机均值')
-    return [f"**{label}**　原失败组与原成功组分别贡献 {float(rows['U']['contribution']):+.3f}、{float(rows['K']['contribution']):+.3f} 个全场 DS 点。每个顺序平均修复数差为 {x['repair']:+.1f}，丢失数差为 {x['lost']:+.1f}，相减得到净成功差 {pair['mean']['success']:+.1f}。"+
+    return [f"**{label}**　原失败组与原成功组分别贡献 {float(rows['U']['contribution']):+.3f}、{float(rows['K']['contribution']):+.3f} 个全场 DS 点。每个顺序平均修复数差为 {x['repair']:+.2f}，丢失数差为 {x['lost']:+.2f}，相减得到净成功差 {pair['mean']['success']:+.1f}。"+
             ('满足同时改善修复和保持的判据。' if pair['joint_advantage'] else '未满足同时改善修复和保持的判据。'),'']
 
 def forecast(stage):
@@ -103,17 +103,18 @@ def finish():
         '差值均为左臂减右臂。L 要求两个顺序分别为正、均值至少 1.0、按来源组重采样 20,000 次的 95% 区间下界和逐组删除后的最小值均为正，同时严格成功不减、责任接触不增。D 保留两顺序方向和安全条件。区间衡量道路构成的敏感性，不能涵盖训练随机性。']
     if (OUT/'S2/analysis/means.json').exists():
         lines+=pair_table(2,['BASE_random','BASE_vs_RAND1','BASE_vs_RAND2','BASE_vs_N','BASE_vs_AMOUNT','N_vs_AMOUNT','BASE_vs_MIX','BASE_vs_SIMPLE','BASE_vs_REF'])
-        lines+=pathways(2,'BASE_random')+pathways(2,'BASE_vs_N')
+        lines+=pathways(2,'BASE_random')+pathways(2,'BASE_vs_N')+pathways(2,'BASE_vs_AMOUNT')+pathways(2,'N_vs_AMOUNT')
         lines+=[s2['claim'],'','匹配随机限制在同场相近干预时刻、长度及初始距离的候选中。回填比较修复机会给这一组还是其他场景。MIX 每次在同场抽完整分支，用来检验多解监督。三种对照回答不同问题。','']
     if (OUT/'S3/analysis/means.json').exists():
         lines+=['## 方法增量与外评资格','',s3['claim']]
-        lines+=pair_table(3,['CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','CENTER_vs_SIMPLE','CENTER_vs_BASE','CENTER_vs_REF','CENTER_vs_MIX','GUARD_vs_SIMPLE','GUARD_vs_BASE','GUARD_vs_N','BASE_vs_N','BASE_vs_MIX'])
-        for k in ('CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER'):lines+=pathways(3,k)
+        lines+=pair_table(3,['BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','CENTER_vs_SIMPLE','CENTER_vs_BASE','CENTER_vs_REF','CENTER_vs_MIX','GUARD_vs_SIMPLE','GUARD_vs_BASE','GUARD_vs_N','GUARD_vs_MIX'])
+        for k in ('BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','GUARD_vs_N'):lines+=pathways(3,k)
         lines+=[s3['next'],'','| 进入检查的分配 | 未通过的必要条件 |','|---|---|']
         for n,result in s3['application'].items():
             lines.append(f"| {n} | "+('、'.join(k for k,x in result['gates'].items() if not x) or '全部满足')+' |')
         lines+=['','CENTER 用同场回报波动减少道路难度混杂，PAD_P 在同样的梯度和几何上做全局中心化。GUARD 只约束预测的局部响应。稳定的分配与正向的配对效果需要独立判断。即使通过开发门，仍不能据此声称超过论文原方法或具备未见道路的迁移优势。']
         lines+=forecast(3)
+        lines+=['','GUARD 沿用 CENTER 的原始评分，在已确定的场景上额外做保留几何筛选。上表按原分计，不能将两行当作独立的排序证据。低于 50% 分半门槛的方法仅作探索性记录。']
     lines+=['','## 学生特异性与学不会的可能机制','',
         'A 为 RC102，B 为历史 joint。两者用同一教学菜单和保留输入，各自重算父动作、去噪输入和反馈。历史 joint 见过该库，交叉只涉及同架构的两个能力阶段。','']
     if (OUT/'S4/crossover.csv').exists():
