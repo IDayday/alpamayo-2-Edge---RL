@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-27T19:10:26+00:00",
-  "latest": "NATIVE",
+  "as_of": "2026-12-27T19:10:31+00:00",
+  "latest": "DECIDE",
   "nodes": {
     "BOOT": {
       "utc": "2026-12-27T17:36:59+00:00",
@@ -46,6 +46,11 @@
       "utc": "2026-12-27T19:10:26+00:00",
       "report": "NATIVE.md",
       "decision": "1120 个完整观测"
+    },
+    "DECIDE": {
+      "utc": "2026-12-27T19:10:31+00:00",
+      "report": "F3/REPORT.md",
+      "decision": "H3a 未测，H3b 未决"
     }
   },
   "used": {
@@ -59,7 +64,7 @@
     "technical_retries": 4
   },
   "next_permitted": [
-    "DECIDE"
+    "FINAL"
   ],
   "first_unmet": "P 的覆盖不足（0 场、0 来源，要求至少 6 场、4 来源）"
 }

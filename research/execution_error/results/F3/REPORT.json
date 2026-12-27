@@ -1,0 +1,1165 @@
+{
+  "subject": "RC102 A",
+  "route": "application",
+  "episodes": 1120,
+  "arms": {
+    "H": {
+      "orders": {
+        "1222251": {
+          "cases": 280,
+          "DS": 86.41643214285713,
+          "success": 230,
+          "strict": 227,
+          "fault": 37,
+          "repair": 17,
+          "lost": 8,
+          "kept": 213,
+          "unrepaired": 42,
+          "contacts": 40,
+          "contact_cases": 40
+        },
+        "1222252": {
+          "cases": 280,
+          "DS": 85.9368,
+          "success": 226,
+          "strict": 224,
+          "fault": 37,
+          "repair": 15,
+          "lost": 10,
+          "kept": 211,
+          "unrepaired": 44,
+          "contacts": 41,
+          "contact_cases": 41
+        }
+      },
+      "average": {
+        "cases": 280.0,
+        "DS": 86.17661607142857,
+        "success": 228.0,
+        "strict": 225.5,
+        "fault": 37.0,
+        "repair": 16.0,
+        "lost": 9.0,
+        "kept": 212.0,
+        "unrepaired": 43.0,
+        "contacts": 40.5,
+        "contact_cases": 40.5
+      }
+    },
+    "N": {
+      "orders": {
+        "1222251": {
+          "cases": 280,
+          "DS": 86.37224285714285,
+          "success": 226,
+          "strict": 223,
+          "fault": 32,
+          "repair": 18,
+          "lost": 13,
+          "kept": 208,
+          "unrepaired": 41,
+          "contacts": 36,
+          "contact_cases": 36
+        },
+        "1222252": {
+          "cases": 280,
+          "DS": 87.91696071428571,
+          "success": 233,
+          "strict": 230,
+          "fault": 28,
+          "repair": 22,
+          "lost": 10,
+          "kept": 211,
+          "unrepaired": 37,
+          "contacts": 31,
+          "contact_cases": 31
+        }
+      },
+      "average": {
+        "cases": 280.0,
+        "DS": 87.14460178571429,
+        "success": 229.5,
+        "strict": 226.5,
+        "fault": 30.0,
+        "repair": 20.0,
+        "lost": 11.5,
+        "kept": 209.5,
+        "unrepaired": 39.0,
+        "contacts": 33.5,
+        "contact_cases": 33.5
+      }
+    }
+  },
+  "contrasts": {
+    "H-N": {
+      "X": "H",
+      "Y": "N",
+      "target": "T",
+      "n": 6,
+      "unshared_threshold": 46.666666666666664,
+      "groups": {
+        "B": {
+          "cases": 6,
+          "drives": 6,
+          "case_count_histogram": {
+            "1": 6
+          },
+          "largest_drive": 1,
+          "singleton_drives": 6,
+          "orders": {
+            "1222251": {
+              "positive": 2,
+              "negative": 4,
+              "ties": 0,
+              "cases": 6,
+              "ds": -26.017,
+              "sum_ds": -156.102,
+              "contribution": -0.5575071428571429,
+              "success_gain": 1,
+              "success_loss": 2,
+              "flips": 3,
+              "flip_rate": 0.5,
+              "ds_X": 30.788,
+              "ds_Y": 56.805,
+              "new_lost_X": 0,
+              "new_lost_Y": 0,
+              "strict_gain": 1,
+              "strict_loss": 2,
+              "success": -1,
+              "strict": -1,
+              "fault": 3,
+              "contacts": 3,
+              "success_X": 1,
+              "strict_X": 1,
+              "fault_X": 5,
+              "contacts_X": 5,
+              "success_Y": 2,
+              "strict_Y": 2,
+              "fault_Y": 2,
+              "contacts_Y": 2
+            },
+            "1222252": {
+              "positive": 1,
+              "negative": 4,
+              "ties": 1,
+              "cases": 6,
+              "ds": -35.11566666666666,
+              "sum_ds": -210.694,
+              "contribution": -0.7524785714285714,
+              "success_gain": 0,
+              "success_loss": 3,
+              "flips": 3,
+              "flip_rate": 0.5,
+              "ds_X": 26.4785,
+              "ds_Y": 61.594166666666666,
+              "new_lost_X": 0,
+              "new_lost_Y": 0,
+              "strict_gain": 0,
+              "strict_loss": 3,
+              "success": -3,
+              "strict": -3,
+              "fault": 2,
+              "contacts": 3,
+              "success_X": 0,
+              "strict_X": 0,
+              "fault_X": 5,
+              "contacts_X": 6,
+              "success_Y": 3,
+              "strict_Y": 3,
+              "fault_Y": 3,
+              "contacts_Y": 3
+            }
+          },
+          "average": {
+            "positive": 1.5,
+            "negative": 4.0,
+            "ties": 0.5,
+            "cases": 6.0,
+            "ds": -30.566333333333333,
+            "sum_ds": -183.398,
+            "contribution": -0.6549928571428572,
+            "success_gain": 0.5,
+            "success_loss": 2.5,
+            "flips": 3.0,
+            "flip_rate": 0.5,
+            "ds_X": 28.63325,
+            "ds_Y": 59.19958333333334,
+            "new_lost_X": 0.0,
+            "new_lost_Y": 0.0,
+            "strict_gain": 0.5,
+            "strict_loss": 2.5,
+            "success": -2.0,
+            "strict": -2.0,
+            "fault": 2.5,
+            "contacts": 3.0,
+            "success_X": 0.5,
+            "strict_X": 0.5,
+            "fault_X": 5.0,
+            "contacts_X": 5.5,
+            "success_Y": 2.5,
+            "strict_Y": 2.5,
+            "fault_Y": 2.5,
+            "contacts_Y": 2.5
+          },
+          "paired_case_directions": {
+            "positive": 3,
+            "negative": 3,
+            "ties": 0
+          }
+        },
+        "M-B": {
+          "cases": 40,
+          "drives": 20,
+          "case_count_histogram": {
+            "1": 9,
+            "2": 8,
+            "3": 1,
+            "5": 1,
+            "7": 1
+          },
+          "largest_drive": 7,
+          "singleton_drives": 9,
+          "orders": {
+            "1222251": {
+              "positive": 5,
+              "negative": 10,
+              "ties": 25,
+              "cases": 40,
+              "ds": -2.0358749999999994,
+              "sum_ds": -81.43499999999997,
+              "contribution": -0.29083928571428563,
+              "success_gain": 3,
+              "success_loss": 3,
+              "flips": 6,
+              "flip_rate": 0.15,
+              "ds_X": 53.178875000000005,
+              "ds_Y": 55.21475,
+              "new_lost_X": 0,
+              "new_lost_Y": 0,
+              "strict_gain": 3,
+              "strict_loss": 3,
+              "success": 0,
+              "strict": 0,
+              "fault": 3,
+              "contacts": 3,
+              "success_X": 14,
+              "strict_X": 13,
+              "fault_X": 21,
+              "contacts_X": 24,
+              "success_Y": 14,
+              "strict_Y": 13,
+              "fault_Y": 18,
+              "contacts_Y": 21
+            },
+            "1222252": {
+              "positive": 3,
+              "negative": 8,
+              "ties": 29,
+              "cases": 40,
+              "ds": -6.192425000000001,
+              "sum_ds": -247.69700000000003,
+              "contribution": -0.884632142857143,
+              "success_gain": 0,
+              "success_loss": 3,
+              "flips": 3,
+              "flip_rate": 0.075,
+              "ds_X": 53.5567,
+              "ds_Y": 59.74912500000001,
+              "new_lost_X": 0,
+              "new_lost_Y": 0,
+              "strict_gain": 0,
+              "strict_loss": 3,
+              "success": -3,
+              "strict": -3,
+              "fault": 4,
+              "contacts": 4,
+              "success_X": 14,
+              "strict_X": 13,
+              "fault_X": 20,
+              "contacts_X": 23,
+              "success_Y": 17,
+              "strict_Y": 16,
+              "fault_Y": 16,
+              "contacts_Y": 19
+            }
+          },
+          "average": {
+            "positive": 4.0,
+            "negative": 9.0,
+            "ties": 27.0,
+            "cases": 40.0,
+            "ds": -4.11415,
+            "sum_ds": -164.566,
+            "contribution": -0.5877357142857143,
+            "success_gain": 1.5,
+            "success_loss": 3.0,
+            "flips": 4.5,
+            "flip_rate": 0.11249999999999999,
+            "ds_X": 53.367787500000006,
+            "ds_Y": 57.4819375,
+            "new_lost_X": 0.0,
+            "new_lost_Y": 0.0,
+            "strict_gain": 1.5,
+            "strict_loss": 3.0,
+            "success": -1.5,
+            "strict": -1.5,
+            "fault": 3.5,
+            "contacts": 3.5,
+            "success_X": 14.0,
+            "strict_X": 13.0,
+            "fault_X": 20.5,
+            "contacts_X": 23.5,
+            "success_Y": 15.5,
+            "strict_Y": 14.5,
+            "fault_Y": 17.0,
+            "contacts_Y": 20.0
+          },
+          "paired_case_directions": {
+            "positive": 4,
+            "negative": 12,
+            "ties": 24
+          }
+        },
+        "U-M": {
+          "cases": 13,
+          "drives": 9,
+          "case_count_histogram": {
+            "1": 5,
+            "2": 4
+          },
+          "largest_drive": 2,
+          "singleton_drives": 5,
+          "orders": {
+            "1222251": {
+              "positive": 1,
+              "negative": 3,
+              "ties": 9,
+              "cases": 13,
+              "ds": -1.9791538461538467,
+              "sum_ds": -25.729000000000006,
+              "contribution": -0.09188928571428574,
+              "success_gain": 1,
+              "success_loss": 1,
+              "flips": 2,
+              "flip_rate": 0.15384615384615385,
+              "ds_X": 25.36223076923077,
+              "ds_Y": 27.341384615384616,
+              "new_lost_X": 0,
+              "new_lost_Y": 0,
+              "strict_gain": 1,
+              "strict_loss": 0,
+              "success": 0,
+              "strict": 1,
+              "fault": 1,
+              "contacts": 1,
+              "success_X": 2,
+              "strict_X": 2,
+              "fault_X": 8,
+              "contacts_X": 8,
+              "success_Y": 2,
+              "strict_Y": 1,
+              "fault_Y": 7,
+              "contacts_Y": 7
+            },
+            "1222252": {
+              "positive": 2,
+              "negative": 3,
+              "ties": 8,
+              "cases": 13,
+              "ds": -5.613153846153846,
+              "sum_ds": -72.971,
+              "contribution": -0.2606107142857143,
+              "success_gain": 0,
+              "success_loss": 1,
+              "flips": 1,
+              "flip_rate": 0.07692307692307693,
+              "ds_X": 21.761153846153846,
+              "ds_Y": 27.374307692307692,
+              "new_lost_X": 0,
+              "new_lost_Y": 0,
+              "strict_gain": 0,
+              "strict_loss": 0,
+              "success": -1,
+              "strict": 0,
+              "fault": 1,
+              "contacts": 1,
+              "success_X": 1,
+              "strict_X": 1,
+              "fault_X": 8,
+              "contacts_X": 8,
+              "success_Y": 2,
+              "strict_Y": 1,
+              "fault_Y": 7,
+              "contacts_Y": 7
+            }
+          },
+          "average": {
+            "positive": 1.5,
+            "negative": 3.0,
+            "ties": 8.5,
+            "cases": 13.0,
+            "ds": -3.7961538461538464,
+            "sum_ds": -49.35000000000001,
+            "contribution": -0.17625000000000002,
+            "success_gain": 0.5,
+            "success_loss": 1.0,
+            "flips": 1.5,
+            "flip_rate": 0.11538461538461539,
+            "ds_X": 23.561692307692308,
+            "ds_Y": 27.357846153846154,
+            "new_lost_X": 0.0,
+            "new_lost_Y": 0.0,
+            "strict_gain": 0.5,
+            "strict_loss": 0.0,
+            "success": -0.5,
+            "strict": 0.5,
+            "fault": 1.0,
+            "contacts": 1.0,
+            "success_X": 1.5,
+            "strict_X": 1.5,
+            "fault_X": 8.0,
+            "contacts_X": 8.0,
+            "success_Y": 2.0,
+            "strict_Y": 1.0,
+            "fault_Y": 7.0,
+            "contacts_Y": 7.0
+          },
+          "paired_case_directions": {
+            "positive": 3,
+            "negative": 2,
+            "ties": 8
+          }
+        },
+        "K": {
+          "cases": 221,
+          "drives": 42,
+          "case_count_histogram": {
+            "1": 7,
+            "2": 5,
+            "3": 6,
+            "4": 7,
+            "5": 2,
+            "6": 2,
+            "7": 1,
+            "8": 3,
+            "9": 3,
+            "11": 2,
+            "12": 2,
+            "13": 1,
+            "19": 1
+          },
+          "largest_drive": 19,
+          "singleton_drives": 7,
+          "orders": {
+            "1222251": {
+              "positive": 11,
+              "negative": 3,
+              "ties": 207,
+              "cases": 221,
+              "ds": 1.247235294117647,
+              "sum_ds": 275.639,
+              "contribution": 0.984425,
+              "success_gain": 7,
+              "success_loss": 2,
+              "flips": 9,
+              "flip_rate": 0.04072398190045249,
+              "ds_X": 97.5339773755656,
+              "ds_Y": 96.28674208144795,
+              "new_lost_X": 8,
+              "new_lost_Y": 13,
+              "strict_gain": 6,
+              "strict_loss": 2,
+              "success": 5,
+              "strict": 4,
+              "fault": -2,
+              "contacts": -3,
+              "success_X": 213,
+              "strict_X": 211,
+              "fault_X": 3,
+              "contacts_X": 3,
+              "success_Y": 208,
+              "strict_Y": 207,
+              "fault_Y": 5,
+              "contacts_Y": 6
+            },
+            "1222252": {
+              "positive": 8,
+              "negative": 5,
+              "ties": 208,
+              "cases": 221,
+              "ds": -0.10444796380090497,
+              "sum_ds": -23.083,
+              "contribution": -0.08243928571428571,
+              "success_gain": 3,
+              "success_loss": 3,
+              "flips": 6,
+              "flip_rate": 0.027149321266968326,
+              "ds_X": 97.18674208144796,
+              "ds_Y": 97.29119004524887,
+              "new_lost_X": 10,
+              "new_lost_Y": 10,
+              "strict_gain": 3,
+              "strict_loss": 3,
+              "success": 0,
+              "strict": 0,
+              "fault": 2,
+              "contacts": 2,
+              "success_X": 211,
+              "strict_X": 210,
+              "fault_X": 4,
+              "contacts_X": 4,
+              "success_Y": 211,
+              "strict_Y": 210,
+              "fault_Y": 2,
+              "contacts_Y": 2
+            }
+          },
+          "average": {
+            "positive": 9.5,
+            "negative": 4.0,
+            "ties": 207.5,
+            "cases": 221.0,
+            "ds": 0.571393665158371,
+            "sum_ds": 126.278,
+            "contribution": 0.45099285714285714,
+            "success_gain": 5.0,
+            "success_loss": 2.5,
+            "flips": 7.5,
+            "flip_rate": 0.03393665158371041,
+            "ds_X": 97.36035972850678,
+            "ds_Y": 96.78896606334841,
+            "new_lost_X": 9.0,
+            "new_lost_Y": 11.5,
+            "strict_gain": 4.5,
+            "strict_loss": 2.5,
+            "success": 2.5,
+            "strict": 2.0,
+            "fault": 0.0,
+            "contacts": -0.5,
+            "success_X": 212.0,
+            "strict_X": 210.5,
+            "fault_X": 3.5,
+            "contacts_X": 3.5,
+            "success_Y": 209.5,
+            "strict_Y": 208.5,
+            "fault_Y": 3.5,
+            "contacts_Y": 4.0
+          },
+          "paired_case_directions": {
+            "positive": 14,
+            "negative": 3,
+            "ties": 204
+          }
+        }
+      },
+      "unchanged": {
+        "cases": 274,
+        "drives": 43,
+        "case_count_histogram": {
+          "1": 6,
+          "2": 3,
+          "3": 8,
+          "4": 6,
+          "5": 1,
+          "6": 5,
+          "8": 1,
+          "9": 3,
+          "10": 2,
+          "11": 1,
+          "12": 3,
+          "16": 1,
+          "19": 1,
+          "21": 2
+        },
+        "largest_drive": 21,
+        "singleton_drives": 6,
+        "orders": {
+          "1222251": {
+            "positive": 17,
+            "negative": 16,
+            "ties": 241,
+            "cases": 274,
+            "ds": 0.6148722627737228,
+            "sum_ds": 168.47500000000002,
+            "contribution": 0.6016964285714287,
+            "success_gain": 11,
+            "success_loss": 6,
+            "flips": 17,
+            "flip_rate": 0.06204379562043796,
+            "ds_X": 87.63457299270073,
+            "ds_Y": 87.01970072992701,
+            "new_lost_X": 8,
+            "new_lost_Y": 13,
+            "strict_gain": 10,
+            "strict_loss": 5,
+            "success": 5,
+            "strict": 5,
+            "fault": 2,
+            "contacts": 1,
+            "success_X": 229,
+            "strict_X": 226,
+            "fault_X": 32,
+            "contacts_X": 35,
+            "success_Y": 224,
+            "strict_Y": 221,
+            "fault_Y": 30,
+            "contacts_Y": 34
+          },
+          "1222252": {
+            "positive": 13,
+            "negative": 16,
+            "ties": 245,
+            "cases": 274,
+            "ds": -1.254565693430657,
+            "sum_ds": -343.75100000000003,
+            "contribution": -1.227682142857143,
+            "success_gain": 3,
+            "success_loss": 7,
+            "flips": 10,
+            "flip_rate": 0.0364963503649635,
+            "ds_X": 87.23880656934307,
+            "ds_Y": 88.49337226277373,
+            "new_lost_X": 10,
+            "new_lost_Y": 10,
+            "strict_gain": 3,
+            "strict_loss": 6,
+            "success": -4,
+            "strict": -3,
+            "fault": 7,
+            "contacts": 7,
+            "success_X": 226,
+            "strict_X": 224,
+            "fault_X": 32,
+            "contacts_X": 35,
+            "success_Y": 230,
+            "strict_Y": 227,
+            "fault_Y": 25,
+            "contacts_Y": 28
+          }
+        },
+        "average": {
+          "positive": 15.0,
+          "negative": 16.0,
+          "ties": 243.0,
+          "cases": 274.0,
+          "ds": -0.31984671532846715,
+          "sum_ds": -87.638,
+          "contribution": -0.31299285714285713,
+          "success_gain": 7.0,
+          "success_loss": 6.5,
+          "flips": 13.5,
+          "flip_rate": 0.049270072992700725,
+          "ds_X": 87.4366897810219,
+          "ds_Y": 87.75653649635038,
+          "new_lost_X": 9.0,
+          "new_lost_Y": 11.5,
+          "strict_gain": 6.5,
+          "strict_loss": 5.5,
+          "success": 0.5,
+          "strict": 1.0,
+          "fault": 4.5,
+          "contacts": 4.0,
+          "success_X": 227.5,
+          "strict_X": 225.0,
+          "fault_X": 32.0,
+          "contacts_X": 35.0,
+          "success_Y": 227.0,
+          "strict_Y": 224.0,
+          "fault_Y": 27.5,
+          "contacts_Y": 31.0
+        },
+        "paired_case_directions": {
+          "positive": 21,
+          "negative": 17,
+          "ties": 236
+        }
+      },
+      "forward": {
+        "Local": false,
+        "Lead": false,
+        "Use": false,
+        "requirements": {
+          "Local": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": false,
+            "strict_not_lower": false,
+            "fault_not_higher": false,
+            "repair_increased": false
+          },
+          "Lead": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": false,
+            "strict_not_lower": false,
+            "fault_not_higher": false,
+            "ds_minimum": false
+          },
+          "Use": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": false,
+            "strict_not_lower": false,
+            "fault_not_higher": false,
+            "ds_minimum": false,
+            "repair_both_nonnegative": false
+          }
+        },
+        "costs": {
+          "repair": {
+            "1222251": -1,
+            "1222252": -7
+          },
+          "lost": {
+            "1222251": -5,
+            "1222252": 0
+          },
+          "mean_repair": -4.0,
+          "mean_lost": -2.5,
+          "risk": false,
+          "actual": false,
+          "mean_strict": -1.0,
+          "mean_fault": 7.0
+        },
+        "full": {
+          "contrast": {
+            "H": 1,
+            "N": -1
+          },
+          "cases": 280,
+          "drives": 43,
+          "orders": {
+            "1222251": {
+              "ds": 0.04418928571428568,
+              "success": 4.0,
+              "strict": 4.0,
+              "fault": 5.0
+            },
+            "1222252": {
+              "ds": -1.980160714285714,
+              "success": -7.0,
+              "strict": -6.0,
+              "fault": 9.0
+            }
+          },
+          "mean": {
+            "ds": -0.9679857142857143,
+            "success": -1.5,
+            "strict": -1.0,
+            "fault": 7.0
+          },
+          "interval": [
+            -2.643739999974126,
+            0.4538115712074285
+          ],
+          "delete_one": [
+            -1.3235627306273063,
+            -0.39084870848708503
+          ],
+          "direction": {
+            "orders": {
+              "1222251": 1,
+              "1222252": -1
+            },
+            "average": -1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 0.0,
+              "1222252": 1.980160714285714
+            },
+            "regret": 0.9679857142857143,
+            "regret_range": [
+              0.0,
+              2.643739999974126
+            ]
+          }
+        },
+        "target": {
+          "contrast": {
+            "H": 1,
+            "N": -1
+          },
+          "cases": 6,
+          "drives": 6,
+          "orders": {
+            "1222251": {
+              "ds": -26.017,
+              "success": -1.0,
+              "strict": -1.0,
+              "fault": 3.0
+            },
+            "1222252": {
+              "ds": -35.11566666666666,
+              "success": -3.0,
+              "strict": -3.0,
+              "fault": 2.0
+            }
+          },
+          "mean": {
+            "ds": -30.566333333333336,
+            "success": -2.0,
+            "strict": -2.0,
+            "fault": 2.5
+          },
+          "interval": [
+            -62.67685416666667,
+            1.2189999999999992
+          ],
+          "delete_one": [
+            -37.789500000000004,
+            -18.084000000000003
+          ],
+          "direction": {
+            "orders": {
+              "1222251": -1,
+              "1222252": -1
+            },
+            "average": -1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 26.017,
+              "1222252": 35.11566666666666
+            },
+            "regret": 30.566333333333336,
+            "regret_range": [
+              0.0,
+              62.67685416666667
+            ]
+          }
+        },
+        "description": "正向判据未获支持"
+      },
+      "reverse": {
+        "Local": false,
+        "Lead": false,
+        "Use": false,
+        "requirements": {
+          "Local": {
+            "orders_positive": true,
+            "interval_positive": false,
+            "deletion_positive": true,
+            "strict_not_lower": true,
+            "fault_not_higher": true,
+            "repair_increased": true
+          },
+          "Lead": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": true,
+            "strict_not_lower": true,
+            "fault_not_higher": true,
+            "ds_minimum": false
+          },
+          "Use": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": true,
+            "strict_not_lower": true,
+            "fault_not_higher": true,
+            "ds_minimum": false,
+            "repair_both_nonnegative": true
+          }
+        },
+        "costs": {
+          "repair": {
+            "1222251": 1,
+            "1222252": 7
+          },
+          "lost": {
+            "1222251": 5,
+            "1222252": 0
+          },
+          "mean_repair": 4.0,
+          "mean_lost": 2.5,
+          "risk": true,
+          "actual": true,
+          "mean_strict": 1.0,
+          "mean_fault": -7.0
+        },
+        "full": {
+          "contrast": {
+            "N": 1,
+            "H": -1
+          },
+          "cases": 280,
+          "drives": 43,
+          "orders": {
+            "1222251": {
+              "ds": -0.04418928571428568,
+              "success": -4.0,
+              "strict": -4.0,
+              "fault": -5.0
+            },
+            "1222252": {
+              "ds": 1.980160714285714,
+              "success": 7.0,
+              "strict": 6.0,
+              "fault": -9.0
+            }
+          },
+          "mean": {
+            "ds": 0.9679857142857143,
+            "success": 1.5,
+            "strict": 1.0,
+            "fault": -7.0
+          },
+          "interval": [
+            -0.45381157120743015,
+            2.643739999974125
+          ],
+          "delete_one": [
+            0.39084870848708503,
+            1.3235627306273063
+          ],
+          "direction": {
+            "orders": {
+              "1222251": -1,
+              "1222252": 1
+            },
+            "average": 1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 0.04418928571428568,
+              "1222252": 0.0
+            },
+            "regret": 0.0,
+            "regret_range": [
+              0.0,
+              0.45381157120743015
+            ]
+          }
+        },
+        "target": {
+          "contrast": {
+            "N": 1,
+            "H": -1
+          },
+          "cases": 6,
+          "drives": 6,
+          "orders": {
+            "1222251": {
+              "ds": 26.017,
+              "success": 1.0,
+              "strict": 1.0,
+              "fault": -3.0
+            },
+            "1222252": {
+              "ds": 35.11566666666666,
+              "success": 3.0,
+              "strict": 3.0,
+              "fault": -2.0
+            }
+          },
+          "mean": {
+            "ds": 30.566333333333336,
+            "success": 2.0,
+            "strict": 2.0,
+            "fault": -2.5
+          },
+          "interval": [
+            -1.2189999999999992,
+            62.67685416666648
+          ],
+          "delete_one": [
+            18.084000000000003,
+            37.789500000000004
+          ],
+          "direction": {
+            "orders": {
+              "1222251": 1,
+              "1222252": 1
+            },
+            "average": 1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 0.0,
+              "1222252": 0.0
+            },
+            "regret": 0.0,
+            "regret_range": [
+              0.0,
+              1.2189999999999992
+            ]
+          }
+        },
+        "description": "正向判据未获支持"
+      },
+      "local_status": "未决",
+      "lead_status": "未决",
+      "use_status": "未决"
+    }
+  },
+  "primary": "H-N",
+  "design": {
+    "orders": [
+      "1222251",
+      "1222252"
+    ],
+    "cases": 280,
+    "drives": 43,
+    "K": 221,
+    "U": 59,
+    "M": 46,
+    "no_teacher": 13,
+    "draws": 20000,
+    "seed": 241223
+  },
+  "historical": {
+    "arms": {
+      "BASE": {
+        "orders": {
+          "1222251": {
+            "cases": 280,
+            "DS": 87.27151428571429,
+            "success": 228,
+            "strict": 224,
+            "fault": 29,
+            "repair": 17,
+            "lost": 10,
+            "kept": 211,
+            "unrepaired": 42,
+            "contacts": 34,
+            "contact_cases": 34
+          },
+          "1222252": {
+            "cases": 280,
+            "DS": 87.52680000000001,
+            "success": 231,
+            "strict": 227,
+            "fault": 34,
+            "repair": 20,
+            "lost": 10,
+            "kept": 211,
+            "unrepaired": 39,
+            "contacts": 38,
+            "contact_cases": 38
+          }
+        },
+        "average": {
+          "cases": 280.0,
+          "DS": 87.39915714285715,
+          "success": 229.5,
+          "strict": 225.5,
+          "fault": 31.5,
+          "repair": 18.5,
+          "lost": 10.0,
+          "kept": 211.0,
+          "unrepaired": 40.5,
+          "contacts": 36.0,
+          "contact_cases": 36.0
+        }
+      },
+      "AMOUNT": {
+        "orders": {
+          "1222251": {
+            "cases": 280,
+            "DS": 84.63287142857143,
+            "success": 219,
+            "strict": 218,
+            "fault": 35,
+            "repair": 13,
+            "lost": 15,
+            "kept": 206,
+            "unrepaired": 46,
+            "contacts": 40,
+            "contact_cases": 40
+          },
+          "1222252": {
+            "cases": 280,
+            "DS": 86.03897142857143,
+            "success": 226,
+            "strict": 225,
+            "fault": 34,
+            "repair": 15,
+            "lost": 10,
+            "kept": 211,
+            "unrepaired": 44,
+            "contacts": 37,
+            "contact_cases": 37
+          }
+        },
+        "average": {
+          "cases": 280.0,
+          "DS": 85.33592142857142,
+          "success": 222.5,
+          "strict": 221.5,
+          "fault": 34.5,
+          "repair": 14.0,
+          "lost": 12.5,
+          "kept": 208.5,
+          "unrepaired": 45.0,
+          "contacts": 38.5,
+          "contact_cases": 38.5
+        }
+      },
+      "N": {
+        "orders": {
+          "1222251": {
+            "cases": 280,
+            "DS": 86.62152142857144,
+            "success": 227,
+            "strict": 224,
+            "fault": 29,
+            "repair": 18,
+            "lost": 12,
+            "kept": 209,
+            "unrepaired": 41,
+            "contacts": 34,
+            "contact_cases": 34
+          },
+          "1222252": {
+            "cases": 280,
+            "DS": 87.60301071428572,
+            "success": 231,
+            "strict": 228,
+            "fault": 27,
+            "repair": 21,
+            "lost": 11,
+            "kept": 210,
+            "unrepaired": 38,
+            "contacts": 32,
+            "contact_cases": 32
+          }
+        },
+        "average": {
+          "cases": 280.0,
+          "DS": 87.11226607142858,
+          "success": 229.0,
+          "strict": 226.0,
+          "fault": 28.0,
+          "repair": 19.5,
+          "lost": 11.5,
+          "kept": 209.5,
+          "unrepaired": 39.5,
+          "contacts": 33.0,
+          "contact_cases": 33.0
+        }
+      }
+    },
+    "DS_contrasts": {
+      "N": 0.2868910714285715,
+      "AMOUNT": 2.0632357142857143
+    },
+    "scope": "old S2 only"
+  },
+  "hypotheses": {
+    "H3a": "未测",
+    "H3b": "未决",
+    "H3c": "支持",
+    "H3c_question": "主对照是否出现平均丢失增加、严格成功下降或责任接触增加的描述性代价",
+    "risk_per_order": false,
+    "actual_net_cost": false,
+    "safety_cost": true
+  },
+  "next": {
+    "priority": "定位原失败学习与旧能力保持之间的代价",
+    "code": "cost",
+    "risks": [
+      "平均严格成功下降",
+      "平均责任接触增加",
+      "至少一个顺序的修复减少"
+    ],
+    "retain_N": true,
+    "H_candidate": false
+  }
+}
