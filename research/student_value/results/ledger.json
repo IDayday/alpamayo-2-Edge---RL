@@ -125,5 +125,11 @@
     "reason": "未建立两位学生均从各自分配获益的证据。 保留 S3 冻结决定，等待并行节点汇合。",
     "evidence": "research/student_value/results/S4/decision.json",
     "utc": "2026-12-27T15:02:21.818803+00:00"
+  },
+  "L6": {
+    "outcome": "skip",
+    "reason": "无达到开发门槛的 W，禁止打开确认集",
+    "evidence": "research/student_value/results/decisions/L6.json",
+    "utc": "2026-12-27T15:02:33.820968+00:00"
   }
 }
