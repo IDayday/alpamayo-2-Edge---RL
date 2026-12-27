@@ -1,0 +1,427 @@
+{
+  "utc": "2026-12-27T19:10:36+00:00",
+  "P_funnel": {
+    "mismatch": 4,
+    "single": 2
+  },
+  "first_unmet": "P 的覆盖不足（0 场、0 来源，要求至少 6 场、4 来源）",
+  "route": "application",
+  "hypotheses": {
+    "H1": "支持",
+    "H2": "支持",
+    "H3a": "未测",
+    "H3b": "未决",
+    "H3c": "支持",
+    "H3c_question": "主对照是否出现平均丢失增加、严格成功下降或责任接触增加的描述性代价",
+    "risk_per_order": false,
+    "actual_net_cost": false,
+    "safety_cost": true
+  },
+  "status": "保留 N。H 相对 N 的真实可用收益未决，区间仍包含零。",
+  "F1": {
+    "n": 19,
+    "positive": 16,
+    "reverse": 3,
+    "ties": 0,
+    "required": 13,
+    "mean": 0.08697167643521936,
+    "count_ok": true,
+    "mean_ok": true,
+    "passed": true
+  },
+  "T": {
+    "cases": 6,
+    "drives": 6,
+    "coverage": true,
+    "n": 6,
+    "positive": 6,
+    "reverse": 0,
+    "ties": 0,
+    "required": 4,
+    "mean": 0.15920904012422923,
+    "count_ok": true,
+    "mean_ok": true,
+    "passed": true
+  },
+  "R": {
+    "cases": 11,
+    "drives": 10,
+    "coverage": true,
+    "n": 11,
+    "positive": 11,
+    "reverse": 0,
+    "ties": 0,
+    "required": 8,
+    "mean": 0.152427046023309,
+    "count_ok": true,
+    "mean_ok": true,
+    "passed": true
+  },
+  "P": {
+    "cases": 0,
+    "drives": 0,
+    "coverage": false,
+    "passed": false,
+    "measured": false
+  },
+  "cost": {
+    "new_heads": 2,
+    "effective_updates": 6000,
+    "reused_heads": 2,
+    "autonomous": 1120,
+    "blocks": 560,
+    "episode_retries": 0,
+    "D_reused": 270,
+    "nominal_reused": 128,
+    "V_new": 99,
+    "resources": {
+      "native": {
+        "attempts": 136,
+        "technical_exits": 0,
+        "slot_hours": 141.83733400715718,
+        "elapsed_gpu_hours_with_concurrency": 141.83733400715718,
+        "overlap_adjusted_device_hours": 43.5528075470527
+      },
+      "relay": {
+        "attempts": 101,
+        "technical_exits": 2,
+        "slot_hours": 1.238827898171213,
+        "elapsed_gpu_hours_with_concurrency": 0.0
+      },
+      "native_plan": {
+        "attempts": 27,
+        "technical_exits": 2,
+        "slot_hours": 0.1979406251509984,
+        "elapsed_gpu_hours_with_concurrency": 0.1979406251509984,
+        "overlap_adjusted_device_hours": 0.11463111797968545
+      },
+      "train": {
+        "attempts": 2,
+        "technical_exits": 0,
+        "slot_hours": 0.19193055205874973,
+        "elapsed_gpu_hours_with_concurrency": 0.38386110411749946,
+        "overlap_adjusted_device_hours": 0.38386110411749946
+      }
+    }
+  },
+  "next_priority": "定位原失败学习与旧能力保持之间的代价",
+  "technical_blockers": [],
+  "recommendation": "retain N",
+  "tested": {
+    "H-N": {
+      "Local": "未决",
+      "Use": "未决",
+      "Lead": "未决",
+      "forward": {
+        "Local": false,
+        "Lead": false,
+        "Use": false,
+        "requirements": {
+          "Local": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": false,
+            "strict_not_lower": false,
+            "fault_not_higher": false,
+            "repair_increased": false
+          },
+          "Lead": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": false,
+            "strict_not_lower": false,
+            "fault_not_higher": false,
+            "ds_minimum": false
+          },
+          "Use": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": false,
+            "strict_not_lower": false,
+            "fault_not_higher": false,
+            "ds_minimum": false,
+            "repair_both_nonnegative": false
+          }
+        },
+        "costs": {
+          "repair": {
+            "1222251": -1,
+            "1222252": -7
+          },
+          "lost": {
+            "1222251": -5,
+            "1222252": 0
+          },
+          "mean_repair": -4.0,
+          "mean_lost": -2.5,
+          "risk": false,
+          "actual": false,
+          "mean_strict": -1.0,
+          "mean_fault": 7.0
+        },
+        "full": {
+          "contrast": {
+            "H": 1,
+            "N": -1
+          },
+          "cases": 280,
+          "drives": 43,
+          "orders": {
+            "1222251": {
+              "ds": 0.04418928571428568,
+              "success": 4.0,
+              "strict": 4.0,
+              "fault": 5.0
+            },
+            "1222252": {
+              "ds": -1.980160714285714,
+              "success": -7.0,
+              "strict": -6.0,
+              "fault": 9.0
+            }
+          },
+          "mean": {
+            "ds": -0.9679857142857143,
+            "success": -1.5,
+            "strict": -1.0,
+            "fault": 7.0
+          },
+          "interval": [
+            -2.643739999974126,
+            0.4538115712074285
+          ],
+          "delete_one": [
+            -1.3235627306273063,
+            -0.39084870848708503
+          ],
+          "direction": {
+            "orders": {
+              "1222251": 1,
+              "1222252": -1
+            },
+            "average": -1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 0.0,
+              "1222252": 1.980160714285714
+            },
+            "regret": 0.9679857142857143,
+            "regret_range": [
+              0.0,
+              2.643739999974126
+            ]
+          }
+        },
+        "target": {
+          "contrast": {
+            "H": 1,
+            "N": -1
+          },
+          "cases": 6,
+          "drives": 6,
+          "orders": {
+            "1222251": {
+              "ds": -26.017,
+              "success": -1.0,
+              "strict": -1.0,
+              "fault": 3.0
+            },
+            "1222252": {
+              "ds": -35.11566666666666,
+              "success": -3.0,
+              "strict": -3.0,
+              "fault": 2.0
+            }
+          },
+          "mean": {
+            "ds": -30.566333333333336,
+            "success": -2.0,
+            "strict": -2.0,
+            "fault": 2.5
+          },
+          "interval": [
+            -62.67685416666667,
+            1.2189999999999992
+          ],
+          "delete_one": [
+            -37.789500000000004,
+            -18.084000000000003
+          ],
+          "direction": {
+            "orders": {
+              "1222251": -1,
+              "1222252": -1
+            },
+            "average": -1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 26.017,
+              "1222252": 35.11566666666666
+            },
+            "regret": 30.566333333333336,
+            "regret_range": [
+              0.0,
+              62.67685416666667
+            ]
+          }
+        },
+        "description": "正向判据未获支持"
+      },
+      "reverse": {
+        "Local": false,
+        "Lead": false,
+        "Use": false,
+        "requirements": {
+          "Local": {
+            "orders_positive": true,
+            "interval_positive": false,
+            "deletion_positive": true,
+            "strict_not_lower": true,
+            "fault_not_higher": true,
+            "repair_increased": true
+          },
+          "Lead": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": true,
+            "strict_not_lower": true,
+            "fault_not_higher": true,
+            "ds_minimum": false
+          },
+          "Use": {
+            "orders_positive": false,
+            "interval_positive": false,
+            "deletion_positive": true,
+            "strict_not_lower": true,
+            "fault_not_higher": true,
+            "ds_minimum": false,
+            "repair_both_nonnegative": true
+          }
+        },
+        "costs": {
+          "repair": {
+            "1222251": 1,
+            "1222252": 7
+          },
+          "lost": {
+            "1222251": 5,
+            "1222252": 0
+          },
+          "mean_repair": 4.0,
+          "mean_lost": 2.5,
+          "risk": true,
+          "actual": true,
+          "mean_strict": 1.0,
+          "mean_fault": -7.0
+        },
+        "full": {
+          "contrast": {
+            "N": 1,
+            "H": -1
+          },
+          "cases": 280,
+          "drives": 43,
+          "orders": {
+            "1222251": {
+              "ds": -0.04418928571428568,
+              "success": -4.0,
+              "strict": -4.0,
+              "fault": -5.0
+            },
+            "1222252": {
+              "ds": 1.980160714285714,
+              "success": 7.0,
+              "strict": 6.0,
+              "fault": -9.0
+            }
+          },
+          "mean": {
+            "ds": 0.9679857142857143,
+            "success": 1.5,
+            "strict": 1.0,
+            "fault": -7.0
+          },
+          "interval": [
+            -0.45381157120743015,
+            2.643739999974125
+          ],
+          "delete_one": [
+            0.39084870848708503,
+            1.3235627306273063
+          ],
+          "direction": {
+            "orders": {
+              "1222251": -1,
+              "1222252": 1
+            },
+            "average": 1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 0.04418928571428568,
+              "1222252": 0.0
+            },
+            "regret": 0.0,
+            "regret_range": [
+              0.0,
+              0.45381157120743015
+            ]
+          }
+        },
+        "target": {
+          "contrast": {
+            "N": 1,
+            "H": -1
+          },
+          "cases": 6,
+          "drives": 6,
+          "orders": {
+            "1222251": {
+              "ds": 26.017,
+              "success": 1.0,
+              "strict": 1.0,
+              "fault": -3.0
+            },
+            "1222252": {
+              "ds": 35.11566666666666,
+              "success": 3.0,
+              "strict": 3.0,
+              "fault": -2.0
+            }
+          },
+          "mean": {
+            "ds": 30.566333333333336,
+            "success": 2.0,
+            "strict": 2.0,
+            "fault": -2.5
+          },
+          "interval": [
+            -1.2189999999999992,
+            62.67685416666648
+          ],
+          "delete_one": [
+            18.084000000000003,
+            37.789500000000004
+          ],
+          "direction": {
+            "orders": {
+              "1222251": 1,
+              "1222252": 1
+            },
+            "average": 1,
+            "interval": "includes_zero",
+            "regret_by_order": {
+              "1222251": 0.0,
+              "1222252": 0.0
+            },
+            "regret": 0.0,
+            "regret_range": [
+              0.0,
+              1.2189999999999992
+            ]
+          }
+        },
+        "description": "正向判据未获支持"
+      }
+    }
+  }
+}
