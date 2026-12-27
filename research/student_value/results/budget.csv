@@ -1,4 +1,4 @@
 node,state,jobs,new_heads,committed_updates,episodes,requested_episodes,gpu_slot_hours
 BANK,done,0,0,0,0,0,0
-ENGINE,open,0,0,0,0,0,0
+ENGINE,done,0,0,0,0,0,0
 SPLIT,open,0,0,0,0,0,0

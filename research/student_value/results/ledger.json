@@ -4,5 +4,11 @@
     "reason": "固定 RC102、原 joint、A 库与初始分组。",
     "evidence": "research/student_value/results/S1/bank/registry.json",
     "utc": "2026-12-27T02:46:58.609227+00:00"
+  },
+  "ENGINE": {
+    "outcome": "done",
+    "reason": "适配 A 配方、配对分析、单策略原生评测、租约和双路恢复。",
+    "evidence": "research/student_value/results/S1/engine.json",
+    "utc": "2026-12-27T02:47:05.456446+00:00"
   }
 }
