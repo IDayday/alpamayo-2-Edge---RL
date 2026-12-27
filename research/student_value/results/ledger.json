@@ -1,0 +1,8 @@
+{
+  "BANK": {
+    "outcome": "done",
+    "reason": "固定 RC102、原 joint、A 库与初始分组。",
+    "evidence": "research/student_value/results/S1/bank/registry.json",
+    "utc": "2026-12-27T02:46:58.609227+00:00"
+  }
+}
