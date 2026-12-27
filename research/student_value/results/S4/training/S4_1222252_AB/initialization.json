@@ -1,0 +1,1 @@
+{"run": "S4_1222252_AB", "parent": "A", "seed": 1222252, "cache_device": "cuda", "optimizer": "fresh fused AdamW", "resume_step": 0, "mode_training": false, "source": "original full A learn.order and learn.train recipe", "time": 1798369291.269238}
