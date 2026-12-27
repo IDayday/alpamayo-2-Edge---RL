@@ -1,5 +1,5 @@
 {
-  "current": "DISCOVER",
+  "current": "HOLDOUT",
   "nodes": {
     "E1": {
       "completed": "2026-12-27T16:37:51+00:00",
@@ -20,13 +20,18 @@
       "completed": "2026-12-27T16:46:06+00:00",
       "report": "E2/DISCOVER.md",
       "passed": true
+    },
+    "HOLDOUT": {
+      "completed": "2026-12-27T16:49:24+00:00",
+      "report": "E2/REPORT.md",
+      "passed": false
     }
   },
   "budget": {
     "screened_cases": 19,
     "nominal": 38,
     "discovery": 76,
-    "holdout": 0,
+    "holdout": 32,
     "completed_heads": 0,
     "effective_steps": 0,
     "unused_steps": 12000,
