@@ -29,7 +29,7 @@ class Missing(Exception):pass
 def method():return js(OUT/'S3/decision.json')['W_method']
 def proposals():
     ts,panel,order=menus()
-    picks={};evidence=[];m=method()
+    picks={};evidence=[];m=method();fallback_count={}
     # All training statistics use a nested split. No held-out drive can enter
     # either the scored menus or the estimation of the scorer itself.
     book=js(Y/'study/main/library.json')
@@ -37,7 +37,7 @@ def proposals():
         scored=Score('A',exclude=hold)
         for fold in range(5):
             scored.inputs(fold,0)
-        rolls=collections.defaultdict(list)
+        rolls=collections.defaultdict(list);unscorable=set()
         for c,menu in order.items():
             if panel[c]['drive']==hold:continue
             for item in menu:
@@ -46,7 +46,11 @@ def proposals():
                 if k not in book['aliases']:raise Missing('合格历史分支没有原去重映射。')
                 idx=book['groups'][ts[c]].index(book['aliases'][k])
                 val=scored.pred[0,c].get(m)
-                if not available(val):raise Missing('排除推荐折后无法建立完整的训练侧优先级。')
+                if not available(val):
+                    # The fixed S1 menu fallback is N. Use distances only in
+                    # training drives, never in the held-out proposal menu.
+                    if m!='FM':raise Missing('排除推荐折后无法建立完整的训练侧优先级。')
+                    val=scored.pred[0,c]['N'];unscorable.add(c)
                 v=np.asarray(val)
                 if m=='GUARD':
                     offset=np.asarray(scored.offsets[0,c])
@@ -54,6 +58,7 @@ def proposals():
                 # Average percentile for ties, on the deduplicated qualified menu.
                 pct=(np.sum(v<v[idx])+.5*(np.sum(v==v[idx])+1))/len(v)
                 rolls[item].append(float(pct))
+        fallback_count[hold]=len(unscorable)
         for c,menu in order.items():
             if panel[c]['drive']!=hold:continue
             priority={k:float(np.mean(rolls[k])) if rolls[k] else 0. for k in menu}
@@ -68,7 +73,9 @@ def proposals():
             for i,(j,p) in enumerate(selected):
                 plan.append(dict(case=c,drive=panel[c]['drive'],arm=arm,position=i+1,entry=j,program=p))
     savecsv(D/'priority.csv',evidence);savecsv(D/'locked.csv',plan)
-    write(D/'freeze.json',dict(method=m,rule='nested OOF calibration; training priority excludes target drive, calibration also excludes scoring fold; original relative entry order then program ID',uniform=715356))
+    write(D/'freeze.json',dict(method=m,training_menus_with_N_fallback=fallback_count,
+        fallback='S1 N if FM is undefined on a menu. Revealed choices use only retrieved branches.',
+        rule='nested OOF calibration; training priority excludes target drive, calibration also excludes scoring fold; original relative entry order then program ID',uniform=715356))
 def rank(menu,m,scorer,fold):
     keys=sorted(menu);base=min(keys,key=lambda i:(menu[i]['distance'],i))
     if m=='SHORT':v=[-menu[i]['actions'] for i in keys]

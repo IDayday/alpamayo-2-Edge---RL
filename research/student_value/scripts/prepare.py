@@ -58,8 +58,17 @@ def prepare(j,recipe):
         if special=='QUERIED':
             # Exact same scene clock across the two query budgets, including failures.
             failed={ts[r['case']] for r in read(OUT/'S1/bank/panel.csv') if r['K']=='0'}
-            schedule={t:choice.get(t,choice[sorted(choice)[0]]) for t in failed}
-            sample_book=dict(book,groups={t:[v] for t,v in schedule.items()})
+            # Preserve each uncovered scene's position, including consecutive
+            # gaps. A unique empty identity keeps learn.order from collapsing
+            # it into a covered scene by the common owner/name key. Every gap
+            # is replaced in draws before partition materialization.
+            schedule=choice.copy();samples=book['samples'].copy()
+            for t in sorted(failed-set(choice)):
+                gap='uncovered/'+t
+                schedule[t]=gap
+                samples[gap]=dict(before=[],decisions=[dict(name=gap,owner=gap,delta=0,role='repair')])
+                origin[gap,gap]=dict(owner=gap,name=gap,role='repair',alpha=[],base=[])
+            sample_book=dict(book,groups={t:[v] for t,v in schedule.items()},samples=samples)
             parts=learn.order(sample_book,schedule,list(origin.values()),2,3000,cfg['seed'])
             branch=random.Random(715353);clock=random.Random(int(j['order'])+715353)
             parts=[draws(part,special,failed-set(choice),branch,clock,choice) for part in parts]

@@ -34,7 +34,12 @@ def decision(s):
              random_mean_L=tests['BASE_random']['lead'],random1_positive=delta('BASE','RAND1')>0,
              random2_positive=delta('BASE','RAND2')>0,N_L=gate('BASE','N'))
         ok=all(criteria.values())
-        outcome=label(ok,criteria['random_resolvable'] and reverse(paths[:4]))
+        # Against each individual draw the required direction concerns DS only.
+        # Strict and fault directions are joint gates against N and the random mean.
+        individual_reversal=any(all(tests[k]['orders'][o]['ds']<0 for o in ORDERS)
+                                for k in ('BASE_vs_RAND1','BASE_vs_RAND2'))
+        outcome=label(ok,criteria['random_resolvable'] and
+            (reverse(['BASE_random','BASE_N']) or individual_reversal))
         claim='主基线通过两个反事实的联合门槛。' if ok else (
              '对随机选择有稳定优势，尚不足以证明应替换最近示范。' if criteria['random_mean_L'] and criteria['random_resolvable']
              else '未建立主估计器同时优于匹配随机和最近示范的证据。')
@@ -43,6 +48,13 @@ def decision(s):
             v=pair(m,'AMOUNT')
             notes.append(f"{m} 相对回填的平均 DS 差为 {v['mean']['ds']:+.3f}，稳定领先门{'通过' if v['lead'] else '未通过'}。该比较衡量受影响修复槽的机会成本。")
         notes.append('MIX 沿用每场的机会权重，并在修复槽内抽完整分支，构成等预算的多解对照。')
+        randoms=read(OUT/'S1/estimation/random_matches.csv')
+        for m in ('RAND1','RAND2'):
+            use=[r for r in randoms if r['arm']==m]
+            dif=lambda k:float(np.mean([float(r[k]) for r in use]))
+            notes.append(f"{m} 在 {len(use)} 个置换场中与 BASE 选中相同示范 {sum(int(r['same']) for r in use)} 场。平均绝对差为 {dif('decision_gap'):.2f} 个决策、{dif('start_gap'):.2f} 帧、{dif('distance_gap'):.5g} 个初始距离单位。")
+        if owners.get('SIMPLE')==owners['BASE']:
+            limitations.append('SIMPLE 和 BASE 是同一套分配，其配对差值在定义上为零。没有独立的简单臂增量检验。')
     elif s==3:
         hypothesis='消除场景平均难度有助于选择示范，预测动作偏移约束可以减少原有能力损失。'
         primary='CENTER 对 PAD_P 和 N 均过稳定领先门，保持检验单独判定。'
@@ -77,6 +89,12 @@ def decision(s):
         extra=dict(W=winner,W_method=signal if winner else None,diagnostic_method=signal,eligible_for_test=bool(winner),
                    guard_supported=keep,center_supported=center,application=candidates,references=design['labels'])
         next0=f'按 {winner}（{signal}）继续交叉、机制与应用准备。' if winner else f'交叉和机制沿用诊断基线 {signal}。外评保持封闭。'
+        for arm,item in settings.get('eligibility',{}).items():
+            status='入组' if item['included'] else '只作估值记录'
+            match=f"{item['agreement']:.1%}" if item['agreement'] is not None else '不可得'
+            notes.append(f"{arm} 的两半一致率为 {match}，按 50% 门槛及校准有效性条件{status}。")
+        if 'CENTER' not in owners:
+            limitations.append('CENTER 没有独立终点。无法比较场内与全局中心化，也无法把 GUARD 对其他参照的差异归因于保持筛选。')
         other=js(a/'using_E2_for_references.json')
         changes=[k for k,v in other.items() if np.sign(v['mean']['ds'])!=np.sign(tests[k]['mean']['ds']) and '_vs_' in k]
         notes.append(f"代入旧批参照后，有 {len(changes)} 个有向对比的平均差符号改变。主判断只用当批配对。")

@@ -17,16 +17,18 @@ def chunks(folder,name,records):
         n+=len(s);buffer.append(s)
     flush()
 def origin(row):return O/'native'/row['job']/row['attempt']
-def export(node,dest):
+def export(node,dest,ongoing=False):
+    if ongoing and node not in ('E2','E3','E4','E5'):raise ValueError('no incremental disclosure for this node')
     tasks=[j for p in sorted((O/'queue'/node).glob('*.json')) for j in js(p).get('tasks',[])]
     records=[]
     for t in tasks:
         d=O/'native'/t['job']
+        if ongoing and not (d/'result.json').exists():continue
         row=js(d/'result.json');out=origin(row)
         info={k:v for k,v in row.items() if k!='attempt'}
         metrics=js(out/'results/navsafe_metrics.json')
         info.update(efficiency=metrics.get('metrics',{}).get('efficiency_pct'),domain='NavSafe',attempts=sum(p.is_dir() for p in d.iterdir()),
-            source=row['head'],fault=int(row.get('termination')=='contact_at_fault'),
+            batch=node,training_seed=row.get('order'),source=row['head'],fault=int(row.get('termination')=='contact_at_fault'),
             strict=int(bool(row.get('success') and row.get('goal') and row.get('contacts')==0)),
             score=row.get('DS'))
         records.append(info)
