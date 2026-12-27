@@ -77,5 +77,11 @@
     "reason": "已归档训练、原生面板和配对估计。",
     "evidence": "research/student_value/results/S3/analysis/contrasts.json",
     "utc": "2026-12-27T10:58:42.290361+00:00"
+  },
+  "S3": {
+    "outcome": "inconclusive",
+    "reason": "未形成可分辨的中心化主检验。保持效应不可区分。 交叉和机制沿用诊断基线 FM。外评保持封闭。",
+    "evidence": "research/student_value/results/S3/decision.json",
+    "utc": "2026-12-27T10:58:54.853718+00:00"
   }
 }
