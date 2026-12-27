@@ -1,11 +1,16 @@
 {
-  "as_of": "2026-12-27T17:36:59+00:00",
-  "latest": "BOOT",
+  "as_of": "2026-12-27T17:37:14+00:00",
+  "latest": "MENU_LOCK",
   "nodes": {
     "BOOT": {
       "utc": "2026-12-27T17:36:59+00:00",
       "report": "BOOT.md",
       "decision": "环境与统计接口就绪"
+    },
+    "MENU_LOCK": {
+      "utc": "2026-12-27T17:37:14+00:00",
+      "report": "MENU.md",
+      "decision": "候选、资格与双窗锁定"
     }
   },
   "used": {
@@ -19,9 +24,8 @@
     "technical_retries": 0
   },
   "next_permitted": [
-    "F1_MAP",
-    "F2_MENU",
-    "ADAPT"
+    "F1_D",
+    "F2_D"
   ],
   "first_unmet": null
 }

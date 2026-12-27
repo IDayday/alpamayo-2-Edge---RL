@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-27T17:37:14+00:00",
+  "population": {
+    "cases": 46,
+    "drives": 23,
+    "branches": 562
+  },
+  "F1": {
+    "cases": 19,
+    "drives": 15,
+    "branches": 38,
+    "windows": 76
+  },
+  "F2": {
+    "cases": 39,
+    "drives": 22,
+    "branches": 108,
+    "windows": 216,
+    "size": {
+      "3": 30,
+      "2": 9,
+      "1": 7
+    },
+    "matched": 7,
+    "unsupported": {
+      "no_challenger": 7
+    },
+    "unknown": 29
+  },
+  "branch_funnel": {
+    "eligible": 208,
+    "entry_or_role": 352,
+    "alias_N": 2
+  },
+  "menu_funnel": {
+    "legal": 475,
+    "clock": 2,
+    "divergence": 61,
+    "alias_other": 4
+  },
+  "shared": {
+    "windows": 22,
+    "branches": 18,
+    "cases": 19
+  },
+  "unique_D": 270,
+  "unique_nominal": 128
+}
