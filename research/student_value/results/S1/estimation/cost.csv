@@ -1,0 +1,11 @@
+method,parent,available,calibration_node,shared_rollouts,extra_rollouts,shared_geometry_and_scoring_seconds,selection_seconds,cached_features,device_occupancy
+N,A,True,,0,0,2.1788175106048584,0.02272135391831398,feature_cost.csv,resources.csv
+SHORT,A,True,,0,0,2.1788175106048584,0.02673826366662979,feature_cost.csv,resources.csv
+CTRL,A,True,,0,0,2.1788175106048584,0.022773802280426025,feature_cost.csv,resources.csv
+FM,A,True,,0,0,2.1788175106048584,0.012822825461626053,feature_cost.csv,resources.csv
+PAD,A,True,PROBE,192,0,2.1788175106048584,0.02737881988286972,feature_cost.csv,resources.csv
+CUPID,A,False,,0,0,2.1788175106048584,9.126588702201843e-05,feature_cost.csv,resources.csv
+PAD_P,A,True,PROBE,192,0,2.1788175106048584,0.02711113542318344,feature_cost.csv,resources.csv
+CUPID_P,A,True,PROBE,192,0,2.1788175106048584,0.010796546936035156,feature_cost.csv,resources.csv
+CENTER,A,True,PROBE,192,0,2.1788175106048584,0.02670452371239662,feature_cost.csv,resources.csv
+GUARD,A,True,PROBE,192,0,2.1788175106048584,0.031182706356048584,feature_cost.csv,resources.csv

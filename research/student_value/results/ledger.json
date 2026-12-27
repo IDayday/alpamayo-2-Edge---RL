@@ -23,5 +23,11 @@
     "reason": "A 完成校准、行为梯度和固定菜单计算。",
     "evidence": "research/student_value/results/S1/calibration/capture.json",
     "utc": "2026-12-27T03:21:50.918344+00:00"
+  },
+  "SCORES": {
+    "outcome": "done",
+    "reason": "已按折冻结分数、稳定性和匹配随机流。",
+    "evidence": "research/student_value/results/S1/estimation/estimators.json",
+    "utc": "2026-12-27T03:22:30.654895+00:00"
   }
 }
