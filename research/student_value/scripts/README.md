@@ -31,3 +31,9 @@ python3 "$SV/flow.py" next
 - 只有协调者写台账。冻结节点的推送完成之前不派发对应训练。公开中间批次可含已完成训练和部分逐场记录。只在原生全量面板齐备后执行统计，外评封存至所有端点和测试任务完成。
 
 具体配方与条件见[协议](../PROTOCOL.md)和[方法](../METHODS.md)。每个阶段的 frozen 目录给出对应的物理任务、别名、随机流与适用判据。
+
+## 归档后的描述与资料
+
+- `stability_detail.py` 从 S1 已有的分半方向和候选分数描述估值稳定性。它不读取新训练终点或改变台账，见[实现差异](../results/S1/ADAPTATION.md)。
+- [TRACE300](../results/external/trace300/README.md) 是另外登记的开发资料。没有为它增加研究节点。`trace_panel.py` 在私有目录生成任务键，在仓库仅保存匿名来源分组与分配。它不打开场景文件。
+- `trace_assets.py` 按 TRACE_ROOT、TRACE_FACTORY 和 WE_ASSETS 三个私有环境变量复用本地 WorldEngine 的压缩归档及随机访问索引。TRACE_UNPACKED_CSV 可提供已展开的场景目录。使用带 indexed_gzip 的原生索引解释器。参数 `--maps` 接入道路高度图与坐标变换，传入单个或多个私有任务键则按需展开对应背景。各场景共用文件锁，已有资产优先链接。该工具不调用策略、仿真器或评分程序。
