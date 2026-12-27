@@ -1,6 +1,10 @@
 # 如何选择学生能学会的闭环修正轨迹
 
-**当前执行 · 学生条件示范价值估计**　[六阶段研究计划](student_value/README.md) · [判据与转向](student_value/PROTOCOL.md) · [Codex 持续执行与接续](student_value/RUNBOOK.md) · [进度工具](student_value/flow.py)
+**当前执行 · 半秒执行误差与示范学习收益**　[F1–F3 计划](execution_error/README.md) · [选择规则](execution_error/PROTOCOL.md) · [训练与裁决](execution_error/F3.md) · [服务器持续执行](execution_error/RUNBOOK.md)
+
+**已结题 · 成功示范的可转化性**　[E1–E4 结论](transferability/results/FINAL.md) · [阶段台账](transferability/results/progress.md) · [留出结果](transferability/results/E2/REPORT.md)
+
+**已结题 · 学生条件示范价值估计**　[六阶段结论](student_value/results/FINAL.md) ·　[六阶段研究计划](student_value/README.md) · [判据与转向](student_value/PROTOCOL.md) · [Codex 持续执行与接续](student_value/RUNBOOK.md) · [进度工具](student_value/flow.py)
 
 **已完成 · C 轮候选范围复查**　[全量结果](selection_scope/results/) · [判定依据](student_value/EVIDENCE.md) · [研究决策和实验设计](selection_scope/README.md) · [预定判据](selection_scope/PROTOCOL.md) · [服务器执行单](selection_scope/SERVER_TASK.md) · [固定任务生成器](selection_scope/plan.py)
 
