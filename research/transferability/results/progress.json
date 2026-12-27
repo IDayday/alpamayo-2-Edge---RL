@@ -1,0 +1,20 @@
+{
+  "current": "E1",
+  "nodes": {
+    "E1": {
+      "completed": "2026-12-27T16:37:51+00:00",
+      "report": "E1/REPORT.md",
+      "passed": true
+    }
+  },
+  "budget": {
+    "screened_cases": 0,
+    "nominal": 0,
+    "discovery": 0,
+    "holdout": 0,
+    "completed_heads": 0,
+    "effective_steps": 0,
+    "unused_steps": 12000,
+    "autonomous_episodes": 0
+  }
+}
