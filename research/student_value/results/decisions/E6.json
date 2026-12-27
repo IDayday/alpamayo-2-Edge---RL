@@ -1,0 +1,1 @@
+{"node": "E6", "outcome": "skip", "reason": "\u5fc5\u8981\u8f93\u5165\u4e0d\u53ef\u7528", "parents": {"L6": {"outcome": "skip", "reason": "\u65e0\u8fbe\u5230\u5f00\u53d1\u95e8\u69db\u7684 W\uff0c\u7981\u6b62\u6253\u5f00\u786e\u8ba4\u96c6", "evidence": "research/student_value/results/decisions/L6.json", "utc": "2026-12-27T15:02:33.820968+00:00"}}}

@@ -131,5 +131,11 @@
     "reason": "无达到开发门槛的 W，禁止打开确认集",
     "evidence": "research/student_value/results/decisions/L6.json",
     "utc": "2026-12-27T15:02:33.820968+00:00"
+  },
+  "E6": {
+    "outcome": "skip",
+    "reason": "必要输入不可用",
+    "evidence": "research/student_value/results/decisions/E6.json",
+    "utc": "2026-12-27T15:02:44.464432+00:00"
   }
 }
