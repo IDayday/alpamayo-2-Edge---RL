@@ -1,0 +1,19 @@
+{
+  "study": "F1-F3",
+  "version": "execution_error/PROTOCOL + F3 + RUNBOOK",
+  "utc": "2026-12-27T17:36:59+00:00",
+  "limits": {
+    "heads": 4,
+    "updates": 12000,
+    "autonomous": 1680
+  },
+  "stream_offsets": {
+    "discovery": 0,
+    "holdout": 73122519
+  },
+  "next": [
+    "F1_MAP",
+    "F2_MENU",
+    "ADAPT"
+  ]
+}
