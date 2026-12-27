@@ -1,0 +1,8 @@
+arm,score,within_batch_gap,reference
+N,87.11226607142856,0.2868910714285846,post-hoc highest observed mean; optimistically biased
+BASE,87.39915714285715,0.0,post-hoc highest observed mean; optimistically biased
+RAND1,86.86218214285714,0.5369750000000124,post-hoc highest observed mean; optimistically biased
+RAND2,87.1554857142857,0.24367142857144586,post-hoc highest observed mean; optimistically biased
+AMOUNT,85.33592142857142,2.0632357142857245,post-hoc highest observed mean; optimistically biased
+MIX,86.51715357142857,0.8820035714285837,post-hoc highest observed mean; optimistically biased
+SIMPLE,87.39915714285715,0.0,post-hoc highest observed mean; optimistically biased

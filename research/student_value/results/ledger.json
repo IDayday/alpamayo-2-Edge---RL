@@ -53,5 +53,11 @@
     "reason": "B 完成校准、行为梯度和固定菜单计算。",
     "evidence": "research/student_value/results/S4/estimation/estimators.json",
     "utc": "2026-12-27T03:59:12.367684+00:00"
+  },
+  "E2": {
+    "outcome": "done",
+    "reason": "已归档训练、原生面板和配对估计。",
+    "evidence": "research/student_value/results/S2/analysis/contrasts.json",
+    "utc": "2026-12-27T07:59:08.100180+00:00"
   }
 }
