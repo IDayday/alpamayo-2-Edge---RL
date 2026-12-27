@@ -15,6 +15,10 @@
 
 两域分别从原始 Edge 训练，采用 NavSafe 90.94 版的示范选择方案。快照分开报告训练中的自主驾驶表现与历史独立测试成绩。本轮独立测试尚未完成。
 
+## 当前研究 · 成功示范对学生的学习价值
+
+[六阶段实验安排](research/student_value/README.md) · [执行与接续](research/student_value/RUNBOOK.md) · [阶段判据](research/student_value/PROTOCOL.md) · [A 与 C41 全量证据](research/student_value/EVIDENCE.md)
+
 ## 研究进展 · 联合选择介入时刻和专家程序
 
 [研究首页](research/README.md) · [路线回顾](research/HISTORY.md) · [算法](research/ALGORITHM.md) · [理论推导](research/theory/CORE.md) · [学生可学习性](research/LEARNABILITY.md) · [实验结果](research/RESULTS.md) · [复核代码](research/REPRODUCE.md)
