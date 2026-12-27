@@ -35,5 +35,11 @@
     "reason": "主基线 FM 达到预设可辨识门槛。",
     "evidence": "research/student_value/results/S1/decision.json",
     "utc": "2026-12-27T03:23:07.840597+00:00"
+  },
+  "L2": {
+    "outcome": "done",
+    "reason": "L2 已冻结配方、方向、别名和分块评测。",
+    "evidence": "research/student_value/results/S2/frozen/design.json",
+    "utc": "2026-12-27T03:23:16.453979+00:00"
   }
 }

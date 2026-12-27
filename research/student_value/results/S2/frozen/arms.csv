@@ -1,0 +1,7 @@
+arm,parent,recipe,source
+N,A,N,train
+BASE,A,BASE,train
+RAND1,A,RAND1,train
+RAND2,A,RAND2,train
+AMOUNT,A,AMOUNT,train
+MIX,A,MIX,train

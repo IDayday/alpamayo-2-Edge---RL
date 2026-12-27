@@ -1,0 +1,85 @@
+estimator,arm,cases,missing_menus,changed_or_mixed,standardized_vs_N,mean_raw_vs_N,direction_vs_N,note
+N,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+N,BASE,46,0,12,-0.3225027681705198,-0.3425708732783273,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+N,RAND1,46,0,12,-0.37474752496811786,-0.34182545296000344,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+N,RAND2,46,0,12,-0.3181361907055551,-0.2984484043060946,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+N,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+N,MIX,46,0,46,-1.1705519544563443,-1.1805352673629652,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+N,SIMPLE,46,0,12,-0.3225027681705198,-0.3425708732783273,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+SHORT,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+SHORT,BASE,46,0,12,-0.11205941582198731,-0.06521739130434782,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+SHORT,RAND1,46,0,12,-0.13032670088979045,-0.08695652173913043,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+SHORT,RAND2,46,0,12,-0.13032670088979045,-0.08695652173913043,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+SHORT,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+SHORT,MIX,46,0,46,-0.27743493600164065,-0.23612349578116543,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+SHORT,SIMPLE,46,0,12,-0.11205941582198731,-0.06521739130434782,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CTRL,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+CTRL,BASE,46,0,12,-0.25324550689789566,-0.056758761470094996,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CTRL,RAND1,46,0,12,-0.3848431406040195,-0.06495967266514178,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CTRL,RAND2,46,0,12,-0.3081572447673708,-0.05331973465175512,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CTRL,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+CTRL,MIX,46,0,46,-1.2721457487701053,-0.23645482612969973,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CTRL,SIMPLE,46,0,12,-0.25324550689789566,-0.056758761470094996,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+FM,N,46,22,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+FM,BASE,46,22,12,0.3864003497038334,0.6339844762904091,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+FM,RAND1,46,22,12,0.10347785843024034,0.30198728820276144,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+FM,RAND2,46,22,12,0.1354977765353566,0.35179238866998197,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+FM,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+FM,MIX,24,22,46,,,unavailable,same N contributes zero; MIX uses uniform expectation; no DS scale
+FM,SIMPLE,46,22,12,0.3864003497038334,0.6339844762904091,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD,BASE,46,0,12,-0.052883828936172474,-3.1171701122321314,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD,RAND1,46,0,12,-0.03352148118288492,-3.0924997430189336,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD,RAND2,46,0,12,-0.015508444325512577,-0.08805960765445979,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+PAD,MIX,46,0,46,-0.008396673805708051,-3.8607565654537273,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD,SIMPLE,46,0,12,-0.052883828936172474,-3.1171701122321314,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD_P,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD_P,BASE,46,0,12,-0.1492812632169992,-0.24828612999361818,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD_P,RAND1,46,0,12,0.05825137604717535,-0.10138538270937082,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD_P,RAND2,46,0,12,-0.004547038614943404,-0.014463035602179774,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD_P,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+PAD_P,MIX,46,0,46,-0.19241423488646592,-0.28769814706534097,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+PAD_P,SIMPLE,46,0,12,-0.1492812632169992,-0.24828612999361818,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CUPID_P,N,46,27,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+CUPID_P,BASE,42,27,12,,,unavailable,same N contributes zero; MIX uses uniform expectation; no DS scale
+CUPID_P,RAND1,42,27,12,,,unavailable,same N contributes zero; MIX uses uniform expectation; no DS scale
+CUPID_P,RAND2,42,27,12,,,unavailable,same N contributes zero; MIX uses uniform expectation; no DS scale
+CUPID_P,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+CUPID_P,MIX,19,27,46,,,unavailable,same N contributes zero; MIX uses uniform expectation; no DS scale
+CUPID_P,SIMPLE,42,27,12,,,unavailable,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER,BASE,46,0,12,-0.007124783784996239,-0.008550542758956161,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER,RAND1,46,0,12,-0.12663165223165304,-0.02187970913741496,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER,RAND2,46,0,12,-0.057317461455073174,-0.008116473760280579,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+CENTER,MIX,46,0,46,-0.15466520789820856,-0.02124399585552206,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER,SIMPLE,46,0,12,-0.007124783784996239,-0.008550542758956161,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+GUARD,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+GUARD,BASE,46,0,12,-0.007124783784996239,-0.008550542758956161,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+GUARD,RAND1,46,0,12,-0.12663165223165304,-0.02187970913741496,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+GUARD,RAND2,46,0,12,-0.057317461455073174,-0.008116473760280579,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+GUARD,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+GUARD,MIX,46,0,46,-0.15466520789820856,-0.02124399585552206,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+GUARD,SIMPLE,46,0,12,-0.007124783784996239,-0.008550542758956161,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_K,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_K,BASE,46,0,12,0.06945563533912961,-0.0013126220315928033,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_K,RAND1,46,0,12,-0.1225808245755485,-0.02119102023342942,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_K,RAND2,46,0,12,-0.029035865818992024,-0.010880788265295347,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_K,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+CENTER_K,MIX,46,0,46,0.09049815666876679,0.007258063582124605,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_K,SIMPLE,46,0,12,0.06945563533912961,-0.0013126220315928033,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_U,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_U,BASE,46,0,12,-0.12822302965559335,-0.028900006510301682,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_U,RAND1,46,0,12,-0.06337013648756533,-0.023458155028591835,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_U,RAND2,46,0,12,-0.005183758506099273,0.0019104101457299077,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_U,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+CENTER_U,MIX,46,0,46,-0.3812605516397912,-0.11056816726059139,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_U,SIMPLE,46,0,12,-0.12822302965559335,-0.028900006510301682,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_contact,N,46,0,0,0.0,0.0,tie,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_contact,BASE,46,0,12,0.0481122846122325,-0.008381414246152841,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_contact,RAND1,46,0,12,0.014272765618157036,-0.017106115112801357,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_contact,RAND2,46,0,12,-0.033468799973240995,-0.029632331495206866,negative,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_contact,AMOUNT,0,,,,,,"opportunity control, no within-menu forecast"
+CENTER_contact,MIX,46,0,46,0.06505685298531579,-0.006190854544293815,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
+CENTER_contact,SIMPLE,46,0,12,0.0481122846122325,-0.008381414246152841,positive,same N contributes zero; MIX uses uniform expectation; no DS scale
