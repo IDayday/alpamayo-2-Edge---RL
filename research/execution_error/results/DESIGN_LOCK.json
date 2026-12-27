@@ -1,0 +1,281 @@
+{
+  "utc": "2026-12-27T17:40:09+00:00",
+  "discovery": {
+    "F1": {
+      "cases": 19,
+      "drives": 15,
+      "covered": true,
+      "gap": {
+        "mean": 0.09938298226664632,
+        "min": 0.0017239737465750693,
+        "max": 0.3739626874122921,
+        "positive": 19,
+        "ties": 0,
+        "negative": 0
+      }
+    },
+    "R": {
+      "cases": 11,
+      "drives": 10,
+      "covered": true,
+      "gap": {
+        "mean": 0.1565643374030923,
+        "min": 0.05603469748398715,
+        "max": 0.3739626874122921,
+        "positive": 11,
+        "ties": 0,
+        "negative": 0
+      }
+    },
+    "T": {
+      "cases": 6,
+      "drives": 6,
+      "covered": true,
+      "gap": {
+        "mean": 0.15291288284215504,
+        "min": 0.05745336556998226,
+        "max": 0.26265404107280843,
+        "positive": 6,
+        "ties": 0,
+        "negative": 0
+      }
+    },
+    "P": {
+      "cases": 0,
+      "drives": 0,
+      "covered": false,
+      "gap": null
+    }
+  },
+  "legal_hN": {
+    "mean": -0.07325844172366978,
+    "min": -0.42194771655200436,
+    "max": 0.26265404107280843,
+    "positive": 11,
+    "ties": 0,
+    "negative": 28
+  },
+  "replacement_reasons": {
+    "N_best": 28,
+    "replaced": 6,
+    "small_gap": 5,
+    "no_candidate": 7
+  },
+  "baseline_F1": {
+    "d": {
+      "available": 19,
+      "opposite": 9,
+      "different": 9,
+      "prediction_ties": 0,
+      "C5_ties": 0,
+      "increment_ceiling": 9.0
+    },
+    "ctrl": {
+      "available": 19,
+      "opposite": 2,
+      "different": 2,
+      "prediction_ties": 0,
+      "C5_ties": 0,
+      "increment_ceiling": 2.0
+    },
+    "length": {
+      "available": 19,
+      "opposite": 6,
+      "different": 16,
+      "prediction_ties": 10,
+      "C5_ties": 0,
+      "increment_ceiling": 11.0
+    },
+    "fm": {
+      "available": 11,
+      "opposite": 6,
+      "different": 6,
+      "prediction_ties": 0,
+      "C5_ties": 0,
+      "increment_ceiling": 6.0
+    }
+  },
+  "baseline_F2": {
+    "controls": {
+      "N": {
+        "available": 46,
+        "with_rivals": 39,
+        "differences_from_H": 6,
+        "changed_from_N": 0,
+        "ties": 0,
+        "H_change_among_available": 6,
+        "actionable_differences": 6,
+        "fully_scored_menus": 39
+      },
+      "d": {
+        "available": 46,
+        "with_rivals": 39,
+        "differences_from_H": 6,
+        "changed_from_N": 0,
+        "ties": 0,
+        "H_change_among_available": 6,
+        "actionable_differences": 6,
+        "fully_scored_menus": 39
+      },
+      "ctrl": {
+        "available": 46,
+        "with_rivals": 39,
+        "differences_from_H": 8,
+        "changed_from_N": 5,
+        "ties": 0,
+        "H_change_among_available": 6,
+        "actionable_differences": 8,
+        "fully_scored_menus": 39
+      },
+      "length": {
+        "available": 46,
+        "with_rivals": 39,
+        "differences_from_H": 14,
+        "changed_from_N": 14,
+        "ties": 19,
+        "H_change_among_available": 6,
+        "actionable_differences": 14,
+        "fully_scored_menus": 39
+      },
+      "fm": {
+        "available": 35,
+        "with_rivals": 31,
+        "differences_from_H": 13,
+        "changed_from_N": 11,
+        "ties": 0,
+        "H_change_among_available": 6,
+        "actionable_differences": 13,
+        "fully_scored_menus": 25
+      }
+    },
+    "candidates": 5,
+    "max_changes": 6,
+    "actual": 5,
+    "matrix": {
+      "both_N": 37,
+      "only_H": 4,
+      "only_CTRL": 3,
+      "same_change": 1,
+      "other_change": 1
+    },
+    "causes": {
+      "replaced__no_advantage": 4,
+      "N_best__chosen": 2,
+      "small_gap__chosen": 1,
+      "replaced__chosen": 1
+    }
+  },
+  "first_ties": 0,
+  "candidates_before_limit": {
+    "R": 12,
+    "T": 6
+  },
+  "overlap": {
+    "R_T": 0,
+    "R_P": 0,
+    "T_P": 0
+  },
+  "V": {
+    "F1": 76,
+    "F2": 24,
+    "shared": 1,
+    "unique": 99
+  },
+  "conditions": {
+    "reliability": {
+      "denominator": 19,
+      "required": 13,
+      "min_mean": 0.025
+    },
+    "coverage": {
+      "min_cases": 6,
+      "min_drives": 4,
+      "limit": 12,
+      "per_drive": 2
+    },
+    "gate": {
+      "min_rate": "ceil(2n/3)",
+      "min_mean": 0.025,
+      "discovery": 0.05
+    },
+    "routes": [
+      "T covered and passed, P covered and passed -> H,L,N",
+      "T covered and passed, otherwise -> H,N",
+      "T covered and failed -> none",
+      "T uncovered, F1 & R passed -> Rplus,Rminus,N",
+      "otherwise -> none"
+    ],
+    "predictions": [
+      "H>N on T and globally",
+      "if P qualifies H>L on P and globally",
+      "diagnosis only Rplus>Rminus on R and globally"
+    ],
+    "estimand": "case mean over two fixed orders; drive resampling with replacement, 20000 draws, seed 241223",
+    "F3": {
+      "Local": "strictly positive DS in both orders, interval and deletion minima; more mean repairs, strict nondecreasing, fault nonincreasing",
+      "Use": "DS>=1, same directional and safety conditions, no repair reduction in either order",
+      "cost": "lost>0 risk per order, mean>0 cost"
+    },
+    "controller": "10 Hz LQR semi-reactive, one native sample, warm 0 5, first 8, frequency 5, ten-step Edge",
+    "training": {
+      "parent": "RC102/10000",
+      "orders": [
+        "1222251",
+        "1222252"
+      ],
+      "ranks": 2,
+      "updates": 3000,
+      "repair": 5,
+      "retain": 3,
+      "tracking": true,
+      "optimizer": "fresh FP32 master, fused AdamW, zero decay, clip 1",
+      "lr": 8e-06,
+      "warm": 80,
+      "cool": 900,
+      "last_fraction": 0.2,
+      "preserve": 1,
+      "cap": 0,
+      "phases": 4,
+      "depth": 5
+    }
+  },
+  "plans": {
+    "application_order": {
+      "episodes": 1680,
+      "blocks": 560,
+      "arms": [
+        "H",
+        "L",
+        "N"
+      ]
+    },
+    "application": {
+      "episodes": 1120,
+      "blocks": 560,
+      "arms": [
+        "H",
+        "N"
+      ]
+    },
+    "diagnosis": {
+      "episodes": 1680,
+      "blocks": 560,
+      "arms": [
+        "Rplus",
+        "Rminus",
+        "N"
+      ]
+    }
+  },
+  "D_origin": {
+    "A_historical_native": 194,
+    "E2_D_first5": 76
+  },
+  "nominal_origin": {
+    "archived_no_substitution": 103,
+    "E2_nominal": 25
+  },
+  "D_unique": 270,
+  "nominal_unique": 128,
+  "max_nominal_error": 0.0
+}
