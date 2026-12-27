@@ -26,7 +26,8 @@ class Observer:
             loss,_,_=ctrl(self.h,dict(b,ctx=ctx,alpha=alpha,repair=repair))
             self.add(name,vector(loss.sum(),self.ps))
             return float(loss.detach())
-        label=context(ticks,r['plan'])
+        label=context([dict(t,action=t['action'][:2]) for t in ticks],r['plan'])
+        label[36:]=[t['control']['target_speed_mps'] for t in ticks]+[ticks[-1]['control']['target_speed_mps']]*(5-len(ticks))
         loss=track('probe',label,'behavior')
         pad=None
         if r['actual'] is not None:

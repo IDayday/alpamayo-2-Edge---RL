@@ -15,7 +15,7 @@ class Tape:
             if self.capture is not None:
                 self.capture['feat'].append(args[0])
                 self.capture['vs'].append(value.view(1,64,2))
-        self.h.expert.expert.layers[-5].register_forward_pre_hook(before)
+        self.h.expert.layers[-5].register_forward_pre_hook(before)
         self.h.action_out_proj.register_forward_hook(after)
         m._sample_actions=self.sample
     def begin(self):

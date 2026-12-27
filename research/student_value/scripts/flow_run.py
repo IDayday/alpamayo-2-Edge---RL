@@ -67,6 +67,15 @@ def step(n,work,done):
     if n in ('PROBE','STUDENTS'):
         if not (q/'released').exists():
             release_probe(n);(q/'released').touch();return
+        for p in q.glob(n+'_*.json'):
+            if p.stem not in done:continue
+            for j in js(p)['tasks']:
+                d=O/'native'/j['job']
+                rr=js(d/'result.json')
+                if (d/rr['attempt']/'tangents.json').exists() or rr.get('fallback'):continue
+                putjob(n,'replay_'+j['job'],'recover',[j['job']],[12600],priority=2,files=['native/'+j['job']+'/result.json'])
+        if any(p.stem not in done for p in q.glob('*.json')):return
+    if n in ('FACTORS','E2','E3','E4','E5','E6','TEST') and (q/'released').exists():
         if any(p.stem not in done for p in q.glob('*.json')):return
     path=O/'decisions'/(n+'.json')
     if not path.exists():
@@ -86,8 +95,13 @@ def rollout(mode):
     except BlockingIOError:print('Existing coordinator owns queue');return
     (O/'controller/pid').write_text(str(os.getpid()))
     last=0;blocked=set()
+    def reload_code(*_):
+        signals.put(('reload',''))
+    import signal
+    signal.signal(signal.SIGUSR1,reload_code)
     while True:
         guard()
+        if (O/'reload').exists():signals.put(('reload',''))
         if (O/'pending_push').exists():publish((O/'pending_push').read_text())
         todo=jsnext()
         if not todo or mode in ledger():return
@@ -102,7 +116,9 @@ def rollout(mode):
                 traceback.print_exc();blocked.add(n)
                 append(O/'faults.jsonl',dict(node=n,at=time.time(),reason=traceback.format_exc()))
                 continue
-            if result:record(n,*result);changed=True
+            if result:
+                record(n,*result);changed=True
+                print('released by ledger',list(jsnext()),flush=True)
         if changed:continue
         inspect=time.time()-last>=600
         live,done=schedule(inspect)
@@ -110,6 +126,12 @@ def rollout(mode):
         if all(n in blocked for n in todo):raise RuntimeError('Technical intervention needed '+str(blocked))
         try:
             event=signals.get(timeout=max(.01,last+600-time.time()))
+            if event[0]=='reload' or (O/'reload').exists():
+                (O/'reload').unlink(missing_ok=True)
+                for p in listeners.values():
+                    if p is not None and p.poll() is None:p.terminate()
+                lease.close()
+                os.execv(sys.executable,[sys.executable,'-u',str(CODE/'flow_run.py'),mode])
             # Coalesce simultaneous completions. This is a one-shot, event-triggered refill.
             if event[0]=='exit':
                 f=O/'logs'/(event[1]+'.rc')

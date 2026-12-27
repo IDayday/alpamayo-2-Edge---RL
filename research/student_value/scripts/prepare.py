@@ -1,6 +1,22 @@
 """Frozen allocation to original A ranks and slot streams."""
-from cache import *
-import random
+from jobs import *
+import ast,types,math,random,numpy as np
+def load_sampler():
+    # Execute the original CPU sampler only. Do not import the historical launcher.
+    namespace={'math':math,'random':random,'np':np}
+    for name,fn in [('library','entries'),('learn','order')]:
+        m=ast.parse((Y/(name+'.py')).read_text())
+        m.body=[t for t in m.body if isinstance(t,ast.FunctionDef) and t.name==fn]
+        exec(compile(m,name,'exec'),namespace)
+    return types.SimpleNamespace(entries=namespace['entries'],order=namespace['order'])
+learn=load_sampler()
+ts=cases()
+book=js(Y/'study/main/library.json')
+tune={(r['owner'],r['name']):r for r in js(Y/'study/main/tune.json')}
+from functools import lru_cache
+@lru_cache(None)
+def size(name):return js(Y/'features'/(name+'.json'))['n']
+def length(r):return size(r['name'])
 def draws(part,mode,changed,rng,clock):
     obs=[];slots=[];index={}
     rest=[t for t in sorted(book['groups']) if t not in changed]
@@ -56,7 +72,6 @@ def prepare(j,recipe):
         write(d/'design.json',cfg)
         write(d/'prepared.json',dict(run=j['head'],ranks=sizes,time=time.time(),host_bank=cfg['host_bank']))
 if __name__=='__main__':
-    authorize()
     stage,run=sys.argv[1:]
     root=OUT/stage/'frozen'
     j=next(x for x in read(root/'queue/train.csv') if x['head']==run)

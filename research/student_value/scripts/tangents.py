@@ -74,9 +74,9 @@ def context(ticks,plan):
     local=np.column_stack(((xy-xy[0])@np.array([[c,-s],[s,c]]),
         [float(t['heading'])-a for t in st],[float(t.get('speed',t.get('speed_mps'))) for t in st]))
     pace=plan_pacing(np.vstack([np.zeros((1,2)),np.asarray(plan)[:,:2]]),.1)[1]
-    cmd=np.asarray([x['action'] for x in ticks]).reshape(len(st),2)
+    cmd=np.asarray([x['action'][:2] for x in ticks]).reshape(len(st),2)
     def extend(v):return np.pad(v,((0,5-len(st)),(0,0)),mode='edge').reshape(-1).tolist()
-    return [float(ticks[0]['controller_pre'] or 0.)]+extend(local)+extend(cmd)+[1]*len(st)+[0]*(5-len(st))+[float(pace)]*5
+    return [float(ticks[0]['controller_pre'] or 0.)]+extend(local)+extend(cmd)+[1]*len(st)+[0]*(5-len(st))+extend(np.asarray([[v['control']['target_speed_mps']] for v in ticks]))
 
 def pad_context(gt):
     # Logged SDC, transformed to frame-8 local coordinates independently of the rollout.

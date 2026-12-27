@@ -7,6 +7,10 @@ export FEATURES="$Y/features"
 mode=$1
 shift
 case $mode in
+  factors)
+    source "$NAV_ENV"
+    export CUDA_VISIBLE_DEVICES="" MAP_PYTHON="$EDGE_RUNTIME/eval_venv/bin/python"
+    exec bash "$P/env.sh" "$CODE/factor_inputs.py" "$@";;
   train) exec bash "$P/env.sh" -m torch.distributed.run --standalone --nproc_per_node=2 "$CODE/train.py" "$@";;
   *) exec bash "$P/env.sh" "$CODE/$mode.py" "$@";;
 esac

@@ -24,7 +24,8 @@ def export(node,dest):
         d=O/'native'/t['job']
         row=js(d/'result.json');out=origin(row)
         info={k:v for k,v in row.items() if k!='attempt'}
-        info.update(domain='NavSafe',attempts=sum(p.is_dir() for p in d.iterdir()),
+        metrics=js(out/'results/navsafe_metrics.json')
+        info.update(efficiency=metrics.get('metrics',{}).get('efficiency_pct'),domain='NavSafe',attempts=sum(p.is_dir() for p in d.iterdir()),
             source=row['head'],fault=int(row.get('termination')=='contact_at_fault'),
             strict=int(bool(row.get('success') and row.get('goal') and row.get('contacts')==0)),
             score=row.get('DS'))
@@ -58,14 +59,43 @@ def train_export(node,dest):
 def progress(ledger,ready):
     complete=collections.Counter()
     items=[];reserved=collections.Counter()
+    wall=collections.defaultdict(list)
+    def union(segments):
+        total=end_prev=0.
+        for l,r in sorted(segments):
+            total+=max(0.,r-max(l,end_prev));end_prev=max(end_prev,r)
+        return total/3600
     for path in (O/'allocations').glob('*.json'):
         a=js(path);rc=O/'logs'/(a['tag']+'.rc')
         end=rc.stat().st_mtime if rc.exists() else time.time()
-        charged=round((end-a['time'])*len(a['devices'])/3600,5)
+        devices=0 if a['mode']=='factors' else len(a['devices'])
+        charged=round((end-a['time'])*devices/3600,5)
         reserved[a['node']]+=charged
-        items.append(dict(node=a['node'],unit=a['unit'],attempt=a['tag'],kind=a['mode'],devices=len(a['devices']),
+        if devices:
+            for g in a['devices']:
+                for category in (a['node'],'all'):
+                    wall[category,a['worker'],g].append((a['time'],end))
+        items.append(dict(node=a['node'],unit=a['unit'],attempt=a['tag'],kind=a['mode'],devices=devices,
             start=a['time'],end=end if rc.exists() else '',gpu_slot_hours=charged,exit=rc.read_text().strip() if rc.exists() else ''))
-    if items:savecsv(OUT/'resources.csv',sorted(items,key=lambda r:r['start']))
+    if items:
+        charges=collections.Counter()
+        for key,segments in wall.items():charges[key[0]]+=union(segments)
+        write(OUT/'device_time.json',dict(hours=dict(charges),
+              definition='Per device union of admitted intervals including initialization and technical attempts. Concurrent stages may share devices. No inference of continuous utilization from discrete snapshots.'))
+        savecsv(OUT/'resources.csv',sorted(items,key=lambda r:r['start']))
+        faults=[]
+        for r in items:
+            if r['exit'] not in ('','0'):
+                log=O/'logs'/r['attempt']
+                trace=log.read_text(errors='replace')[-4096:] if log.exists() else ''
+                reason=next((label for error,label in [
+                    ('service startup','resident startup failure'), ('out of memory','memory exhaustion'),
+                    ('PermissionError','worker binding or access'),('FileNotFoundError','missing runtime input'),
+                    ('InterruptedError','pause'),('Address already in use','port collision'),
+                    ('ValueError','data format'),('ModuleNotFoundError','runtime module'),
+                    ('RuntimeError','worker execution')] if error in trace),'process exit')
+                faults.append(dict(node=r['node'],unit=r['unit'],attempt=r['attempt'],reason=reason,rc=r['exit']))
+        if faults:savecsv(OUT/'technical.csv',faults)
     for p in (O/'native').glob('*/result.json'):
         j=js(p)
         if j['status']=='done' and not j['fallback']:complete[j['stage']]+=1
@@ -80,5 +110,9 @@ def progress(ledger,ready):
     savecsv(OUT/'budget.csv',budget)
     text=['# Student Value 研究进度','',time.strftime('%F %T UTC',time.gmtime()),'']
     for k,v in ledger.items():text.append(f"- {k} · {v['outcome']}　{v['reason']}")
+    text+=['','节点用量按实际派发和已提交的断点统计。','']
+    for r in budget:
+        if r['jobs']:
+            text.append(f"- {r['node']}　完成训练 {r['new_heads']} 个，已提交 {r['committed_updates']} 步，正式记录 {r['episodes']}/{r['requested_episodes']} 场。")
     text+=['','就绪节点 '+('、'.join(ready) or '无'),'','在原私有工作区载入环境后执行 bash "$SV/scripts/run.sh" resume。每个训练头由已提交的双路断点恢复，已记分的回合不重跑。设备时数按任务占用时段计，多进程共享卡时会重叠。']
     (OUT/'progress.md').write_text('\n'.join(text)+'\n')

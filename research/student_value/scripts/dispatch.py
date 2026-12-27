@@ -108,6 +108,10 @@ def schedule(inspect=False):
             for j in queue0:
                 team=choose(j,cards)
                 if not team:continue
+                if j['mode']=='train':
+                    if (O/'pending_push').exists():raise RuntimeError('missing frozen upload')
+                    if js(OUT/'ledger.json').get('L'+j['node'][1:],{}).get('outcome')!='done':
+                        raise RuntimeError('unreleased training stage')
                 h=team[0]['worker'];mode=j['mode'];count+=1
                 tag=f"{j['unit']}_{count:06d}";args=j['args'].copy()
                 if mode in ['native','external']:
@@ -141,9 +145,10 @@ def putjob(node,unit,mode,args,reserve,**kw):
     path=O/'queue'/node/(unit+'.json')
     if not path.exists():write(path,dict(node=node,unit=unit,mode=mode,args=args,reserve=reserve,**kw))
 def add_native(node,episodes):
+    latency={r['case']:float(r['steps']) for r in read(OUT/'S1/bank/parent_A.csv')}
     groups=collections.defaultdict(list)
     for j in episodes:groups[j['block']].append(j)
-    for key,tasks in groups.items():
+    for i,(key,tasks) in enumerate(groups.items()):
         cal=tasks[0]['mode']=='cal'
         putjob(node,key,'native',[node,key],[24400 if cal else 20000],
-            tasks=sorted(tasks,key=lambda x:int(x['position'])),requires=list({r['head'] for r in tasks}),priority=1)
+            tasks=sorted(tasks,key=lambda x:int(x['position'])),requires=list({r['head'] for r in tasks}),priority=1.0 if cal else (1.0-latency.get(tasks[0]['case'],0)*.0005+(i%280)*1e-8))

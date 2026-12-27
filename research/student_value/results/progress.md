@@ -1,10 +1,14 @@
 # Student Value 研究进度
 
-2026-12-27 02:47:15 UTC
+2026-12-27 03:03:52 UTC
 
 - BANK · done　固定 RC102、原 joint、A 库与初始分组。
 - ENGINE · done　适配 A 配方、配对分析、单策略原生评测、租约和双路恢复。
 - SPLIT · done　D 按 drive 交叉校准。WorldEngine 只作历史外域复核。
+
+节点用量按实际派发和已提交的断点统计。
+
+- PROBE　完成训练 0 个，已提交 0 步，正式记录 114/192 场。
 
 就绪节点 PROBE
 
