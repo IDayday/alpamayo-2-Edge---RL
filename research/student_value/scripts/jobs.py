@@ -44,10 +44,27 @@ def guard(*dirs):
     for d in (O,*dirs):
         for flag in ('STOP','PAUSE','FAILED','USER_STOPPED','ABORT'):
             if (d/flag).exists():raise InterruptedError(flag)
+def temporary_workers():
+    path=O/'temporary_workers.json'
+    return js(path) if path.exists() else {}
+
+def binding_for(target):
+    # Short-lived, explicitly granted pods are scoped to this study, never added to the global pool.
+    for lease in temporary_workers().values():
+        if lease['target']==target:
+            if not lease['since']<=time.time()<lease['until']:raise PermissionError('Outside temporary worker window')
+            return lease['binding']
+    return js(Path(os.environ['POLICY']))['container_bindings'][target]
+
 def authorize():
-    host=socket.gethostname();binding=js(Path(os.environ['POLICY']))['container_bindings'][host.removesuffix('-worker-0')]
+    host=socket.gethostname();target=host.removesuffix('-worker-0')
+    binding=binding_for(target)
     if host!=binding['pod'] or binding['uid'] not in Path('/proc/self/cgroup').read_text():raise PermissionError('Unbound worker')
     guard()
+    for lease in temporary_workers().values():
+        if lease['target']==target:
+            return lease
+    return None
 @contextmanager
 def claim(d):
     d.mkdir(parents=True,exist_ok=True)

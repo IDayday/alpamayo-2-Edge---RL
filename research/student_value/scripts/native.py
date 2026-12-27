@@ -129,6 +129,15 @@ def lane(port):
         finally:
             for p in procs:stop(p)
 if __name__=='__main__':
-    authorize()
+    lease=authorize()
+    if lease:
+        if stage not in lease['nodes'] or 'native' not in lease['modes']:
+            raise PermissionError('Stage outside worker grant')
+        def deadline(*_):
+            raise InterruptedError('End of worker lease')
+        signal.signal(signal.SIGALRM,deadline)
+        remaining=lease['until']-time.time()-90
+        if remaining<=0:raise InterruptedError('Worker draining')
+        signal.setitimer(signal.ITIMER_REAL,remaining)
     with claim(O/'blocks'/unit):
         lane(int(sys.argv[3]))

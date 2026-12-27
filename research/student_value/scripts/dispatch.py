@@ -3,6 +3,13 @@ from jobs import *
 import subprocess as sp, shlex, threading,queue,collections
 from concurrent.futures import ThreadPoolExecutor
 HOSTS=js(O/'hosts.json')
+TEMPORARY=temporary_workers()
+HOSTS.update({h:lease['target'] for h,lease in TEMPORARY.items()})
+def admitted(h,j):
+    if h not in TEMPORARY:return True
+    lease=TEMPORARY[h]
+    return (j['mode'] in lease['modes'] and j['node'] in lease['nodes']
+            and lease['since']<=time.time()<lease['until']-lease['drain_seconds'])
 ssh=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=25','-o','ServerAliveCountMax=3']
 signals=queue.Queue()
 listeners={}
@@ -22,7 +29,7 @@ def resources(h,active):
     cmd=shlex.join(['python3',str(CODE/'gpu_meter.py'),json.dumps(list(roots.values()))])
     try:
         sample=json.loads(sp.check_output([*ssh,h,cmd],text=True,timeout=38))
-        binding=js(Path(os.environ['POLICY']))['container_bindings'][HOSTS[h]]
+        binding=binding_for(HOSTS[h])
         if sample['host']!=binding['pod'] or binding['uid'] not in sample['cgroup']:raise PermissionError('stale identity')
     except (sp.SubprocessError,OSError,ValueError,KeyError) as exc:
         append(O/'resources.jsonl',dict(time=time.time(),worker=h,event='admission_error',error=type(exc).__name__))
@@ -95,6 +102,7 @@ def choose(j,cards):
     needs=j['reserve'];ram=j.get('ram',0)
     options=[]
     for a in cards:
+        if not admitted(a['worker'],j):continue
         if a['free']<needs[0] or a['available_host_MiB']<ram+3072:continue
         if j.get('avoid') and a['worker'] in j['avoid']:continue
         for b in cards if len(needs)==2 else [None]:
@@ -113,7 +121,8 @@ def schedule(inspect=False):
         held=js(O/'holds.json') if (O/'holds.json').exists() else {}
         queue0=[j for j in queue0 if j['tries']<held.get(j['unit'],2)]
         workers={a['worker'] for a in live}
-        pool=[h for h in HOSTS if (queue0 or (inspect and h in workers))
+        pool=[h for h in HOSTS if (any(admitted(h,j) for j in queue0) or (inspect and h in workers))
+              and (h not in TEMPORARY or time.time()<TEMPORARY[h]['until'])
               and policy.get('withdrawn_container_hosts',{}).get(HOSTS[h],{}).get('allowed',True)]
         batch=collections.defaultdict(list)
         with ThreadPoolExecutor(max_workers=max(len(HOSTS),1)) as executor:
@@ -145,7 +154,7 @@ def schedule(inspect=False):
                     owner=block/'placement.json'
                     placed=js(owner) if owner.exists() else None
                     if placed and any((O/'native'/t['job']/'result.json').exists() for t in j['tasks']):
-                        team=[a for a in cards if a['worker']==placed['worker'] and a['gpu']==placed['device'] and a['free']>=j['reserve'][0]]
+                        team=[a for a in cards if admitted(a['worker'],j) and a['worker']==placed['worker'] and a['gpu']==placed['device'] and a['free']>=j['reserve'][0]]
                         if not team:continue
                         h=team[0]['worker'];port=placed['lane']
                     else:
