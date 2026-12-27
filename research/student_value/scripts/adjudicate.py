@@ -129,7 +129,7 @@ def decision(s):
         evidence=['analysis/contrasts.json','analysis/paired_strata.csv','analysis/strata.csv','analysis/panel_rows.csv','native/episodes.csv'],
         technical='正式配对均来自完整原生记录。任务启动与故障恢复单列在资源台账。',**extra)
     write(root/'decision.json',data)
-    text=[f"# S{s}　{TITLES[s]}",'',hypothesis,'',primary,'',claim,'','## 原生终点与转移','',
+    text=[f"# S{s}　{TITLES[s]}",'','预登记假设为'+hypothesis,'','预设判据要求'+primary,'',claim,'','## 原生终点与转移','',
         '| 臂 | DS | 成功 | 严格 | 责任接触 | 修复 | 丢失 | 保持 | 未修复 |','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for m,r in means.items():
         text.append(f"| {m} | {r['score']:.3f} | "+' | '.join(f"{r[k]:.1f}" for k in ('success','strict','fault','repair','lost','held','unrepaired'))+' |')
@@ -142,5 +142,18 @@ def decision(s):
         text.append(f"| {k} | {z['orders'][ORDERS[0]]['ds']:+.3f} | {z['orders'][ORDERS[1]]['ds']:+.3f} | {r['ds']:+.3f} | {fmt(z['interval'])} | {fmt(z['delete_one'])} | {r['strict']:+.1f} | {r['fault']:+.1f} | {t['repair']:+.1f} | {t['lost']:+.1f} | {'通过' if z['lead'] else '未通过'} |")
     text+=['','51 和 52 分别是 1222251 与 1222252。区间按 43 条 drive 整组重采样 20,000 次，逐组删除不改变配对。L 的全部必要条件、0.5 和 1.5 敏感性、净成功和修复保持检验见[配对表](analysis/contrasts.json)。',
        '',*notes,'','## 证据边界与决策','',*limitations,'',next0,'','[逐项判定与成本](decision.json) · [分层贡献](analysis/paired_strata.csv) · [逐场记录](analysis/panel_rows.csv)']
+    if s==4:
+        recs=read(a/'paired_strata.csv')
+        select={'both_U':'父头共同失败','affected':'分配不同','unaffected':'分配相同或无示范',
+                'cross_both_fallback':'分配不同且均回退 N','cross_scored':'分配不同且均可评分'}
+        text+=['','## 交互项的构成','',
+            '[分配来源与回退](DESIGN_NOTES.md)列出两名学生的初始状态。AA 和 AB 在 A 上训练，BB 和 BA 在 B 上训练。先按每位学生自身的原始成功和失败划分修复与丢失。每条道路只作为一个抽样单位。','',
+            '| 组别 | 场数 | 组内 AA − AB | 组内 BB − BA | 组内交互 | 对全体交互的贡献 |','|---|---:|---:|---:|---:|---:|']
+        for key,title in select.items():
+            subset={r['contrast']:r for r in recs if r['stratum']==key and r['order']=='mean'}
+            if not subset:continue
+            v=subset['interaction']
+            text.append(f"| {title} | {v['n']} | {float(subset['AA_vs_AB']['score']):+.3f} | {float(subset['BB_vs_BA']['score']):+.3f} | {float(v['score']):+.3f} | {float(v['contribution']):+.3f} |")
+        text+=['','共同失败与其他分组存在交叠。分配不同与其余场景构成一次全体分解，最后两行进一步分解分配不同的场景。贡献按场内差值之和除以 280。所有分组都来自训练前的菜单和父头结果。不能由组内差异识别单条示范的因果效应。']
     (root/'REPORT.md').write_text('\n'.join(text)+'\n')
     return outcome,claim+' '+next0,root/'decision.json'

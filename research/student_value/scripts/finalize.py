@@ -88,6 +88,12 @@ def finish():
     lines=['# 成功示范的教学价值能否在训练前预测','',
         '## 研究结论','',
         '同一起点可以有多条让教师成功的路径。这里检验在相同学生、场景抽样、训练成本和保留池下，更换一组完整示范是否改变学生最终的自主驾驶表现。干预单位是训练分配，终点为独立重置的原生闭环。','']
+    if (OUT/'S2/analysis/contrasts.json').exists():
+        p=js(OUT/'S2/analysis/contrasts.json')
+        if p['BASE_AMOUNT']['lead'] and p['N_AMOUNT']['lead'] and s2['outcome']!='advance':
+            lines+=['**最清楚的结果是训练机会有价值。** 保留预定置换组的监督，FM 和最近示范两种分配均稳定领先把同一预算回填到其余场景的方案。进一步把最近示范换成 FM 首选，没有得到同样强度的证据。需要分开回答“要不要教这些场景”和“这些场景该教哪条示范”。','']
+    if s3.get('eligible_for_test') is False:
+        lines+=['**没有估计器取得正式应用资格。** 因此本轮没有进行价值引导的教师查询回放、应用训练或外域测试。没有结果支持以新算法全面取代简单规则。','']
     for i,d in enumerate([s1,s2,s3,s4,s5,s6],1):
         lines.extend([f"**[S{i}](S{i}/REPORT.md)　{d['outcome']}**　"+d['claim']+(' '+d['limitations'] if d['outcome'] in ('skip','unavailable') else ''),''])
     lines+=['## 从成功示范到可检验的选择','',
@@ -106,20 +112,30 @@ def finish():
         lines+=pathways(2,'BASE_random')+pathways(2,'BASE_vs_N')+pathways(2,'BASE_vs_AMOUNT')+pathways(2,'N_vs_AMOUNT')
         lines+=[s2['claim'],'','匹配随机限制在同场相近干预时刻、长度及初始距离的候选中。回填比较修复机会给这一组还是其他场景。MIX 每次在同场抽完整分支，用来检验多解监督。三种对照回答不同问题。','']
     if (OUT/'S3/analysis/means.json').exists():
-        lines+=['## 方法增量与外评资格','',s3['claim']]
+        lines+=['### S2 的事前预测与实测次序']
+        lines+=forecast(2)
+        lines+=['','## 方法增量与外评资格','',s3['claim']]
         lines+=pair_table(3,['BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','CENTER_vs_SIMPLE','CENTER_vs_BASE','CENTER_vs_REF','CENTER_vs_MIX','GUARD_vs_SIMPLE','GUARD_vs_BASE','GUARD_vs_N','GUARD_vs_MIX'])
         for k in ('BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','GUARD_vs_N'):lines+=pathways(3,k)
         lines+=[s3['next'],'','| 进入检查的分配 | 未通过的必要条件 |','|---|---|']
         for n,result in s3['application'].items():
             lines.append(f"| {n} | "+('、'.join(k for k,x in result['gates'].items() if not x) or '全部满足')+' |')
         lines+=['','CENTER 用同场回报波动减少道路难度混杂，PAD_P 在同样的梯度和几何上做全局中心化。GUARD 只约束预测的局部响应。稳定的分配与正向的配对效果需要独立判断。即使通过开发门，仍不能据此声称超过论文原方法或具备未见道路的迁移优势。']
+        lines+=['','### S3 的事前预测与实测次序']
         lines+=forecast(3)
         lines+=['','GUARD 沿用 CENTER 的原始评分，在已确定的场景上额外做保留几何筛选。上表按原分计，不能将两行当作独立的排序证据。低于 50% 分半门槛的方法仅作探索性记录。']
+    if (OUT/'S3/analysis/repeated_head_orders.csv').exists():
+        rows=read(OUT/'S3/analysis/repeated_head_orders.csv')
+        changed=sum(int(x['changed_success']) for x in rows);joined=sum(int(x['n']) for x in rows)
+        lines+=['',f"六个同权重端点在 S2 和 S3 两批形成 {joined:,} 个对应回合，其中 {changed} 个成功状态变化。仅把复用头换回旧批记录会改变 MIX 与 N 的排序。两个批次提供对评测波动的观察，不能作为新的训练顺序计数。详见[同权重比较](S3/analysis/repeated_head_orders.csv)和[替换敏感性](S3/analysis/substitution.csv)。"]
     lines+=['','## 学生特异性与学不会的可能机制','',
         'A 为 RC102，B 为历史 joint。两者用同一教学菜单和保留输入，各自重算父动作、去噪输入和反馈。历史 joint 见过该库，交叉只涉及同架构的两个能力阶段。','']
     if (OUT/'S4/crossover.csv').exists():
         r=read(OUT/'S4/crossover.csv');diff=[v for v in r if v['different']=='True']
         lines+=[f"冻结规则在两位学生间改变 {len(diff)} 场选择，覆盖 {len(set(v['drive'] for v in diff))} 条来源记录。交互项为两名学生各自方案相对对方方案之差的平均。"]
+    if (OUT/'S4/estimation/assignment_sources.csv').exists():
+        parts=collections.Counter(r['source'] for r in read(OUT/'S4/estimation/assignment_sources.csv') if r['different']=='True')
+        lines+=['',f"其中 {parts['both_fallback']} 场来自两端都缺少完整 FM 标签而分别回退到自己的最近示范，{parts['scored']} 场来自两个可打分菜单的置换差异。干预针对含回退的完整规则，不能把全部差异归因于 FM 排序。见[分配来源](S4/DESIGN_NOTES.md)。"]
     lines+=pair_table(4,['AA_vs_AB','BB_vs_BA','interaction','AA_vs_NA','BB_vs_NB'])
     lines+=[s4['claim'],'']
     if (OUT/'S5/factors/selection.json').exists():
@@ -140,7 +156,7 @@ def finish():
         '## 预算、复用与恢复','',
         f"共完成 {new} 个新训练头，{steps:,} 次提交更新。两个校准节点共 {cal} 回合，开发面板新增 {dev:,} 回合，外域 {external:,} 回合。逐设备合并并发时段后为 {time_cost:.2f} GPU 小时，包含启动和技术恢复。负载按派发与十分钟巡检的离散快照记录，无法据此证明连续利用率。",'',
         '复用原 A 示范和保留池、RC102 及历史 joint、冻结编码与 KV、原生控制器和评测接口。新学生各自初始化优化器。相同训练输入和顺序只训练一次。校准梯度故障从私有历史恢复，已评分回合不重试。','',
-        '[预算](budget.csv) · [任务用量](resources.csv) · [设备时数](device_time.json) · [技术恢复](S1/recovery.md) · [台账](ledger.json) · [接续入口](progress.md)','']
+        '[学生与预算](TRAINING.md) · [预算](budget.csv) · [任务用量](resources.csv) · [设备时数](device_time.json) · [技术恢复](S1/recovery.md) · [台账](ledger.json) · [接续入口](progress.md)','']
     for i in range(2,7):
         root=OUT/f'S{i}'
         paths=['frozen/design.json','frozen/aliases.csv','training/checkpoints.csv','native/episodes.csv','analysis/contrasts.json','analysis/paired_strata.csv','analysis/paired.json','decision.json']
