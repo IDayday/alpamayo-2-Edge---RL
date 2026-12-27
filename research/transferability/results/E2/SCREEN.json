@@ -1,0 +1,56 @@
+{
+  "all_non_N": 4407,
+  "same_ij": 1270,
+  "same_ijN": 384,
+  "teacher_length": 199,
+  "fit": 64,
+  "branches": 562,
+  "teachable": 46,
+  "prescreen_cases": 21,
+  "locked": "2026-12-27T16:43:50+00:00",
+  "reason": {
+    "ok": 47,
+    "windows": 11,
+    "identical": 6
+  },
+  "pairs": 19,
+  "drives": 15,
+  "D_planned": 76,
+  "exposure": {
+    "neither_in_RC102": 5,
+    "both_unknown": 14
+  },
+  "balance": {
+    "d_rel": {
+      "n": 19,
+      "mean": 0.08202577845503203,
+      "maximum": 0.18110321324599665
+    },
+    "ctrl_rel": {
+      "n": 19,
+      "mean": 0.05810382303135995,
+      "maximum": 0.18292311888215676
+    },
+    "frame_diff": {
+      "n": 19,
+      "mean": 2.789473684210526,
+      "maximum": 9.0
+    },
+    "decision_diff": {
+      "n": 19,
+      "mean": 0.8421052631578947,
+      "maximum": 2.0
+    },
+    "teacher_ds_gap": {
+      "n": 19,
+      "mean": 0.0,
+      "maximum": 0.0
+    },
+    "fm_gap": {
+      "n": 11,
+      "mean": 1.3884470935921522,
+      "maximum": 3.1955250186583726
+    }
+  },
+  "decision": true
+}
