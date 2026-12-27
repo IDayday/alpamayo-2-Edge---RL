@@ -1,0 +1,6 @@
+logical,physical,reason
+N,N,physical
+MIX,MIX,physical
+BASE,BASE,physical
+SIMPLE,BASE,same complete recipe and order
+GUARD,GUARD,physical

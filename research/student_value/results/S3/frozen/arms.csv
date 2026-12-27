@@ -1,0 +1,5 @@
+arm,parent,recipe,source
+N,A,N,S2/N
+MIX,A,MIX,S2/MIX
+BASE,A,BASE,S2/BASE
+GUARD,A,GUARD,train
