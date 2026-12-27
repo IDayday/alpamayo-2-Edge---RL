@@ -1149,10 +1149,16 @@
     "H3c_question": "主对照是否出现平均丢失增加、严格成功下降或责任接触增加的描述性代价",
     "risk_per_order": false,
     "actual_net_cost": false,
-    "safety_cost": true
+    "safety_cost": true,
+    "H3c_components": {
+      "official_repairs": "两个顺序均减少",
+      "strict_success": "均值下降",
+      "at_fault": "两个顺序均增加",
+      "loss_of_original_success": "没有增加"
+    }
   },
   "next": {
-    "priority": "定位原失败学习与旧能力保持之间的代价",
+    "priority": "定位原失败场景的修复与安全代价，同时区分旧能力保持的作用",
     "code": "cost",
     "risks": [
       "平均严格成功下降",

@@ -102,11 +102,13 @@
         "elapsed_gpu_hours_with_concurrency": 0.38386110411749946,
         "overlap_adjusted_device_hours": 0.38386110411749946
       }
-    }
+    },
+    "transport_retries_before_task_start": 4,
+    "formal_episode_retries": 0
   },
-  "next_priority": "定位原失败学习与旧能力保持之间的代价",
+  "next_priority": "定位原失败场景的修复与安全代价，同时区分旧能力保持的作用",
   "technical_blockers": [],
-  "recommendation": "retain N",
+  "recommendation": "retain N; C5 alone does not justify replacement",
   "tested": {
     "H-N": {
       "Local": "未决",
@@ -422,6 +424,66 @@
         },
         "description": "正向判据未获支持"
       }
+    }
+  },
+  "teaching_information": "未决",
+  "evidence_limits": [
+    "H-L 未测",
+    "CTRL 与 FM 未做同批训练干预",
+    "同库重复动作噪声",
+    "两个训练顺序",
+    "成组分配效应"
+  ],
+  "H3c_components": {
+    "official_repairs": "两个顺序均减少",
+    "strict_success": "均值下降",
+    "at_fault": "两个顺序均增加",
+    "loss_of_original_success": "没有增加"
+  },
+  "attribution": {
+    "B": {
+      "ds": -30.566333333333333,
+      "contribution": -0.6549928571428572,
+      "success": -2.0,
+      "strict": -2.0,
+      "fault": 2.5,
+      "success_X": 0.5,
+      "success_Y": 2.5,
+      "fault_X": 5.0,
+      "fault_Y": 2.5
+    },
+    "M-B": {
+      "ds": -4.11415,
+      "contribution": -0.5877357142857143,
+      "success": -1.5,
+      "strict": -1.5,
+      "fault": 3.5,
+      "success_X": 14.0,
+      "success_Y": 15.5,
+      "fault_X": 20.5,
+      "fault_Y": 17.0
+    },
+    "U-M": {
+      "ds": -3.7961538461538464,
+      "contribution": -0.17625000000000002,
+      "success": -0.5,
+      "strict": 0.5,
+      "fault": 1.0,
+      "success_X": 1.5,
+      "success_Y": 2.0,
+      "fault_X": 8.0,
+      "fault_Y": 7.0
+    },
+    "K": {
+      "ds": 0.571393665158371,
+      "contribution": 0.45099285714285714,
+      "success": 2.5,
+      "strict": 2.0,
+      "fault": 0.0,
+      "success_X": 212.0,
+      "success_Y": 209.5,
+      "fault_X": 3.5,
+      "fault_Y": 3.5
     }
   }
 }
