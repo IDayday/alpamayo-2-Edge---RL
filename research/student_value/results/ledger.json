@@ -95,5 +95,11 @@
     "reason": "information 偶数决策同向比例 50.0%，平均差 0.02084。未同时达到 2/3 及均差为正，不换机制。",
     "evidence": "research/student_value/results/S5/decision.json",
     "utc": "2026-12-27T10:59:13.641296+00:00"
+  },
+  "GUIDE": {
+    "outcome": "skip",
+    "reason": "无达到开发门槛的 W，禁止打开确认集",
+    "evidence": "research/student_value/results/decisions/GUIDE.json",
+    "utc": "2026-12-27T10:59:19.086527+00:00"
   }
 }
