@@ -1,0 +1,13 @@
+run,step,cursor,published,state_files,retention,time
+S3_1222251_GUARD,500,500,False,"['state_500_rank0.pt', 'state_500_rank1.pt']",latest committed full state; evaluation weights immutable,1798358490.03135
+S3_1222251_GUARD,1000,1000,False,"['state_1000_rank0.pt', 'state_1000_rank1.pt']",latest committed full state; evaluation weights immutable,1798358537.430195
+S3_1222251_GUARD,1500,1500,False,"['state_1500_rank0.pt', 'state_1500_rank1.pt']",latest committed full state; evaluation weights immutable,1798358584.8618836
+S3_1222251_GUARD,2000,2000,False,"['state_2000_rank0.pt', 'state_2000_rank1.pt']",latest committed full state; evaluation weights immutable,1798358632.3640084
+S3_1222251_GUARD,2500,2500,False,"['state_2500_rank0.pt', 'state_2500_rank1.pt']",latest committed full state; evaluation weights immutable,1798358680.224274
+S3_1222251_GUARD,3000,3000,True,"['state_3000_rank0.pt', 'state_3000_rank1.pt']",latest committed full state; evaluation weights immutable,1798358728.6509464
+S3_1222252_GUARD,500,500,False,"['state_500_rank0.pt', 'state_500_rank1.pt']",latest committed full state; evaluation weights immutable,1798358486.816468
+S3_1222252_GUARD,1000,1000,False,"['state_1000_rank0.pt', 'state_1000_rank1.pt']",latest committed full state; evaluation weights immutable,1798358534.3303368
+S3_1222252_GUARD,1500,1500,False,"['state_1500_rank0.pt', 'state_1500_rank1.pt']",latest committed full state; evaluation weights immutable,1798358582.2450926
+S3_1222252_GUARD,2000,2000,False,"['state_2000_rank0.pt', 'state_2000_rank1.pt']",latest committed full state; evaluation weights immutable,1798358629.5990183
+S3_1222252_GUARD,2500,2500,False,"['state_2500_rank0.pt', 'state_2500_rank1.pt']",latest committed full state; evaluation weights immutable,1798358677.6945617
+S3_1222252_GUARD,3000,3000,True,"['state_3000_rank0.pt', 'state_3000_rank1.pt']",latest committed full state; evaluation weights immutable,1798358726.5373616
