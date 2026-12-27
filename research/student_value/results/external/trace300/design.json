@@ -1,0 +1,27 @@
+{
+  "data": "SJC TRACE300",
+  "source": "IDayday/VLA-AD",
+  "branch": "data",
+  "folder": "sjc-trace300-20261227",
+  "role": "supplemental_development",
+  "seed": 241224,
+  "grouping": "original drive, including all edits and derived windows",
+  "selection": "sorted eligible drives, Python Random shuffle, take whole drives in order when an exact completion remains possible; sorted task IDs within each drive",
+  "excluded": "all drives in D or the frozen WorldEngine external roster",
+  "original_edits": 300,
+  "eligible_edits": 207,
+  "eligible_drives": 69,
+  "selected_edits": 150,
+  "selected_drives": 48,
+  "original_splits": {
+    "train": 103,
+    "val": 47
+  },
+  "selected_sjc_training_edits": 89,
+  "selected_edits_with_sjc_source_history": 148,
+  "selection_inputs": "source identifiers alone, history flags for reporting only",
+  "registered_after": "S3",
+  "replaces_split": false,
+  "fresh_confirmation": false,
+  "evaluations": 0
+}

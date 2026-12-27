@@ -11,10 +11,10 @@ def pair_table(stage,keys):
     contrasts=js(folder/'contrasts.json')
     records=[]
     for key in keys:
-        if key not in contrasts:continue
+        if key not in contrasts or not contrasts[key]['distinct']:continue
         r=contrasts[key];mu=r['mean'];tx=r['transition']['mean']
         name=key.replace('_vs_',' − ').replace('BASE_random','BASE − 随机均值')
-        label='同一分配' if not r['distinct'] else 'L' if r['lead'] else 'D' if r['direction'] else '未过'
+        label='L' if r['lead'] else 'D' if r['direction'] else '未过'
         records.append(f"| {name} | {numbers([o['ds'] for o in r['orders'].values()])} | {mu['ds']:+.3f} | {numbers(r['interval'])} | {numbers(r['delete_one'])} | {mu['success']:+.2f} | {mu['strict']:+.2f} | {mu['fault']:+.2f} | {tx['repair']:+.2f} | {tx['lost']:+.2f} | {label} |")
     return ['', '| 同批配对 | 各顺序 ΔDS | 平均 | 来源组区间 | 删除范围 | Δ成功 | Δ严格 | Δ责任 | Δ修复 | Δ丢失 | 门槛 |',
         '|---|---|---:|---|---|---:|---:|---:|---:|---:|---|',*records,''] if records else []
@@ -105,17 +105,28 @@ def finish():
         lines.append(f"| {m} | {v['scorable']} | {st} | {v['replaced']} | {v['drives']} | {'通过' if v['base_eligible'] else '未过'} |")
     lines+=['','[校准回合](S1/calibration/episodes.csv) · [逐分支分数](S1/estimation/scores.csv) · [选取重合](S1/estimation/overlap.csv) · [估计成本](S1/estimation/cost.csv)','',
         'PAD 使用记录车辆的独立参考与 NavSafe 回报，属于任务适配。CUPID 理论似然不可得，速度场平方范数属于代理。FM 做场内选择，区别于原工作的异常项过滤。行为投影是对真实可训练参数梯度的近似。分数只表示方向和排序，无法给单条示范标注有校准误差界的 DS 增益。','',
+        'PAD 与 CUPID_P 均未进入独立训练臂，当前研究无法判定它们的原始算法与 FM 谁更有效。各方法的覆盖范围及分半方式也不同。FM 在同一候选菜单上划分噪声，PAD 和 CUPID_P 划分的是校准道路与参考梯度。详见[原始方法与本轮适配的差别](S1/ADAPTATION.md)。','',
         '## 整组替换是否值得','',
+        'BASE 与 SIMPLE 在本轮指向同一份 FM 分配。N 为每场最近示范，MIX 在每次修复槽内均匀抽取同场分支，AMOUNT 将置换组的修复机会回填到其他场景。一次物理训练使用两个同步进程完成 3,000 次全局更新。每个顺序和分配组合共享同一评测批次内的场景。别名重复的比较不再单列。','',
         '差值均为左臂减右臂。L 要求两个顺序分别为正、均值至少 1.0、按来源组重采样 20,000 次的 95% 区间下界和逐组删除后的最小值均为正，同时严格成功不减、责任接触不增。D 保留两顺序方向和安全条件。区间衡量道路构成的敏感性，不能涵盖训练随机性。']
+    diag=OUT/'S1/stability_detail/summary.json'
+    if diag.exists():
+        result=js(diag)
+        idx=lines.index('## 整组替换是否值得')
+        for method in ('PAD','CUPID_P'):
+            z=result[method]
+            lines[idx:idx]=[f"**{method} 的补充描述**　分半反馈方向的余弦中位数为 {z['feedback_cos']['median']:.3f}，经各自二阶矩调整后为 {z['adjusted_cos']['median']:.3f}。同场候选两两次序的平均一致率为 {z['mean_within_menu_agreement']:.1%}。",'']
+            idx+=2
+        lines[idx:idx]=['以上补充分析只读冻结分数和投影，不能区分参考几何、回报定义与校准样本的各自作用，也不进入研究判据。','']
     if (OUT/'S2/analysis/means.json').exists():
-        lines+=pair_table(2,['BASE_random','BASE_vs_RAND1','BASE_vs_RAND2','BASE_vs_N','BASE_vs_AMOUNT','N_vs_AMOUNT','BASE_vs_MIX','BASE_vs_SIMPLE','BASE_vs_REF'])
+        lines+=pair_table(2,['BASE_random','BASE_vs_RAND1','BASE_vs_RAND2','BASE_vs_N','BASE_vs_AMOUNT','N_vs_AMOUNT','BASE_vs_MIX','BASE_vs_REF'])
         lines+=pathways(2,'BASE_random')+pathways(2,'BASE_vs_N')+pathways(2,'BASE_vs_AMOUNT')+pathways(2,'N_vs_AMOUNT')
         lines+=[s2['claim'],'','匹配随机限制在同场相近干预时刻、长度及初始距离的候选中。回填比较修复机会给这一组还是其他场景。MIX 每次在同场抽完整分支，用来检验多解监督。三种对照回答不同问题。','']
     if (OUT/'S3/analysis/means.json').exists():
         lines+=['### S2 的事前预测与实测次序']
         lines+=forecast(2)
         lines+=['','## 方法增量与外评资格','',s3['claim']]
-        lines+=pair_table(3,['BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','CENTER_vs_SIMPLE','CENTER_vs_BASE','CENTER_vs_REF','CENTER_vs_MIX','GUARD_vs_SIMPLE','GUARD_vs_BASE','GUARD_vs_N','GUARD_vs_MIX'])
+        lines+=pair_table(3,['BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','CENTER_vs_SIMPLE','CENTER_vs_BASE','CENTER_vs_REF','CENTER_vs_MIX','GUARD_vs_BASE','GUARD_vs_N','GUARD_vs_MIX'])
         for k in ('BASE_vs_N','BASE_vs_MIX','CENTER_vs_PAD_P','CENTER_vs_N','GUARD_vs_CENTER','GUARD_vs_N'):lines+=pathways(3,k)
         lines+=[s3['next'],'','| 进入检查的分配 | 未通过的必要条件 |','|---|---|']
         for n,result in s3['application'].items():
@@ -157,6 +168,11 @@ def finish():
         f"共完成 {new} 个新训练头，{steps:,} 次提交更新。两个校准节点共 {cal} 回合，开发面板新增 {dev:,} 回合，外域 {external:,} 回合。逐设备合并并发时段后为 {time_cost:.2f} GPU 小时，包含启动和技术恢复。负载按派发与十分钟巡检的离散快照记录，无法据此证明连续利用率。",'',
         '复用原 A 示范和保留池、RC102 及历史 joint、冻结编码与 KV、原生控制器和评测接口。新学生各自初始化优化器。相同训练输入和顺序只训练一次。校准梯度故障从私有历史恢复，已评分回合不重试。','',
         '[学生与预算](TRAINING.md) · [预算](budget.csv) · [任务用量](resources.csv) · [设备时数](device_time.json) · [技术恢复](S1/recovery.md) · [台账](ledger.json) · [接续入口](progress.md)','']
+    supplement=OUT/'external/trace300/design.json'
+    if supplement.exists():
+        b=js(supplement)
+        pos=lines.index('## 论文可以支持的主张与后续问题')
+        lines[pos:pos]=[f"S3 判定后收到的 [TRACE300 研发面板](external/trace300/README.md)已按来源排除 D 和原外评道路，选出 {b['selected_drives']} 条记录的 {b['selected_edits']} 场。其中 {b['selected_sjc_training_edits']} 场曾用于 SJC55/110 训练。本研究没有在该面板上运行模型或读取终点。它没有替换 S1 冻结的历史 WorldEngine 104 场。",'']
     for i in range(2,7):
         root=OUT/f'S{i}'
         paths=['frozen/design.json','frozen/aliases.csv','training/checkpoints.csv','native/episodes.csv','analysis/contrasts.json','analysis/paired_strata.csv','analysis/paired.json','decision.json']

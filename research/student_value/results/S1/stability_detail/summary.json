@@ -1,0 +1,82 @@
+{
+  "PAD": {
+    "menus": 41,
+    "scenarios_with_non_ties": 41,
+    "observed_first": 8,
+    "expected_first_uniform": 5.565295993269927,
+    "mean_within_menu_agreement": 0.5599899365262422,
+    "tied_candidate_pairs": 0,
+    "feedback_cos": {
+      "min": -0.2719771305025317,
+      "median": 0.5670978417803267,
+      "max": 0.8111271163227756
+    },
+    "adjusted_cos": {
+      "min": -0.024865056382327756,
+      "median": -0.000820909513322088,
+      "max": 0.028101942653034753
+    }
+  },
+  "CUPID_P": {
+    "menus": 17,
+    "scenarios_with_non_ties": 17,
+    "observed_first": 5,
+    "expected_first_uniform": 2.9228346099520808,
+    "mean_within_menu_agreement": 0.5804815427143855,
+    "tied_candidate_pairs": 0,
+    "feedback_cos": {
+      "min": 0.9328763156318907,
+      "median": 0.9620020719630448,
+      "max": 0.9780511763595479
+    },
+    "adjusted_cos": {
+      "min": 0.06969612301360584,
+      "median": 0.10746360537348214,
+      "max": 0.1466164324760801
+    }
+  },
+  "PAD_P": {
+    "menus": 41,
+    "scenarios_with_non_ties": 41,
+    "observed_first": 9,
+    "expected_first_uniform": 5.565295993269927,
+    "mean_within_menu_agreement": 0.5470924674322492,
+    "tied_candidate_pairs": 0,
+    "feedback_cos": {
+      "min": -0.4490571894896798,
+      "median": -0.41864850161972456,
+      "max": -0.02606710656247017
+    },
+    "adjusted_cos": {
+      "min": -0.01828575749692482,
+      "median": 0.06807608290939154,
+      "max": 0.08393512633776308
+    }
+  },
+  "CENTER": {
+    "menus": 41,
+    "scenarios_with_non_ties": 41,
+    "observed_first": 8,
+    "expected_first_uniform": 5.565295993269927,
+    "mean_within_menu_agreement": 0.44318841076880533,
+    "tied_candidate_pairs": 0,
+    "feedback_cos": {
+      "min": 0.055515053787618056,
+      "median": 0.1609215162122355,
+      "max": 0.2944325766831174
+    },
+    "adjusted_cos": {
+      "min": -0.023795526757780735,
+      "median": 0.018345523293056925,
+      "max": 0.09959646045785318
+    }
+  },
+  "FM": {
+    "menus": 21,
+    "scenarios_with_non_ties": 21,
+    "observed_first": 20,
+    "expected_first_uniform": 3.3683233317565917,
+    "mean_within_menu_agreement": 0.9845901737563824,
+    "tied_candidate_pairs": 2
+  }
+}
