@@ -89,5 +89,11 @@
     "reason": "已冻结两名学生及同一菜单的完整双向交叉。",
     "evidence": "research/student_value/results/S4/frozen/design.json",
     "utc": "2026-12-27T10:59:04.833791+00:00"
+  },
+  "L5": {
+    "outcome": "unavailable",
+    "reason": "information 偶数决策同向比例 50.0%，平均差 0.02084。未同时达到 2/3 及均差为正，不换机制。",
+    "evidence": "research/student_value/results/S5/decision.json",
+    "utc": "2026-12-27T10:59:13.641296+00:00"
   }
 }
