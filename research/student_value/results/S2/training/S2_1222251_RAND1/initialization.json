@@ -1,0 +1,1 @@
+{"run": "S2_1222251_RAND1", "parent": "A", "seed": 1222251, "optimizer": "fresh fused AdamW", "resume_step": 0, "mode_training": false, "source": "original full A learn.order and learn.train recipe", "time": 1798341872.0907612}

@@ -1,0 +1,1 @@
+{"run": "S2_1222252_N", "parent": "A", "seed": 1222252, "cache_device": "cpu", "optimizer": "fresh fused AdamW", "resume_step": 0, "mode_training": false, "source": "original full A learn.order and learn.train recipe", "time": 1798342169.0158205}
