@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-27T17:44:36+00:00",
-  "latest": "F2_V",
+  "as_of": "2026-12-27T17:45:14+00:00",
+  "latest": "ROUTE",
   "nodes": {
     "BOOT": {
       "utc": "2026-12-27T17:36:59+00:00",
@@ -26,6 +26,11 @@
       "utc": "2026-12-27T17:44:36+00:00",
       "report": "F2/REPORT.md",
       "decision": "H2 支持"
+    },
+    "ROUTE": {
+      "utc": "2026-12-27T17:45:14+00:00",
+      "report": "ROUTE.md",
+      "decision": "H、N"
     }
   },
   "used": {
@@ -39,7 +44,7 @@
     "technical_retries": 4
   },
   "next_permitted": [
-    "ROUTE"
+    "READY"
   ],
-  "first_unmet": null
+  "first_unmet": "P 的覆盖不足（0 场、0 来源，要求至少 6 场、4 来源）"
 }

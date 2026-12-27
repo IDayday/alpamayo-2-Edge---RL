@@ -1,0 +1,67 @@
+{
+  "route": "application",
+  "arms": [
+    "H",
+    "N"
+  ],
+  "reason": "实际换样留出通过，匹配高低组不够",
+  "first_unmet": "P 的覆盖不足（0 场、0 来源，要求至少 6 场、4 来源）",
+  "T": {
+    "cases": 6,
+    "drives": 6,
+    "coverage": true,
+    "n": 6,
+    "positive": 6,
+    "reverse": 0,
+    "ties": 0,
+    "required": 4,
+    "mean": 0.15920904012422923,
+    "count_ok": true,
+    "mean_ok": true,
+    "passed": true
+  },
+  "P": {
+    "cases": 0,
+    "drives": 0,
+    "coverage": false,
+    "passed": false,
+    "measured": false
+  },
+  "F1": {
+    "n": 19,
+    "positive": 16,
+    "reverse": 3,
+    "ties": 0,
+    "required": 13,
+    "mean": 0.08697167643521936,
+    "count_ok": true,
+    "mean_ok": true,
+    "passed": true
+  },
+  "R": {
+    "cases": 11,
+    "drives": 10,
+    "coverage": true,
+    "n": 11,
+    "positive": 11,
+    "reverse": 0,
+    "ties": 0,
+    "required": 8,
+    "mean": 0.152427046023309,
+    "count_ok": true,
+    "mean_ok": true,
+    "passed": true
+  },
+  "windows": 99,
+  "planned_orders": [
+    "1222251",
+    "1222252"
+  ],
+  "max_new_heads": 2,
+  "max_updates": 6000,
+  "endpoints": 4,
+  "episodes": 1120,
+  "comparisons": [
+    "H-N"
+  ]
+}
