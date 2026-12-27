@@ -50,14 +50,14 @@ def train(run):
         part=js(d/f'partition{rank}.json');pad=js(d/'prepared.json')['ranks'][rank]['padding']
         h=expert();h.load_state_dict(state(j["parent"]));m=learn.Master(h,5)
         # Preserve original A evaluation mode (Master changes trainable parameters only).
-        place='cpu' if cfg['host_bank'] else 'cuda'
+        place='cpu' if cfg['host_bank'] or 'host' in sys.argv[2:] else 'cuda'
         data=bank(part['rows'],pad,place)
         indices=torch.tensor(part['batches'],device=place,dtype=torch.long)
         start=0
         if (d/'committed.json').exists():
             start=int(js(d/'committed.json')['step']);restore(torch.load(d/f'state_{start}_rank{rank}.pt',map_location='cpu',weights_only=False),h,m)
         if rank==0:
-            write(d/'initialization.json',dict(run=run,parent=j['parent'],seed=cfg['seed'],optimizer='fresh fused AdamW' if start==0 else 'full committed AdamW/master/published/RNG restoration',resume_step=start,mode_training=h.training,source='original full A learn.order and learn.train recipe',time=time.time()))
+            write(d/'initialization.json',dict(run=run,parent=j['parent'],seed=cfg['seed'],cache_device=place,optimizer='fresh fused AdamW' if start==0 else 'full committed AdamW/master/published/RNG restoration',resume_step=start,mode_training=h.training,source='original full A learn.order and learn.train recipe',time=time.time()))
             mark(d,dict(j,stage='Training'),'train','running',start,2)
         dist.barrier();started=time.time()
         with (d/(f'steps_rank{rank}_'+str(time.time_ns())+'.jsonl')).open('a',buffering=1) as log:

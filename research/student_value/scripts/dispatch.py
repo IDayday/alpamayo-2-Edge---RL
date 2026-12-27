@@ -120,7 +120,19 @@ def schedule(inspect=False):
             cards=[x for group in executor.map(lambda h:resources(h,live),pool) for x in group]
             count=len(history())
             for j in queue0:
+                if j['mode']=='features':
+                    # A full measured peak just above 10 GiB. Allow another 5 GiB
+                    # for B's second native trajectory and projection scratch.
+                    j=dict(j,reserve=[15500])
                 team=choose(j,cards)
+                if not team and j['mode']=='train' and j['reserve'][0]>16000:
+                    # Only storage placement changes. Use the same CPU-backed
+                    # bank as MIX if the full KV bank would block a free pair.
+                    info=js(O/'training'/j['args'][0]/'prepared.json')
+                    host=sum(x['kv_mib'] for x in info['ranks'])+30000
+                    alternate=dict(j,reserve=[14000,14000],ram=host,args=[j['args'][0],'host'])
+                    team=choose(alternate,cards)
+                    if team:j=alternate
                 if not team:continue
                 if j['mode']=='train':
                     if (O/'pending_push').exists():raise RuntimeError('missing frozen upload')

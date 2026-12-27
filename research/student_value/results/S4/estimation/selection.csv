@@ -1,0 +1,461 @@
+case,drive,method,N,top,candidate,half1,half2,reason
+c003,d17,N,0,0,0,0,0,N
+c003,d17,SHORT,0,3,0,3,3,policy constraints
+c003,d17,CTRL,0,0,0,0,0,full menu optimum N
+c003,d17,FM,0,,0,,,not identifiable
+c003,d17,PAD,0,9,0,9,9,policy constraints
+c003,d17,CUPID,0,,0,,,not identifiable
+c003,d17,PAD_P,0,9,0,9,9,policy constraints
+c003,d17,CUPID_P,0,,0,,,not identifiable
+c003,d17,CENTER,0,6,0,11,3,policy constraints
+c003,d17,GUARD,0,0,0,0,0,full menu optimum N
+c004,d32,N,6,6,6,6,6,N
+c004,d32,SHORT,6,1,6,1,1,policy constraints
+c004,d32,CTRL,6,6,6,6,6,full menu optimum N
+c004,d32,FM,6,19,19,19,19,replaced
+c004,d32,PAD,6,19,6,19,19,policy constraints
+c004,d32,CUPID,6,,6,,,not identifiable
+c004,d32,PAD_P,6,15,6,19,15,policy constraints
+c004,d32,CUPID_P,6,2,2,19,0,replaced
+c004,d32,CENTER,6,9,6,19,9,policy constraints
+c004,d32,GUARD,6,6,6,6,6,full menu optimum N
+c012,d36,N,3,3,3,3,3,N
+c012,d36,SHORT,3,2,2,2,2,replaced
+c012,d36,CTRL,3,3,3,3,3,full menu optimum N
+c012,d36,FM,3,3,3,3,3,full menu optimum N
+c012,d36,PAD,3,0,0,0,0,replaced
+c012,d36,CUPID,3,,3,,,not identifiable
+c012,d36,PAD_P,3,2,3,2,2,policy constraints
+c012,d36,CUPID_P,3,1,1,0,0,replaced
+c012,d36,CENTER,3,2,3,1,1,policy constraints
+c012,d36,GUARD,3,3,3,3,3,full menu optimum N
+c017,d29,N,5,5,5,5,5,N
+c017,d29,SHORT,5,6,5,6,6,policy constraints
+c017,d29,CTRL,5,5,5,5,5,full menu optimum N
+c017,d29,FM,5,,5,,,not identifiable
+c017,d29,PAD,5,6,5,0,2,policy constraints
+c017,d29,CUPID,5,,5,,,not identifiable
+c017,d29,PAD_P,5,11,5,0,12,policy constraints
+c017,d29,CUPID_P,5,,5,,,not identifiable
+c017,d29,CENTER,5,3,5,3,2,policy constraints
+c017,d29,GUARD,5,5,5,5,5,full menu optimum N
+c020,d33,N,15,15,15,15,15,N
+c020,d33,SHORT,15,15,15,15,15,full menu optimum N
+c020,d33,CTRL,15,15,15,15,15,full menu optimum N
+c020,d33,FM,15,1,1,1,1,replaced
+c020,d33,PAD,15,9,9,4,9,replaced
+c020,d33,CUPID,15,,15,,,not identifiable
+c020,d33,PAD_P,15,9,9,16,9,replaced
+c020,d33,CUPID_P,15,15,15,7,15,full menu optimum N
+c020,d33,CENTER,15,10,15,17,9,policy constraints
+c020,d33,GUARD,15,15,15,15,15,full menu optimum N
+c024,d16,N,7,7,7,7,7,N
+c024,d16,SHORT,7,8,8,8,8,replaced
+c024,d16,CTRL,7,7,7,7,7,full menu optimum N
+c024,d16,FM,7,,7,,,not identifiable
+c024,d16,PAD,7,14,7,14,10,policy constraints
+c024,d16,CUPID,7,,7,,,not identifiable
+c024,d16,PAD_P,7,14,7,11,4,policy constraints
+c024,d16,CUPID_P,7,,7,,,not identifiable
+c024,d16,CENTER,7,17,17,17,25,replaced
+c024,d16,GUARD,7,7,7,7,7,offset guard
+c026,d08,N,1,1,1,1,1,N
+c026,d08,SHORT,1,1,1,1,1,full menu optimum N
+c026,d08,CTRL,1,1,1,1,1,full menu optimum N
+c026,d08,FM,1,1,1,1,1,full menu optimum N
+c026,d08,PAD,1,2,2,2,1,replaced
+c026,d08,CUPID,1,,1,,,not identifiable
+c026,d08,PAD_P,1,2,2,2,1,replaced
+c026,d08,CUPID_P,1,2,2,1,2,replaced
+c026,d08,CENTER,1,2,2,2,2,replaced
+c026,d08,GUARD,1,1,1,1,1,offset guard
+c031,d21,N,15,15,15,15,15,N
+c031,d21,SHORT,15,0,15,0,0,policy constraints
+c031,d21,CTRL,15,15,15,15,15,full menu optimum N
+c031,d21,FM,15,,15,,,not identifiable
+c031,d21,PAD,15,13,15,13,21,policy constraints
+c031,d21,CUPID,15,,15,,,not identifiable
+c031,d21,PAD_P,15,9,15,13,4,policy constraints
+c031,d21,CUPID_P,15,,15,,,not identifiable
+c031,d21,CENTER,15,5,15,18,2,policy constraints
+c031,d21,GUARD,15,17,15,15,20,policy constraints
+c038,d35,N,1,1,1,1,1,N
+c038,d35,SHORT,1,1,1,1,1,full menu optimum N
+c038,d35,CTRL,1,1,1,1,1,full menu optimum N
+c038,d35,FM,1,2,2,2,2,replaced
+c038,d35,PAD,1,0,1,3,4,policy constraints
+c038,d35,CUPID,1,,1,,,not identifiable
+c038,d35,PAD_P,1,1,1,1,6,full menu optimum N
+c038,d35,CUPID_P,1,,1,,,not identifiable
+c038,d35,CENTER,1,6,1,5,6,policy constraints
+c038,d35,GUARD,1,1,1,1,1,full menu optimum N
+c051,d27,N,6,6,6,6,6,N
+c051,d27,SHORT,6,1,1,1,1,replaced
+c051,d27,CTRL,6,6,6,6,6,full menu optimum N
+c051,d27,FM,6,,6,,,not identifiable
+c051,d27,PAD,6,7,6,10,11,policy constraints
+c051,d27,CUPID,6,,6,,,not identifiable
+c051,d27,PAD_P,6,11,6,9,8,policy constraints
+c051,d27,CUPID_P,6,,6,,,not identifiable
+c051,d27,CENTER,6,14,6,5,11,policy constraints
+c051,d27,GUARD,6,6,6,6,6,full menu optimum N
+c065,d17,N,14,14,14,14,14,N
+c065,d17,SHORT,14,20,14,20,20,policy constraints
+c065,d17,CTRL,14,14,14,14,14,full menu optimum N
+c065,d17,FM,14,,14,,,not identifiable
+c065,d17,PAD,14,9,9,23,10,replaced
+c065,d17,CUPID,14,,14,,,not identifiable
+c065,d17,PAD_P,14,16,14,16,9,policy constraints
+c065,d17,CUPID_P,14,,14,,,not identifiable
+c065,d17,CENTER,14,16,16,16,16,replaced
+c065,d17,GUARD,14,15,15,14,14,replaced
+c066,d32,N,5,5,5,5,5,N
+c066,d32,SHORT,5,1,5,1,1,policy constraints
+c066,d32,CTRL,5,5,5,5,5,full menu optimum N
+c066,d32,FM,5,0,0,0,0,replaced
+c066,d32,PAD,5,16,5,2,16,policy constraints
+c066,d32,CUPID,5,,5,,,not identifiable
+c066,d32,PAD_P,5,6,6,1,6,replaced
+c066,d32,CUPID_P,5,6,6,8,8,replaced
+c066,d32,CENTER,5,6,6,15,6,replaced
+c066,d32,GUARD,5,5,5,5,5,offset guard
+c080,d43,N,4,4,4,4,4,N
+c080,d43,SHORT,4,0,4,0,0,policy constraints
+c080,d43,CTRL,4,4,4,4,4,full menu optimum N
+c080,d43,FM,4,,4,,,not identifiable
+c080,d43,PAD,4,6,6,6,0,replaced
+c080,d43,CUPID,4,,4,,,not identifiable
+c080,d43,PAD_P,4,2,2,2,2,replaced
+c080,d43,CUPID_P,4,,4,,,not identifiable
+c080,d43,CENTER,4,9,4,5,7,policy constraints
+c080,d43,GUARD,4,4,4,4,4,full menu optimum N
+c091,d42,N,1,1,1,1,1,N
+c091,d42,SHORT,1,11,1,11,11,policy constraints
+c091,d42,CTRL,1,1,1,1,1,full menu optimum N
+c091,d42,FM,1,,1,,,not identifiable
+c091,d42,PAD,1,13,1,13,13,policy constraints
+c091,d42,CUPID,1,,1,,,not identifiable
+c091,d42,PAD_P,1,13,1,13,13,policy constraints
+c091,d42,CUPID_P,1,,1,,,not identifiable
+c091,d42,CENTER,1,9,9,7,10,replaced
+c091,d42,GUARD,1,1,1,1,1,offset guard
+c107,d42,N,2,2,2,2,2,N
+c107,d42,SHORT,2,0,0,0,0,replaced
+c107,d42,CTRL,2,2,2,2,2,full menu optimum N
+c107,d42,FM,2,,2,,,not identifiable
+c107,d42,PAD,2,1,2,1,1,policy constraints
+c107,d42,CUPID,2,,2,,,not identifiable
+c107,d42,PAD_P,2,0,0,0,2,replaced
+c107,d42,CUPID_P,2,,2,,,not identifiable
+c107,d42,CENTER,2,0,0,0,1,replaced
+c107,d42,GUARD,2,2,2,2,2,offset guard
+c115,d43,N,11,11,11,11,11,N
+c115,d43,SHORT,11,11,11,11,11,full menu optimum N
+c115,d43,CTRL,11,11,11,11,11,full menu optimum N
+c115,d43,FM,11,,11,,,not identifiable
+c115,d43,PAD,11,15,15,15,6,replaced
+c115,d43,CUPID,11,,11,,,not identifiable
+c115,d43,PAD_P,11,15,15,15,8,replaced
+c115,d43,CUPID_P,11,,11,,,not identifiable
+c115,d43,CENTER,11,15,15,8,14,replaced
+c115,d43,GUARD,11,12,12,9,12,replaced
+c116,d04,N,1,1,1,1,1,N
+c116,d04,SHORT,1,0,0,0,0,replaced
+c116,d04,CTRL,1,0,0,0,0,replaced
+c116,d04,FM,1,0,0,0,0,replaced
+c116,d04,PAD,1,2,1,2,1,policy constraints
+c116,d04,CUPID,1,,1,,,not identifiable
+c116,d04,PAD_P,1,2,1,2,0,policy constraints
+c116,d04,CUPID_P,1,0,0,0,0,replaced
+c116,d04,CENTER,1,0,0,0,1,replaced
+c116,d04,GUARD,1,1,1,0,1,offset guard
+c117,d35,N,2,2,2,2,2,N
+c117,d35,SHORT,2,0,0,0,0,replaced
+c117,d35,CTRL,2,2,2,2,2,full menu optimum N
+c117,d35,FM,2,2,2,2,2,full menu optimum N
+c117,d35,PAD,2,4,2,4,4,policy constraints
+c117,d35,CUPID,2,,2,,,not identifiable
+c117,d35,PAD_P,2,0,2,0,3,policy constraints
+c117,d35,CUPID_P,2,0,2,0,6,policy constraints
+c117,d35,CENTER,2,0,2,2,6,policy constraints
+c117,d35,GUARD,2,2,2,2,2,full menu optimum N
+c119,d35,N,3,3,3,3,3,N
+c119,d35,SHORT,3,3,3,3,3,full menu optimum N
+c119,d35,CTRL,3,3,3,3,3,full menu optimum N
+c119,d35,FM,3,3,3,3,3,full menu optimum N
+c119,d35,PAD,3,6,3,12,2,policy constraints
+c119,d35,CUPID,3,,3,,,not identifiable
+c119,d35,PAD_P,3,0,3,6,0,policy constraints
+c119,d35,CUPID_P,3,10,10,10,9,replaced
+c119,d35,CENTER,3,1,3,2,1,policy constraints
+c119,d35,GUARD,3,4,3,3,4,policy constraints
+c133,d28,N,2,2,2,2,2,N
+c133,d28,SHORT,2,4,4,4,4,replaced
+c133,d28,CTRL,2,2,2,2,2,full menu optimum N
+c133,d28,FM,2,5,5,5,5,replaced
+c133,d28,PAD,2,11,2,11,10,policy constraints
+c133,d28,CUPID,2,,2,,,not identifiable
+c133,d28,PAD_P,2,4,2,4,0,policy constraints
+c133,d28,CUPID_P,2,9,9,6,9,replaced
+c133,d28,CENTER,2,6,6,4,10,replaced
+c133,d28,GUARD,2,2,2,2,2,offset guard
+c134,d08,N,6,6,6,6,6,N
+c134,d08,SHORT,6,6,6,6,6,full menu optimum N
+c134,d08,CTRL,6,6,6,6,6,full menu optimum N
+c134,d08,FM,6,,6,,,not identifiable
+c134,d08,PAD,6,6,6,6,0,full menu optimum N
+c134,d08,CUPID,6,,6,,,not identifiable
+c134,d08,PAD_P,6,6,6,6,0,full menu optimum N
+c134,d08,CUPID_P,6,,6,,,not identifiable
+c134,d08,CENTER,6,2,2,12,9,replaced
+c134,d08,GUARD,6,6,6,6,6,offset guard
+c140,d31,N,0,0,0,0,0,N
+c140,d31,SHORT,0,0,0,0,0,full menu optimum N
+c140,d31,CTRL,0,0,0,0,0,full menu optimum N
+c140,d31,FM,0,4,4,4,4,replaced
+c140,d31,PAD,0,3,0,1,3,policy constraints
+c140,d31,CUPID,0,,0,,,not identifiable
+c140,d31,PAD_P,0,7,7,1,6,replaced
+c140,d31,CUPID_P,0,,0,,,not identifiable
+c140,d31,CENTER,0,7,0,7,7,policy constraints
+c140,d31,GUARD,0,0,0,0,0,full menu optimum N
+c149,d35,N,2,2,2,2,2,N
+c149,d35,SHORT,2,2,2,2,2,full menu optimum N
+c149,d35,CTRL,2,2,2,2,2,full menu optimum N
+c149,d35,FM,2,4,4,4,4,replaced
+c149,d35,PAD,2,8,8,18,9,replaced
+c149,d35,CUPID,2,,2,,,not identifiable
+c149,d35,PAD_P,2,22,22,15,20,replaced
+c149,d35,CUPID_P,2,18,18,17,18,replaced
+c149,d35,CENTER,2,9,9,9,8,replaced
+c149,d35,GUARD,2,7,7,3,3,replaced
+c152,d18,N,6,6,6,6,6,N
+c152,d18,SHORT,6,6,6,6,6,full menu optimum N
+c152,d18,CTRL,6,6,6,6,6,full menu optimum N
+c152,d18,FM,6,,6,,,not identifiable
+c152,d18,PAD,6,12,6,14,12,policy constraints
+c152,d18,CUPID,6,,6,,,not identifiable
+c152,d18,PAD_P,6,27,27,18,27,replaced
+c152,d18,CUPID_P,6,,6,,,not identifiable
+c152,d18,CENTER,6,1,6,27,25,policy constraints
+c152,d18,GUARD,6,6,6,6,6,full menu optimum N
+c159,d16,N,11,11,11,11,11,N
+c159,d16,SHORT,11,11,11,11,11,full menu optimum N
+c159,d16,CTRL,11,17,17,17,17,replaced
+c159,d16,FM,11,19,19,19,19,replaced
+c159,d16,PAD,11,16,16,16,7,replaced
+c159,d16,CUPID,11,,11,,,not identifiable
+c159,d16,PAD_P,11,4,4,18,9,replaced
+c159,d16,CUPID_P,11,6,6,11,6,replaced
+c159,d16,CENTER,11,14,14,14,6,replaced
+c159,d16,GUARD,11,11,11,11,11,offset guard
+c165,d42,N,1,1,1,1,1,N
+c165,d42,SHORT,1,0,1,0,0,policy constraints
+c165,d42,CTRL,1,1,1,1,1,full menu optimum N
+c165,d42,FM,1,1,1,1,1,full menu optimum N
+c165,d42,PAD,1,1,1,1,1,full menu optimum N
+c165,d42,CUPID,1,,1,,,not identifiable
+c165,d42,PAD_P,1,1,1,1,0,full menu optimum N
+c165,d42,CUPID_P,1,1,1,0,1,full menu optimum N
+c165,d42,CENTER,1,0,1,0,1,policy constraints
+c165,d42,GUARD,1,0,1,1,1,policy constraints
+c170,d08,N,1,1,1,1,1,N
+c170,d08,SHORT,1,0,0,0,0,replaced
+c170,d08,CTRL,1,1,1,1,1,full menu optimum N
+c170,d08,FM,1,,1,,,not identifiable
+c170,d08,PAD,1,0,1,0,1,policy constraints
+c170,d08,CUPID,1,,1,,,not identifiable
+c170,d08,PAD_P,1,1,1,0,0,full menu optimum N
+c170,d08,CUPID_P,1,,1,,,not identifiable
+c170,d08,CENTER,1,3,1,3,1,policy constraints
+c170,d08,GUARD,1,1,1,1,1,full menu optimum N
+c174,d28,N,2,2,2,2,2,N
+c174,d28,SHORT,2,2,2,2,2,full menu optimum N
+c174,d28,CTRL,2,2,2,2,2,full menu optimum N
+c174,d28,FM,2,3,2,3,3,policy constraints
+c174,d28,PAD,2,1,1,1,2,replaced
+c174,d28,CUPID,2,,2,,,not identifiable
+c174,d28,PAD_P,2,1,1,1,1,replaced
+c174,d28,CUPID_P,2,4,4,1,0,replaced
+c174,d28,CENTER,2,4,2,4,2,policy constraints
+c174,d28,GUARD,2,4,2,2,2,policy constraints
+c187,d42,N,0,0,0,0,0,N
+c187,d42,SHORT,0,0,0,0,0,full menu optimum N
+c187,d42,CTRL,0,0,0,0,0,full menu optimum N
+c187,d42,FM,0,,0,,,not identifiable
+c187,d42,PAD,0,0,0,0,0,full menu optimum N
+c187,d42,CUPID,0,,0,,,not identifiable
+c187,d42,PAD_P,0,0,0,0,0,full menu optimum N
+c187,d42,CUPID_P,0,,0,,,not identifiable
+c187,d42,CENTER,0,0,0,0,0,full menu optimum N
+c187,d42,GUARD,0,0,0,0,0,full menu optimum N
+c190,d35,N,2,2,2,2,2,N
+c190,d35,SHORT,2,12,12,12,12,replaced
+c190,d35,CTRL,2,2,2,2,2,full menu optimum N
+c190,d35,FM,2,,2,,,not identifiable
+c190,d35,PAD,2,15,15,14,11,replaced
+c190,d35,CUPID,2,,2,,,not identifiable
+c190,d35,PAD_P,2,21,2,14,18,policy constraints
+c190,d35,CUPID_P,2,,2,,,not identifiable
+c190,d35,CENTER,2,16,2,20,15,policy constraints
+c190,d35,GUARD,2,2,2,2,2,full menu optimum N
+c192,d29,N,18,18,18,18,18,N
+c192,d29,SHORT,18,1,18,1,1,policy constraints
+c192,d29,CTRL,18,18,18,18,18,full menu optimum N
+c192,d29,FM,18,13,13,13,13,replaced
+c192,d29,PAD,18,9,9,9,11,replaced
+c192,d29,CUPID,18,,18,,,not identifiable
+c192,d29,PAD_P,18,24,18,8,12,policy constraints
+c192,d29,CUPID_P,18,25,25,8,20,replaced
+c192,d29,CENTER,18,0,18,0,24,policy constraints
+c192,d29,GUARD,18,18,18,18,18,full menu optimum N
+c196,d29,N,3,3,3,3,3,N
+c196,d29,SHORT,3,3,3,3,3,full menu optimum N
+c196,d29,CTRL,3,3,3,3,3,full menu optimum N
+c196,d29,FM,3,4,3,4,4,policy constraints
+c196,d29,PAD,3,4,3,4,3,policy constraints
+c196,d29,CUPID,3,,3,,,not identifiable
+c196,d29,PAD_P,3,2,3,4,0,policy constraints
+c196,d29,CUPID_P,3,,3,,,not identifiable
+c196,d29,CENTER,3,7,3,0,3,policy constraints
+c196,d29,GUARD,3,3,3,3,3,full menu optimum N
+c204,d01,N,5,5,5,5,5,N
+c204,d01,SHORT,5,0,0,0,0,replaced
+c204,d01,CTRL,5,5,5,5,5,full menu optimum N
+c204,d01,FM,5,4,4,4,4,replaced
+c204,d01,PAD,5,0,5,0,4,policy constraints
+c204,d01,CUPID,5,,5,,,not identifiable
+c204,d01,PAD_P,5,2,5,1,7,policy constraints
+c204,d01,CUPID_P,5,5,5,7,1,full menu optimum N
+c204,d01,CENTER,5,0,5,2,0,policy constraints
+c204,d01,GUARD,5,5,5,5,5,full menu optimum N
+c205,d30,N,0,0,0,0,0,N
+c205,d30,SHORT,0,0,0,0,0,full menu optimum N
+c205,d30,CTRL,0,0,0,0,0,full menu optimum N
+c205,d30,FM,0,,0,,,not identifiable
+c205,d30,PAD,0,0,0,0,0,full menu optimum N
+c205,d30,CUPID,0,,0,,,not identifiable
+c205,d30,PAD_P,0,0,0,0,0,full menu optimum N
+c205,d30,CUPID_P,0,,0,,,not identifiable
+c205,d30,CENTER,0,0,0,0,0,full menu optimum N
+c205,d30,GUARD,0,0,0,0,0,full menu optimum N
+c215,d05,N,0,0,0,0,0,N
+c215,d05,SHORT,0,0,0,0,0,full menu optimum N
+c215,d05,CTRL,0,0,0,0,0,full menu optimum N
+c215,d05,FM,0,,0,,,not identifiable
+c215,d05,PAD,0,1,0,1,1,policy constraints
+c215,d05,CUPID,0,,0,,,not identifiable
+c215,d05,PAD_P,0,0,0,1,4,full menu optimum N
+c215,d05,CUPID_P,0,,0,,,not identifiable
+c215,d05,CENTER,0,5,0,0,5,policy constraints
+c215,d05,GUARD,0,0,0,0,0,full menu optimum N
+c217,d06,N,0,0,0,0,0,N
+c217,d06,SHORT,0,0,0,0,0,full menu optimum N
+c217,d06,CTRL,0,0,0,0,0,full menu optimum N
+c217,d06,FM,0,0,0,0,0,full menu optimum N
+c217,d06,PAD,0,0,0,0,0,full menu optimum N
+c217,d06,CUPID,0,,0,,,not identifiable
+c217,d06,PAD_P,0,0,0,0,0,full menu optimum N
+c217,d06,CUPID_P,0,,0,,,not identifiable
+c217,d06,CENTER,0,0,0,0,0,full menu optimum N
+c217,d06,GUARD,0,0,0,0,0,full menu optimum N
+c221,d35,N,0,0,0,0,0,N
+c221,d35,SHORT,0,0,0,0,0,full menu optimum N
+c221,d35,CTRL,0,0,0,0,0,full menu optimum N
+c221,d35,FM,0,0,0,0,0,full menu optimum N
+c221,d35,PAD,0,0,0,0,0,full menu optimum N
+c221,d35,CUPID,0,,0,,,not identifiable
+c221,d35,PAD_P,0,0,0,0,0,full menu optimum N
+c221,d35,CUPID_P,0,0,0,0,0,full menu optimum N
+c221,d35,CENTER,0,0,0,0,0,full menu optimum N
+c221,d35,GUARD,0,0,0,0,0,full menu optimum N
+c225,d42,N,1,1,1,1,1,N
+c225,d42,SHORT,1,1,1,1,1,full menu optimum N
+c225,d42,CTRL,1,1,1,1,1,full menu optimum N
+c225,d42,FM,1,12,12,12,12,replaced
+c225,d42,PAD,1,15,1,16,3,policy constraints
+c225,d42,CUPID,1,,1,,,not identifiable
+c225,d42,PAD_P,1,16,1,16,11,policy constraints
+c225,d42,CUPID_P,1,,1,,,not identifiable
+c225,d42,CENTER,1,18,1,5,15,policy constraints
+c225,d42,GUARD,1,1,1,1,1,full menu optimum N
+c238,d10,N,1,1,1,1,1,N
+c238,d10,SHORT,1,2,1,2,2,policy constraints
+c238,d10,CTRL,1,1,1,1,1,full menu optimum N
+c238,d10,FM,1,,1,,,not identifiable
+c238,d10,PAD,1,3,1,10,4,policy constraints
+c238,d10,CUPID,1,,1,,,not identifiable
+c238,d10,PAD_P,1,2,1,10,10,policy constraints
+c238,d10,CUPID_P,1,,1,,,not identifiable
+c238,d10,CENTER,1,8,1,8,6,policy constraints
+c238,d10,GUARD,1,1,1,1,1,full menu optimum N
+c242,d06,N,7,7,7,7,7,N
+c242,d06,SHORT,7,15,15,15,15,replaced
+c242,d06,CTRL,7,7,7,7,7,full menu optimum N
+c242,d06,FM,7,,7,,,not identifiable
+c242,d06,PAD,7,18,7,18,18,policy constraints
+c242,d06,CUPID,7,,7,,,not identifiable
+c242,d06,PAD_P,7,15,7,15,11,policy constraints
+c242,d06,CUPID_P,7,,7,,,not identifiable
+c242,d06,CENTER,7,11,7,15,7,policy constraints
+c242,d06,GUARD,7,7,7,7,7,full menu optimum N
+c247,d42,N,1,1,1,1,1,N
+c247,d42,SHORT,1,1,1,1,1,full menu optimum N
+c247,d42,CTRL,1,1,1,1,1,full menu optimum N
+c247,d42,FM,1,,1,,,not identifiable
+c247,d42,PAD,1,0,1,0,0,policy constraints
+c247,d42,CUPID,1,,1,,,not identifiable
+c247,d42,PAD_P,1,0,1,0,1,policy constraints
+c247,d42,CUPID_P,1,,1,,,not identifiable
+c247,d42,CENTER,1,0,1,0,0,policy constraints
+c247,d42,GUARD,1,1,1,1,1,full menu optimum N
+c254,d42,N,0,0,0,0,0,N
+c254,d42,SHORT,0,0,0,0,0,full menu optimum N
+c254,d42,CTRL,0,0,0,0,0,full menu optimum N
+c254,d42,FM,0,0,0,0,0,full menu optimum N
+c254,d42,PAD,0,0,0,0,0,full menu optimum N
+c254,d42,CUPID,0,,0,,,not identifiable
+c254,d42,PAD_P,0,0,0,0,0,full menu optimum N
+c254,d42,CUPID_P,0,0,0,0,0,full menu optimum N
+c254,d42,CENTER,0,0,0,0,0,full menu optimum N
+c254,d42,GUARD,0,0,0,0,0,full menu optimum N
+c256,d07,N,0,0,0,0,0,N
+c256,d07,SHORT,0,11,11,11,11,replaced
+c256,d07,CTRL,0,0,0,0,0,full menu optimum N
+c256,d07,FM,0,,0,,,not identifiable
+c256,d07,PAD,0,2,0,12,2,policy constraints
+c256,d07,CUPID,0,,0,,,not identifiable
+c256,d07,PAD_P,0,19,19,15,12,replaced
+c256,d07,CUPID_P,0,,0,,,not identifiable
+c256,d07,CENTER,0,9,0,16,9,policy constraints
+c256,d07,GUARD,0,0,0,0,0,full menu optimum N
+c267,d11,N,1,1,1,1,1,N
+c267,d11,SHORT,1,0,1,0,0,policy constraints
+c267,d11,CTRL,1,1,1,1,1,full menu optimum N
+c267,d11,FM,1,1,1,1,1,full menu optimum N
+c267,d11,PAD,1,0,1,0,1,policy constraints
+c267,d11,CUPID,1,,1,,,not identifiable
+c267,d11,PAD_P,1,0,1,0,0,policy constraints
+c267,d11,CUPID_P,1,0,1,0,1,policy constraints
+c267,d11,CENTER,1,1,1,1,0,full menu optimum N
+c267,d11,GUARD,1,1,1,1,0,full menu optimum N
+c269,d01,N,5,5,5,5,5,N
+c269,d01,SHORT,5,5,5,5,5,full menu optimum N
+c269,d01,CTRL,5,6,6,6,6,replaced
+c269,d01,FM,5,5,5,5,5,full menu optimum N
+c269,d01,PAD,5,8,5,8,4,policy constraints
+c269,d01,CUPID,5,,5,,,not identifiable
+c269,d01,PAD_P,5,8,5,8,8,policy constraints
+c269,d01,CUPID_P,5,3,3,3,7,replaced
+c269,d01,CENTER,5,5,5,3,9,full menu optimum N
+c269,d01,GUARD,5,5,5,5,5,full menu optimum N
+c276,d42,N,7,7,7,7,7,N
+c276,d42,SHORT,7,0,7,0,0,policy constraints
+c276,d42,CTRL,7,7,7,7,7,full menu optimum N
+c276,d42,FM,7,,7,,,not identifiable
+c276,d42,PAD,7,2,2,2,3,replaced
+c276,d42,CUPID,7,,7,,,not identifiable
+c276,d42,PAD_P,7,2,7,2,3,policy constraints
+c276,d42,CUPID_P,7,,7,,,not identifiable
+c276,d42,CENTER,7,10,7,8,10,policy constraints
+c276,d42,GUARD,7,7,7,7,7,full menu optimum N

@@ -47,5 +47,11 @@
     "reason": "按优先级确定 information，共 12 个配对。",
     "evidence": "research/student_value/results/S5/factors/selection.json",
     "utc": "2026-12-27T03:26:27.006621+00:00"
+  },
+  "STUDENTS": {
+    "outcome": "done",
+    "reason": "B 完成校准、行为梯度和固定菜单计算。",
+    "evidence": "research/student_value/results/S4/estimation/estimators.json",
+    "utc": "2026-12-27T03:59:12.367684+00:00"
   }
 }
