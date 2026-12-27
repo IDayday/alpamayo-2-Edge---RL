@@ -119,5 +119,11 @@
     "reason": "已归档训练、原生面板和配对估计。",
     "evidence": "research/student_value/results/S4/analysis/contrasts.json",
     "utc": "2026-12-27T15:01:58.547427+00:00"
+  },
+  "S4": {
+    "outcome": "negative",
+    "reason": "未建立两位学生均从各自分配获益的证据。 保留 S3 冻结决定，等待并行节点汇合。",
+    "evidence": "research/student_value/results/S4/decision.json",
+    "utc": "2026-12-27T15:02:21.818803+00:00"
   }
 }
