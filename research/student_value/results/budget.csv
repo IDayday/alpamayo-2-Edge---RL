@@ -2,4 +2,5 @@ node,state,jobs,new_heads,committed_updates,episodes,requested_episodes,gpu_slot
 BANK,done,0,0,0,0,0,0
 ENGINE,done,0,0,0,0,0,0
 SPLIT,done,0,0,0,0,0,0
-PROBE,open,339,0,0,114,192,22.4919
+PROBE,done,507,0,0,192,192,39.1403
+SCORES,open,0,0,0,0,0,0

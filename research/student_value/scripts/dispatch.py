@@ -53,24 +53,38 @@ def emit(h,group):
     try:sp.run([*ssh,h,'\n'.join(cmd)],check=True,timeout=65)
     except sp.SubprocessError as exc:append(O/'resources.jsonl',dict(time=time.time(),event='launch_unknown',worker=h,error=type(exc).__name__))
 
+# Only immutable dispatch records and completed attempts are memoized.
+# Live reservations, policies, holds and pause signals always come from the shared workspace.
+from functools import lru_cache
+@lru_cache(None)
+def allocation(p):return js(p)
 def history():
-    return [js(p) for p in (O/'allocations').glob('*.json')]
+    return [allocation(p) for p in (O/'allocations').glob('*.json')]
+finished={}
+def exitcode(tag):
+    if tag not in finished:
+        try:v=(O/'logs'/(tag+'.rc')).read_text().strip()
+        except FileNotFoundError:return None
+        if v:finished[tag]=v
+    return finished.get(tag)
+@lru_cache(None)
+def jobs_in_block(p):return js(p)
 
 def pending():
     hist=history()
     live=[];fail=collections.Counter();done=set()
     for a in hist:
-        path=O/'logs'/(a['tag']+'.rc')
-        if not path.exists():live.append(a)
-        elif path.read_text().strip()=='0':done.add(a['unit'])
-        else:fail[a['unit']]+=1
+        code=exitcode(a['tag'])
+        if code is None:live.append(a)
+        elif code=='0':done.add(a['unit'])
+        elif code!='75':fail[a['unit']]+=1
     active={a['unit'] for a in live}
     jobs=[]
     for root in (O/'queue').iterdir():
         if not (root/'released').exists():continue
         for f in root.glob('*.json'):
             if f.stem in active or f.stem in done:continue
-            j=js(f)
+            j=jobs_in_block(f).copy()
             if all(ready(head) for head in j.get('requires',[])):
                 if any(not (O/p).exists() for p in j.get('files',[])):continue
                 j['tries']=fail[j['unit']]

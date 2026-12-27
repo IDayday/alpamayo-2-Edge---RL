@@ -86,7 +86,9 @@ def rollout(mode):
     if mode=='status':
         live,done,wait=pending();print(json.dumps(dict(ledger=ledger(),ready=jsnext(),running=len(live),
                  done=len(done),waiting=len(wait),paused=(O/'PAUSE').exists()),ensure_ascii=False));return
-    if mode=='pause':(O/'PAUSE').touch();return
+    if mode=='pause':
+        (O/'PAUSE').touch()
+        return
     if mode=='resume':(O/'PAUSE').unlink(missing_ok=True)
     if mode not in ['all','resume',*flow.TASKS]:raise ValueError(mode)
     (O/'controller').mkdir(exist_ok=True)
@@ -111,7 +113,12 @@ def rollout(mode):
         _,done,_=pending();changed=False
         for n,work in todo.items():
             if n in blocked:continue
-            try:result=step(n,work,done)
+            try:
+                q=O/'queue'/n/'released'
+                newly=not q.exists()
+                result=step(n,work,done)
+                if newly and q.exists():
+                    schedule(False)
             except Exception:
                 traceback.print_exc();blocked.add(n)
                 append(O/'faults.jsonl',dict(node=n,at=time.time(),reason=traceback.format_exc()))
@@ -123,6 +130,9 @@ def rollout(mode):
         inspect=time.time()-last>=600
         live,done=schedule(inspect)
         if inspect:last=time.time();archive.progress(ledger(),todo)
+        if blocked:
+            with (OUT/'progress.md').open('a') as f:
+                print('\n技术中断待恢复　'+'、'.join(sorted(blocked))+'。其余满足依赖的任务继续执行。',file=f)
         if all(n in blocked for n in todo):raise RuntimeError('Technical intervention needed '+str(blocked))
         try:
             event=signals.get(timeout=max(.01,last+600-time.time()))

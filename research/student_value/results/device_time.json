@@ -1,1 +1,1 @@
-{"hours": {"PROBE": 8.712309648063446, "all": 8.712309648063446}, "definition": "Per device union of admitted intervals including initialization and technical attempts. Concurrent stages may share devices. No inference of continuous utilization from discrete snapshots."}
+{"hours": {"PROBE": 15.148038523395861, "all": 15.148038523395861}, "definition": "Per device union of admitted intervals including initialization and technical attempts. Concurrent stages may share devices. No inference of continuous utilization from discrete snapshots."}

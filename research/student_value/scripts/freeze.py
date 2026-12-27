@@ -39,6 +39,9 @@ def freeze(stage,logical,labels,decisions,comparisons,panel=None):
     savecsv(d/'assignments.csv',[dict(arm=n,parent=a['parent'],case=c,candidate=i,
         dynamic=a['dynamic'],replacement_pool='all except affected' if c in a['changed'] else '')
         for n,a in logical.items() for c,i in sorted(a['assignment'].items())])
+    if stage in (2,3):
+        from forecast import materialize
+        materialize(d,logical)
     if not (d/'queue').exists():
         tmp=O/'materialized'/f'S{stage}'
         # queue_plan owns creation, and completion is published atomically.
@@ -57,7 +60,7 @@ def s2():
     arms.update(AMOUNT=recipe('A',N,'AMOUNT',changed),MIX=recipe('A',N,'MIX'))
     for role in ('SIMPLE','REF'):
         if z[role]:arms[role]=recipe('A',assign[z[role]])
-    return freeze(2,arms,{n:z.get(n) or n for n in arms if n!='N'}|{'N':'nearest'},
+    return freeze(2,arms,{n:z[n] if n in ('BASE','SIMPLE','REF') else n for n in arms if n!='N'}|{'N':'nearest'},
         dict(affected=changed,prediction='BASE higher DS than the matched random mean and N. Expected strict non-decrease and no extra fault contacts. AMOUNT tests opportunity cost independently.',
              primary='L(BASE,RAND mean) and positive average vs both draws and L(BASE,N)',
              indistinguishable_random=any(a==b0 for a,b0 in [(base,z['random']['RAND1']),(base,z['random']['RAND2']),(z['random']['RAND1'],z['random']['RAND2'])])),

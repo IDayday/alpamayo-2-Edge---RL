@@ -13,6 +13,7 @@ class Observer:
         for line in self.f:
             t=json.loads(line)
             if f<=t['frame']<f+5:ticks.append(t)
+            if t['frame']>=f+4:break
         if not ticks:return
         rec=dict(n=r['n'],pos=r['pos'].clone(),kv=r['kv'].clone(),t0=r['t0'])
         def build(tag):
@@ -40,11 +41,21 @@ class Observer:
         self.n+=1
         append(self.out/'decisions.jsonl',dict(frame=f,valid=len(ticks),loss=loss,reference=pad,
             field=float(proxy.detach()),context=label))
-    def finish(self):
+    def finish(self,prior=None):
         self.f.close()
         self.values['behavior'].div_(self.n)
         names=list(self.values)
         arr=project(torch.stack(list(self.values.values())))
-        write(self.out/'tangents.json',dict(n=self.n,elapsed=time.time()-self.start,
-            norm={k:float(v.norm()) for k,v in self.values.items()},**dict(zip(names,arr.tolist()))))
+        entry=dict(n=self.n,elapsed=time.time()-self.start,
+            norm={k:float(v.norm()) for k,v in self.values.items()},**dict(zip(names,arr.tolist())))
+        if prior:
+            # Gaussian projection is linear. Reuse the valid prefix and add only unseen decisions.
+            n=self.n+prior['n']
+            entry['behavior']=((np.asarray(prior['behavior'])*prior['n']+np.asarray(entry['behavior'])*self.n)/n).tolist()
+            entry['cupid']=(np.asarray(entry['cupid'])+np.asarray(prior['cupid'])).tolist()
+            if 'pad' in prior:entry['pad']=prior['pad']
+            entry['n']=n;entry['elapsed']+=prior['elapsed']
+            entry['norm']={k:float(np.linalg.norm(entry[k])) for k in ('behavior','cupid','pad') if k in entry}
+            entry['projection_merge']=True
+        write(self.out/'tangents.json',entry)
         self.h.requires_grad_(False)

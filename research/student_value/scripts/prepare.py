@@ -17,10 +17,10 @@ from functools import lru_cache
 @lru_cache(None)
 def size(name):return js(Y/'features'/(name+'.json'))['n']
 def length(r):return size(r['name'])
-def draws(part,mode,changed,rng,clock):
+def draws(part,mode,changed,rng,clock,chosen=None):
     obs=[];slots=[];index={}
-    rest=[t for t in sorted(book['groups']) if t not in changed]
-    nearest=js(Y/'training/nearest/design.json')['assignment']
+    rest=sorted(chosen) if mode=='QUERIED' else [t for t in sorted(book['groups']) if t not in changed]
+    nearest=chosen if mode=='QUERIED' else js(Y/'training/nearest/design.json')['assignment']
     for ids in part['batches']:
         batch=[]
         for idx in ids:
@@ -54,8 +54,16 @@ def prepare(j,recipe):
                 key=t if x['candidate']=='K' else book['groups'][t][int(x['candidate'])]
                 r=book['keep'][key][x['idx']] if key==t else learn.entries(book['samples'][key])[x['idx']][0]
                 origin[key,r['name']]=dict(origin[key,r['name']],alpha=x['alpha'],base=x['base'])
-        parts=learn.order(book,choice,list(origin.values()),2,3000,cfg['seed'])
         special=recipe.get('dynamic','fixed')
+        if special=='QUERIED':
+            # Exact same scene clock across the two query budgets, including failures.
+            failed={ts[r['case']] for r in read(OUT/'S1/bank/panel.csv') if r['K']=='0'}
+            schedule={t:choice.get(t,choice[sorted(choice)[0]]) for t in failed}
+            sample_book=dict(book,groups={t:[v] for t,v in schedule.items()})
+            parts=learn.order(sample_book,schedule,list(origin.values()),2,3000,cfg['seed'])
+            branch=random.Random(715353);clock=random.Random(int(j['order'])+715353)
+            parts=[draws(part,special,failed-set(choice),branch,clock,choice) for part in parts]
+        else:parts=learn.order(book,choice,list(origin.values()),2,3000,cfg['seed'])
         if special in ('MIX','AMOUNT'):
             seed=715354 if special=='MIX' else 715353
             branch=random.Random(seed);clock=random.Random(int(j['order'])+seed)

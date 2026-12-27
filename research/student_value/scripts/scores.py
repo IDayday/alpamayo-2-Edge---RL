@@ -44,18 +44,21 @@ def feedback(obs,groups):
     return {k:v for k,v in dirs.items() if np.isfinite(v).all() and np.linalg.norm(v)>0},len(refs)
 
 class Score:
-    def __init__(self,h):
+    def __init__(self,h,exclude=None):
         self.h=h;self.node='PROBE' if h=='A' else 'STUDENTS'
         self.dest=OUT/('S1' if h=='A' else 'S4')/'estimation'
         self.dest.mkdir(parents=True,exist_ok=True)
         self.meta={r['case']:r for r in read(S1/'split/development.csv')}
         self.groups={r['case']:r['success']=='True' for r in read(S1/f'bank/parent_{h}.csv')}
         self.drive={c:r['drive'] for c,r in self.meta.items()}
+        def permitted(c):return self.meta[c]['drive']!=exclude and int(self.meta[c]['fold'])!=exclude
         self.cal=collections.defaultdict(list)
         for r in read(self.dest.parent/'calibration/episodes.csv'):
+            if not permitted(r['case']):continue
             if r['status']!='done' or int(r['fallback']):raise RuntimeError('non-native calibration')
             path=origin(js(O/'native'/r['job']/'result.json'))
             rec=js(path/'tangents.json')
+            rec['norm']={key:float(np.linalg.norm(rec[key])) for key in ('behavior','pad','cupid') if key in rec}
             self.cal[r['case']].append(dict(r,**rec))
         for c,v in self.cal.items():
             v.sort(key=lambda x:int(x['action_offset']))
@@ -63,7 +66,8 @@ class Score:
         self.info=[c for c,v in self.cal.items() if len(set(float(r['score']) for r in v))>1 and all(np.linalg.norm(r['behavior'])>0 for r in v)]
         self.support=len(self.info)>=8 and len({self.drive[c] for c in self.info})>=4
         self.menu=collections.defaultdict(list)
-        for r in read(S1/'bank/branches.csv'):self.menu[r['case']].append(r)
+        for r in read(S1/'bank/branches.csv'):
+            if permitted(r['case']):self.menu[r['case']].append(r)
         self.root=O/'features_out'/h
         self.b={c:[js(self.root/c/(r['candidate']+'.json')) for r in seq] for c,seq in self.menu.items()}
         self.N={c:next(i for i,r in enumerate(self.menu[c]) if r['N']=='1') if h=='A' else
@@ -71,6 +75,7 @@ class Score:
         self.refs={}
         for r in read(S1/'bank/panel.csv'):
             c=r['case']
+            if not permitted(c):continue
             if c in self.b:k=str(self.N[c])
             elif int(r['retained']):k='K'
             else:continue
@@ -154,6 +159,7 @@ class Score:
         agreement=float(np.mean([h1[c]==h2[c] for c in together])) if together else None
         changed=[c for c,t in alloc.items() if t!=self.N[c]]
         drives={self.drive[c] for c in changed}
+        many=[c for c in top if len(self.b[c])>1]
         corr=[]
         for c in top:
             s=self.pred[0,c][m]
@@ -170,24 +176,36 @@ class Score:
         valid=len(changed)>=6 and len(drives)>=4 and agreement is not None and agreement>=.5
         return alloc,dict(method=m,scorable=len(top),coverage=len(top)/46,fallback=1-len(top)/46,
             halves_common=len(together),agreement=agreement,stable=agreement is not None and agreement>=.5,
-            raw_change=sum(top[c]!=self.N[c] for c in top),raw_change_rate=sum(top[c]!=self.N[c] for c in top)/len(top) if top else None,
+            scorable_multiple=len(many),raw_change=sum(top[c]!=self.N[c] for c in many),
+            raw_change_rate=sum(top[c]!=self.N[c] for c in many)/len(many) if many else None,
+            effective_N_rate=1-len(changed)/len(self.b),
             distance_corr=association(1),length_corr=association(2),replaced=len(changed),drives=len(drives),base_eligible=valid)
     def run(self):
         start=time.time()
         for fold in range(5):
             for half in range(3):self.inputs(fold,half)
+        shared=time.time()-start
         savecsv(self.dest/'calibration_sets.csv',self.folds)
+        savecsv(self.dest/'feature_cost.csv',(js(p) for p in sorted(self.root.glob('*/complete.json'))))
         chunks(self.dest/'raw','directions',self.directions)
         chunks(self.dest/'raw','cal',(
-            {k:r[k] for k in ('job','case','drive','action_offset','score','n','behavior','cupid','pad','norm') if k in r}
+            {k:r[k] for k in ('job','case','drive','action_offset','score','n','behavior','cupid','pad','norm','elapsed','projection_merge') if k in r}
             for xs in self.cal.values() for r in xs))
         chunks(self.dest/'raw','tangents',(js(p) for p in sorted(self.root.glob('*/rows/*.json'))))
         rows=[];est=[];assign={};top={};stats={};half_top={}
+        costs=[]
         for m in METHODS:
+            tick=time.monotonic()
             assign[m],z=self.stable(m)
             top[m]=self.setting(m,0)[0]
             half_top[m]=[self.setting(m,k)[0] for k in (1,2)]
             stats[m]=z
+            cal=m in ['PAD','CUPID_P','PAD_P','CENTER','GUARD']
+            costs.append(dict(method=m,parent=self.h,available=z['scorable']>0,calibration_node=self.node if cal else '',
+                shared_rollouts=sum(map(len,self.cal.values())) if cal else 0,extra_rollouts=0,
+                shared_geometry_and_scoring_seconds=shared,selection_seconds=time.monotonic()-tick,
+                cached_features='feature_cost.csv',device_occupancy='resources.csv'))
+        savecsv(self.dest/'cost.csv',costs)
         # Stability threshold applies to calibration methods and noisy FM.
         def eligible(m):
             return stats[m]['stable'] and stats[m]['replaced']>0
@@ -214,6 +232,9 @@ class Score:
                 if m=='GUARD' and assign['CENTER'][c]!=n and t==n:reason='offset guard'
                 est.append(dict(case=c,drive=self.drive[c],method=m,N=n,top=top[m].get(c),candidate=t,
                         half1=half_top[m][0].get(c),half2=half_top[m][1].get(c),reason=reason))
+        for r in rows:
+            for k in METHODS:
+                r.setdefault(k,None);r.setdefault(k+'_rel',None)
         savecsv(self.dest/'scores.csv',rows);savecsv(self.dest/'selection.csv',est)
         savecsv(self.dest/'stability.csv',stats.values())
         savecsv(self.dest/'overlap.csv',(
@@ -254,4 +275,3 @@ class Score:
         write(self.dest/'estimators.json',z)
         return z
 if __name__=='__main__':Score(sys.argv[1]).run()
-

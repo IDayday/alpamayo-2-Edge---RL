@@ -17,5 +17,11 @@
     "evidence": "research/student_value/results/S1/split/roles.json",
     "utc": "2026-12-27T02:47:15.778476+00:00",
     "panel": "external"
+  },
+  "PROBE": {
+    "outcome": "done",
+    "reason": "A 完成校准、行为梯度和固定菜单计算。",
+    "evidence": "research/student_value/results/S1/calibration/capture.json",
+    "utc": "2026-12-27T03:21:50.918344+00:00"
   }
 }

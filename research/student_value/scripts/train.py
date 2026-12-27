@@ -41,10 +41,12 @@ def publish(k,h,m,d,j):
 def train(run):
     d=O/'training'/run;cfg=js(d/'design.json');j=cfg['job'];os.environ['STUDENT']=j['parent']
     torch.set_num_threads(1);torch.cuda.set_device(rank);torch.manual_seed(cfg['seed'])
-    dist.init_process_group('nccl')
+    dist.init_process_group('nccl',timeout=learn.datetime.timedelta(minutes=45))
     with claim(d) if rank==0 else nullcontext():
         dist.barrier()
-        if complete(d) or ready(run):dist.destroy_process_group();return
+        if complete(d) or ready(run):
+            dist.destroy_process_group()
+            return
         part=js(d/f'partition{rank}.json');pad=js(d/'prepared.json')['ranks'][rank]['padding']
         h=expert();h.load_state_dict(state(j["parent"]));m=learn.Master(h,5)
         # Preserve original A evaluation mode (Master changes trainable parameters only).
@@ -77,6 +79,7 @@ def train(run):
                 if k%500==0:publish(k,h,m,d,j)
         if rank==0 and ready(run):write(d/'result.json',dict(run=run,arm=j['arm'],seed=cfg['seed'],updates=3000,snapshot=str(d/'3000.pt'),parent=j['parent'],time=time.time()))
     dist.destroy_process_group()
+    if not ready(run):raise InterruptedError('paused at committed update')
 
 if __name__=='__main__':
     authorize();rank=int(os.environ['LOCAL_RANK'])

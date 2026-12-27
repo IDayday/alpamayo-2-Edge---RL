@@ -7,11 +7,20 @@ def replay(job):
     d=O/'native'/job
     with claim(d):
         g=js(d/'result.json');out=d/g['attempt']
-        if (out/'tangents.json').exists():return
+        prev=out/'tangents.json'
+        first=out/'first_window.json'
+        if prev.exists():
+            if js(prev)['n']!=1 or not (out/'tangent_error.log').exists():return
+            if not first.exists():prev.rename(first)
+        prefix=js(first) if first.exists() else None
         if g['status']!='done' or g['fallback']:raise RuntimeError('ineligible calibration')
         records=list(lines(out/'queries.jsonl'))
         if not records:raise RuntimeError('no captured inputs')
-        if (out/'decisions.jsonl').exists():(out/'decisions.jsonl').rename(out/('interrupted_'+str(time.time_ns())+'.jsonl'))
+        if (out/'decisions.jsonl').exists():
+            (out/'decisions.jsonl').rename(out/('interrupted_'+str(time.time_ns())+'.jsonl'))
+        if prefix:
+            first_row=next(lines(min(out.glob('interrupted_*.jsonl'),key=lambda x:x.stat().st_mtime)))
+            append(out/'decisions.jsonl',first_row)
         images=np.memmap(out/'inputs.bin',mode='r',dtype=np.uint8).reshape(-1,*records[0]['shape'])
         index={}
         model=es.load(os.environ['WE_MODEL']);model.expert.load_state_dict(torch.load(checkpoint(g['parent']),map_location='cpu',weights_only=True,mmap=True))
@@ -24,7 +33,7 @@ def replay(job):
                 ids=[]
                 for key in zip(q['ids'],q['frames']):ids.append(index.setdefault(key,len(index)))
                 f=tape.frame=q['frame']
-                if f<8:continue
+                if f<8 or (prefix and f==8):continue
                 np.save(path,np.asarray(images[ids]),allow_pickle=False)
                 x=es.pack(dict(hist=q['history'],ids=q['ids'],ts=q['timestamps'],rgb=path,nav=q['nav']))
                 with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
@@ -37,7 +46,10 @@ def replay(job):
                 rec['t0']=model.expert.action_space.estimate_t0_states(x['ego_history_xyz'].cuda(),x['ego_history_rot'].cuda())
                 obs.step(rec)
                 if f==8 or f%100==8:print(job,f,flush=True)
-        obs.finish()
+        if obs.n==0 and prefix:
+            write(prev,prefix)
+        else:
+            obs.finish(prior=prefix)
         append(O/'recovered.jsonl',dict(job=job,at=time.time(),mode='stored input tangents only'))
 if __name__=='__main__':
     authorize()

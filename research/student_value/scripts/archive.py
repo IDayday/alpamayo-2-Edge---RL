@@ -39,7 +39,7 @@ def export(node,dest):
         chunks(dest,'behavior',raw())
     return records
 def train_export(node,dest):
-    index=[];cs={t:c for c,t in cases().items()};owners={k:v for v,k in js(O/'owners.json').items()}
+    exposure=[];index=[];cs={t:c for c,t in cases().items()};owners={k:v for v,k in js(O/'owners.json').items()}
     for p in sorted((O/'queue'/node).glob('*.json')):
         a=js(p)
         if a['mode']!='train':continue
@@ -51,11 +51,19 @@ def train_export(node,dest):
         index.extend(dict(run=run,**r) for r in lines(d/'checkpoints.jsonl'))
         for rank in (0,1):
             part=js(d/f'partition{rank}.json')
+            counts=collections.Counter(i for batch in part['batches'] for i in batch)
+            totals=collections.Counter()
+            for i,count in counts.items():
+                r=part['rows'][i]
+                totals[cs[r['token']],owners[r['owner']],r['role']]+=count
+            exposure.extend(dict(run=run,rank=rank,case=c,owner=z,role=role,slots=count)
+                for (c,z,role),count in sorted(totals.items()))
             savecsv(result/f'rows_{rank}.csv',[dict(row=i,case=cs[r['token']],owner=owners[r['owner']],
                role=r['role'],frame=r['f'],alpha=' '.join(map(str,r['alpha']))) for i,r in enumerate(part['rows'])])
             savecsv(result/f'slots_{rank}.csv',[dict(k=k,slots=' '.join(map(str,x))) for k,x in enumerate(part['batches'],1)])
             chunks(result,f'steps_{rank}',(dict(attempt=i,**v) for i,path in enumerate(sorted(d.glob(f'steps_rank{rank}_*.jsonl')),1) for v in lines(path)))
     if index:savecsv(dest/'checkpoints.csv',index)
+    if exposure:savecsv(dest/'exposure.csv',exposure)
 def progress(ledger,ready):
     complete=collections.Counter()
     items=[];reserved=collections.Counter()
