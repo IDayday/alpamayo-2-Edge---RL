@@ -149,5 +149,11 @@
     "reason": "必要输入不可用",
     "evidence": "research/student_value/results/decisions/S6.json",
     "utc": "2026-12-27T15:03:02.322554+00:00"
+  },
+  "FINAL": {
+    "outcome": "done",
+    "reason": "已按冻结条件结题，报告含支持、未决、受限主张和实际消耗。",
+    "evidence": "research/student_value/results/FINAL.md",
+    "utc": "2026-12-27T15:03:08.896518+00:00"
   }
 }
