@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-27T17:52:27+00:00",
+  "route": "application",
+  "published_endpoints": 4,
+  "new": 2,
+  "reused": 2,
+  "train": [
+    {
+      "head": "H_1222251",
+      "order": "1222251",
+      "steps": 3000,
+      "seconds": 298.46373772621155,
+      "ranks": 2,
+      "checkpoint_steps": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000
+      ]
+    },
+    {
+      "head": "H_1222252",
+      "order": "1222252",
+      "steps": 3000,
+      "seconds": 287.14805006980896,
+      "ranks": 2,
+      "checkpoint_steps": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000
+      ]
+    }
+  ],
+  "effective_steps": 6000,
+  "cumulative_technical_retries": 4,
+  "core_gpu_hours": 0.3253398821089003
+}
