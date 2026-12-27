@@ -75,10 +75,15 @@ def s3():
         if m in ('PAD_P','CENTER','GUARD'):
             if not z['stats'][m]['stable']:continue
             if m in ('CENTER','GUARD') and not z['center_signal']:continue
-            if m=='GUARD' and 'CENTER' not in arms:continue
+            # Stability is defined per estimator. GUARD filters the already frozen
+            # CENTER menu. It needs no trained CENTER checkpoint to produce its own
+            # assignment. Without that control it cannot earn preservation credit.
         labels[m]=key;arms[m]=recipe('A',z['N'] if m=='MIX' else z['assign'][key],'MIX' if m=='MIX' else 'fixed')
     return freeze(3,arms,labels,dict(prediction='CENTER exceeds PAD_P and N in DS without sacrificing strict successes or safety. GUARD avoids K losses without reducing U repairs.',
         main='L(CENTER,PAD_P) and L(CENTER,N)',guard='both orders no extra losses and no fewer repairs, >=3 fewer losses, D(GUARD,CENTER)',
+        eligibility={m:dict(agreement=z['stats'][m]['agreement'],meets_half_threshold=z['stats'][m]['stable'],
+            signal_available=(m=='PAD_P' or z['center_signal']),included=m in arms) for m in ('PAD_P','CENTER','GUARD')},
+        missing_comparison='No preservation claim or GUARD test eligibility without a distinct, stable CENTER endpoint. No centering claim without both CENTER and PAD_P.',
         application='first eligible unique arm per protocol, no searching',order=['GUARD','CENTER','PAD_P','BASE','REF','SIMPLE']),
         dict(CENTER_PAD_P=dict(CENTER=1,PAD_P=-1),CENTER_N=dict(CENTER=1,N=-1),GUARD_CENTER=dict(GUARD=1,CENTER=-1)))
 def execution(n):

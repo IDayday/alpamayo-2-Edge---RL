@@ -1,17 +1,18 @@
 # Student Value 研究进度
 
-2026-12-27 03:22:32 UTC
+2026-12-27 03:23:09 UTC
 
 - BANK · done　固定 RC102、原 joint、A 库与初始分组。
 - ENGINE · done　适配 A 配方、配对分析、单策略原生评测、租约和双路恢复。
 - SPLIT · done　D 按 drive 交叉校准。WorldEngine 只作历史外域复核。
 - PROBE · done　A 完成校准、行为梯度和固定菜单计算。
 - SCORES · done　已按折冻结分数、稳定性和匹配随机流。
+- S1 · advance　主基线 FM 达到预设可辨识门槛。
 
 节点用量按实际派发和已提交的断点统计。
 
 - PROBE　完成训练 0 个，已提交 0 步，正式记录 192/192 场。
 
-就绪节点 S1
+就绪节点 STUDENTS、FACTORS、L2
 
 在原私有工作区载入环境后执行 bash "$SV/scripts/run.sh" resume。每个训练头由已提交的双路断点恢复，已记分的回合不重跑。设备时数按任务占用时段计，多进程共享卡时会重叠。

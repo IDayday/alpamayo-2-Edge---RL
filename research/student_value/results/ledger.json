@@ -29,5 +29,11 @@
     "reason": "已按折冻结分数、稳定性和匹配随机流。",
     "evidence": "research/student_value/results/S1/estimation/estimators.json",
     "utc": "2026-12-27T03:22:30.654895+00:00"
+  },
+  "S1": {
+    "outcome": "advance",
+    "reason": "主基线 FM 达到预设可辨识门槛。",
+    "evidence": "research/student_value/results/S1/decision.json",
+    "utc": "2026-12-27T03:23:07.840597+00:00"
   }
 }
