@@ -1,0 +1,7 @@
+arm,parent,recipe,source
+AA,A,AA,S2/BASE
+AB,A,AB,train
+BB,B,BB,train
+BA,B,BA,train
+NA,A,NA,S2/N
+NB,B,NB,train

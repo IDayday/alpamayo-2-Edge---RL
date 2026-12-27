@@ -83,5 +83,11 @@
     "reason": "未形成可分辨的中心化主检验。保持效应不可区分。 交叉和机制沿用诊断基线 FM。外评保持封闭。",
     "evidence": "research/student_value/results/S3/decision.json",
     "utc": "2026-12-27T10:58:54.853718+00:00"
+  },
+  "L4": {
+    "outcome": "done",
+    "reason": "已冻结两名学生及同一菜单的完整双向交叉。",
+    "evidence": "research/student_value/results/S4/frozen/design.json",
+    "utc": "2026-12-27T10:59:04.833791+00:00"
   }
 }
