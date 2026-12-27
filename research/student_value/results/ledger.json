@@ -41,5 +41,11 @@
     "reason": "L2 已冻结配方、方向、别名和分块评测。",
     "evidence": "research/student_value/results/S2/frozen/design.json",
     "utc": "2026-12-27T03:23:16.453979+00:00"
+  },
+  "FACTORS": {
+    "outcome": "done",
+    "reason": "按优先级确定 information，共 12 个配对。",
+    "evidence": "research/student_value/results/S5/factors/selection.json",
+    "utc": "2026-12-27T03:26:27.006621+00:00"
   }
 }

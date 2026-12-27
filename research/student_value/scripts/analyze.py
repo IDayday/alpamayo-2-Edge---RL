@@ -45,6 +45,21 @@ def pairgroups(c,lookup,groups):
             out.append(dict(stratum=s,n=len(cs),order=order,**vals));allorders.append(vals)
         out.append(dict(stratum=s,n=len(cs),order='mean',**{k:float(np.mean([v[k] for v in allorders])) for k in allorders[0]}))
     return out
+def intervention_sets(s,d):
+    # These sets depend only on the frozen assignments. Keep the predeclared
+    # BASE replacement stratum and show disjoint menu contrasts separately.
+    arms=js(d/'recipes.json');sets={}
+    for arm,config in arms.items():
+        if config['dynamic']=='AMOUNT':sets['reallocated_'+arm]=set(config['changed'])
+        elif config['dynamic']=='MIX':sets['mix_menu']=set(config['assignment'])
+        else:
+            nearest=score(config['parent'])['N']
+            sets['changed_'+arm]={c for c,i in config['assignment'].items() if i!=nearest[c]}
+    for x,y in itertools.combinations(arms,2):
+        a,b=arms[x],arms[y]
+        if a['parent']!=b['parent'] or a['dynamic']!='fixed' or b['dynamic']!='fixed':continue
+        sets[x+'_different_'+y]={c for c,t in a['assignment'].items() if b['assignment'][c]!=t}
+    return {k:v for k,v in sets.items() if v}
 def changes(s,plan):
     if s in (2,3):return set(js(OUT/'S2/frozen/design.json')['conditions']['affected'])
     return set(plan['conditions'].get('affected',[]))
@@ -61,12 +76,16 @@ def panel(s,raw):
     baseline={h:{r['case']:r for r in read(S1/f'bank/parent_{h}.csv')} for h in 'AB'}
     panel=read(d/'panel.csv');meta={p['case']:p for p in read(S1/'bank/panel.csv')}
     affected=changes(s,design)
+    selected=intervention_sets(s,d)
+    savecsv(a/'interventions.csv',[dict(stratum=n,case=c) for n,cases0 in selected.items() for c in sorted(cases0)])
     groups=collections.defaultdict(list)
     for p in panel:
         c=p['case'];k=int(meta[c]['K'])
         strata=['all','K' if k else 'U','demonstration' if int(meta[c]['bank']) else 'no_demo',
              'affected' if c in affected else 'unaffected']
         if not k and not int(meta[c]['bank']):strata.append('U_no_demo')
+        strata.append('strict_K' if int(meta[c]['K_strict']) else 'strict_U')
+        strata.extend(n for n,x in selected.items() if c in x)
         if s==4:
             if not k and baseline['B'][c]['success']=='False':strata.append('both_U')
             strata.append('B_K' if baseline['B'][c]['success']=='True' else 'B_U')
@@ -124,7 +143,7 @@ def prediction(s,a,means,lookup):
     best=max(r['score'] for r in means.values())
     savecsv(a/'selection_loss.csv',[dict(arm=k,score=v['score'],within_batch_gap=best-v['score'],
         reference='post-hoc highest observed mean; optimistically biased') for k,v in means.items()])
-    out=[];ordpairs=[];percase=[]
+    out=[];ordpairs=[];percase=[];rankings=[]
     for m,stats in z['stats'].items():
         if not stats['scorable']:continue
         actual={}
@@ -143,8 +162,17 @@ def prediction(s,a,means,lookup):
             if len(by)==len(mapping):actual[arm]=by
             out.append(dict(estimator=m,arm=arm,cases=len(by),prediction=float(np.mean(list(by.values()))) if len(by)==len(mapping) else None,
                 observed=means[arm]['score'],fallback=z['stats'][m]['fallback']))
+        by_order=sorted(actual,key=lambda arm:(-np.mean(list(actual[arm].values())),arm))
+        observed=sorted(actual,key=lambda arm:(-means[arm]['score'],arm))
+        for arm in actual:
+            val=float(np.mean(list(actual[arm].values())))
+            rankings.append(dict(estimator=m,arm=arm,physical=suite[arm],predicted=val,observed=means[arm]['score'],
+                predicted_rank=1+len({suite[b] for b in by_order if float(np.mean(list(actual[b].values())))>val+1.e-12}),
+                observed_rank=1+len({suite[b] for b in observed if means[b]['score']>means[arm]['score']+1.e-12}),
+                stable=stats['stable'],score_only=int(m=='GUARD')))
         for x,y in itertools.combinations(actual,2):
             if suite[x]==suite[y]:continue
+            if any(next(b for b in suite if suite[b]==suite[q])!=q for q in [x,y]):continue
             pred=float(np.mean([actual[x][c]-actual[y][c] for c in mapping]))
             truth=means[x]['score']-means[y]['score']
             hit=[]
@@ -156,6 +184,7 @@ def prediction(s,a,means,lookup):
                 percase.append(dict(estimator=m,left=x,right=y,case=c,relative=pp,delta_ds=tr,hit=int(pp*tr>0)))
             ordpairs.append(dict(estimator=m,left=x,right=y,predicted_diff=pred,observed_delta=truth,
                 sign_correct=int(pred*truth>0) if abs(pred)>1.e-12 else None,case_non_ties=len(hit),case_hits=sum(hit)))
+    savecsv(a/'ranks.csv',rankings)
     savecsv(a/'predictions.csv',out);savecsv(a/'prediction_pairs.csv',ordpairs);savecsv(a/'prediction_cases.csv',percase)
     if s==3:
         old=read(OUT/'S2/analysis/panel_rows.csv')
