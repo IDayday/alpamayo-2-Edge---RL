@@ -1,0 +1,288 @@
+{
+  "stop": "HOLDOUT",
+  "failure": "added_value",
+  "hypotheses": {
+    "H1a": "supported_non_sufficiency",
+    "H1b": "no_predictive_increment",
+    "H1c": "paired_coverage_met",
+    "H2_repeat": "supported_on_selected_pairs",
+    "H2_increment": "unsupported",
+    "H3a": null,
+    "H3b": null,
+    "cross_student_C": null
+  },
+  "decision": "retain_N_no_application_authorization",
+  "screen": {
+    "pairs": 19,
+    "branches": 38,
+    "J": {
+      "N": 12,
+      "pair": 2,
+      "other": 5
+    },
+    "FM_ab": 22,
+    "frames": 76,
+    "shared": 76,
+    "A_available": 76,
+    "B_available": 76,
+    "A_discovery": 76,
+    "A_holdout": 32,
+    "B_response_windows": 0,
+    "stable_opposites": null,
+    "metrics": {
+      "d": {
+        "n": 19,
+        "same": 18,
+        "opposite": 1,
+        "pairs": 19,
+        "coavailable": 19,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.9473684210526315
+      },
+      "CTRL": {
+        "n": 19,
+        "same": 14,
+        "opposite": 5,
+        "pairs": 19,
+        "coavailable": 19,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.7368421052631579
+      },
+      "FM": {
+        "n": 11,
+        "same": 11,
+        "opposite": 0,
+        "pairs": 19,
+        "coavailable": 11,
+        "missing_pairs": 8,
+        "ties": 0,
+        "proportion": 1.0
+      }
+    },
+    "familiar": {
+      "d": {
+        "n": 2,
+        "same": 2,
+        "opposite": 0,
+        "pairs": 2,
+        "coavailable": 2,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 1.0
+      },
+      "CTRL": {
+        "n": 2,
+        "same": 1,
+        "opposite": 1,
+        "pairs": 2,
+        "coavailable": 2,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.5
+      },
+      "FM": {
+        "n": 0,
+        "same": 0,
+        "opposite": 0,
+        "pairs": 2,
+        "coavailable": 0,
+        "missing_pairs": 2,
+        "ties": 0,
+        "proportion": null
+      }
+    },
+    "unfamiliar": {
+      "d": {
+        "n": 17,
+        "same": 16,
+        "opposite": 1,
+        "pairs": 17,
+        "coavailable": 17,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.9411764705882353
+      },
+      "CTRL": {
+        "n": 17,
+        "same": 13,
+        "opposite": 4,
+        "pairs": 17,
+        "coavailable": 17,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.7647058823529411
+      },
+      "FM": {
+        "n": 11,
+        "same": 11,
+        "opposite": 0,
+        "pairs": 17,
+        "coavailable": 11,
+        "missing_pairs": 6,
+        "ties": 0,
+        "proportion": 1.0
+      }
+    }
+  },
+  "targets": {
+    "pairs": 8,
+    "branches": 16,
+    "J": {
+      "N": 6,
+      "pair": 0,
+      "other": 2
+    },
+    "FM_ab": 10,
+    "frames": 32,
+    "shared": 32,
+    "A_available": 32,
+    "B_available": 32,
+    "A_discovery": 32,
+    "A_holdout": 32,
+    "B_response_windows": 0,
+    "stable_opposites": null,
+    "metrics": {
+      "d": {
+        "n": 8,
+        "same": 7,
+        "opposite": 1,
+        "pairs": 8,
+        "coavailable": 8,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.875
+      },
+      "CTRL": {
+        "n": 8,
+        "same": 7,
+        "opposite": 1,
+        "pairs": 8,
+        "coavailable": 8,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.875
+      },
+      "FM": {
+        "n": 5,
+        "same": 5,
+        "opposite": 0,
+        "pairs": 8,
+        "coavailable": 5,
+        "missing_pairs": 3,
+        "ties": 0,
+        "proportion": 1.0
+      }
+    },
+    "familiar": {
+      "d": {
+        "n": 0,
+        "same": 0,
+        "opposite": 0,
+        "pairs": 0,
+        "coavailable": 0,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": null
+      },
+      "CTRL": {
+        "n": 0,
+        "same": 0,
+        "opposite": 0,
+        "pairs": 0,
+        "coavailable": 0,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": null
+      },
+      "FM": {
+        "n": 0,
+        "same": 0,
+        "opposite": 0,
+        "pairs": 0,
+        "coavailable": 0,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": null
+      }
+    },
+    "unfamiliar": {
+      "d": {
+        "n": 8,
+        "same": 7,
+        "opposite": 1,
+        "pairs": 8,
+        "coavailable": 8,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.875
+      },
+      "CTRL": {
+        "n": 8,
+        "same": 7,
+        "opposite": 1,
+        "pairs": 8,
+        "coavailable": 8,
+        "missing_pairs": 0,
+        "ties": 0,
+        "proportion": 0.875
+      },
+      "FM": {
+        "n": 5,
+        "same": 5,
+        "opposite": 0,
+        "pairs": 8,
+        "coavailable": 5,
+        "missing_pairs": 3,
+        "ties": 0,
+        "proportion": 1.0
+      }
+    }
+  },
+  "observations": {
+    "full_hits": 8,
+    "initial_hits": 8.0,
+    "margin": 0.1489098577152942,
+    "attenuation": 0.033309800876456463,
+    "errors": 0,
+    "ties": 0,
+    "max_regret": null,
+    "DS_intervals": null
+  },
+  "spending": {
+    "shared_weight": {
+      "attempts": 4,
+      "completed": 4,
+      "failed": 0,
+      "reserved_seconds": 102.0384259223938,
+      "failed_seconds": 0
+    },
+    "cpu_relay": {
+      "attempts": 32,
+      "completed": 32,
+      "failed": 0,
+      "reserved_seconds": 1596.5767152309418,
+      "failed_seconds": 0
+    },
+    "native_forward": {
+      "attempts": 24,
+      "completed": 8,
+      "failed": 16,
+      "reserved_seconds": 206.99596333503723,
+      "failed_seconds": 5.863224267959595
+    },
+    "gpu_seconds": 309.03438925743103,
+    "cpu_worker_seconds": 1596.5767152309418,
+    "new_training_heads": 0,
+    "new_optimizer_steps": 0,
+    "new_autonomous_episodes": 0,
+    "unused_training_updates": 12000,
+    "unused_head_cap": 4,
+    "unused_primary": 1680,
+    "unused_conditional_repeat": 1680
+  },
+  "primary": null,
+  "repeat": null,
+  "status": "protocol_stop_before_training"
+}

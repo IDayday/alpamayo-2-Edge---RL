@@ -1,5 +1,5 @@
 {
-  "current": "HOLDOUT",
+  "current": "E4A",
   "nodes": {
     "E1": {
       "completed": "2026-12-27T16:37:51+00:00",
@@ -25,6 +25,11 @@
       "completed": "2026-12-27T16:49:24+00:00",
       "report": "E2/REPORT.md",
       "passed": false
+    },
+    "E4A": {
+      "completed": "2026-12-27T16:52:51+00:00",
+      "report": "E4/REPORT.md",
+      "passed": true
     }
   },
   "budget": {
