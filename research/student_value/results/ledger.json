@@ -59,5 +59,11 @@
     "reason": "已归档训练、原生面板和配对估计。",
     "evidence": "research/student_value/results/S2/analysis/contrasts.json",
     "utc": "2026-12-27T07:59:08.100180+00:00"
+  },
+  "S2": {
+    "outcome": "inconclusive",
+    "reason": "未建立主估计器同时优于匹配随机和最近示范的证据。 沿用 S1 预定修正进入 L3，不追加搜索。",
+    "evidence": "research/student_value/results/S2/decision.json",
+    "utc": "2026-12-27T07:59:18.190059+00:00"
   }
 }
