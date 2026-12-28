@@ -13,5 +13,5 @@ if __name__=='__main__':
  with torch.inference_mode():
   loss,terms=step_loss(h,batch,denoising_ids(4,1),cfg)
   if not torch.isfinite(loss):raise ValueError('native contract loss nonfinite')
- put(WORK/'contract/native_forward.json',dict(state='done',roles=['repair','retain'],loss=float(loss),terms=terms.tolist(),global_denominator=8,new_optimizer_updates=0,mask_dimensions=5,control_dimensions=41,allocated_bytes=torch.cuda.memory_allocated(),worker=os.uname().nodename,time=time.time()))
+ put(WORK/'contract/native_forward.json',dict(state='done',roles=['repair','retain'],loss=float(loss),terms=terms.tolist(),training_global_denominator=8,forward_examples=2,forward_mean_denominator=2,new_optimizer_updates=0,mask_dimensions=5,control_dimensions=41,allocated_bytes=torch.cuda.memory_allocated(),worker=os.uname().nodename,time=time.time()))
  print('native paired role forward completed without optimizer updates')

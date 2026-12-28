@@ -1,0 +1,30 @@
+{
+  "S": {
+    "discovered": 29,
+    "sources": 17,
+    "confirmed": 21,
+    "confirmed_sources": 13,
+    "pass_gate": true,
+    "coverage_threshold": 6,
+    "source_threshold": 4,
+    "repeat_fraction": [
+      2,
+      3
+    ],
+    "confirmed_source_threshold": 3
+  },
+  "R": {
+    "discovered": 5,
+    "sources": 3,
+    "confirmed": 4,
+    "confirmed_sources": 3,
+    "pass_gate": false,
+    "coverage_threshold": 6,
+    "source_threshold": 4,
+    "repeat_fraction": [
+      2,
+      3
+    ],
+    "confirmed_source_threshold": 3
+  }
+}

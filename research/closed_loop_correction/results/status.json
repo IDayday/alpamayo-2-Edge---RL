@@ -1,21 +1,45 @@
 {
-  "updated": "2026-12-28T15:24:45Z",
+  "updated": "2026-12-28T15:28:04Z",
   "nodes": {
     "INDEX": "done",
     "SIM": "implemented",
     "LEARN": "original paired slots and native loss semantics ready",
     "G1_d": "running",
     "G2_d": "conditional pipeline",
-    "G1_v": "running",
-    "G2_v": "running"
+    "G1_v": "done",
+    "G2_v": "done",
+    "GATES": "computed"
   },
-  "phase": "validation",
-  "tasks": {
-    "pending": 0,
-    "running": 22,
-    "retry": 0,
-    "done": 316,
-    "blocked": 0
+  "phase": "GATES",
+  "gates": {
+    "S": {
+      "discovered": 29,
+      "sources": 17,
+      "confirmed": 21,
+      "confirmed_sources": 13,
+      "pass_gate": true,
+      "coverage_threshold": 6,
+      "source_threshold": 4,
+      "repeat_fraction": [
+        2,
+        3
+      ],
+      "confirmed_source_threshold": 3
+    },
+    "R": {
+      "discovered": 5,
+      "sources": 3,
+      "confirmed": 4,
+      "confirmed_sources": 3,
+      "pass_gate": false,
+      "coverage_threshold": 6,
+      "source_threshold": 4,
+      "repeat_fraction": [
+        2,
+        3
+      ],
+      "confirmed_source_threshold": 3
+    }
   },
-  "training_allowed": false
+  "training_allowed": true
 }
