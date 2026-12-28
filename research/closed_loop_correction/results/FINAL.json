@@ -311,5 +311,47 @@
     "valid_simulations": 1458,
     "formal_episodes": 1120,
     "formal_retries": 0
-  }
+  },
+  "gates": {
+    "S": {
+      "discovered": 29,
+      "sources": 17,
+      "confirmed": 21,
+      "confirmed_sources": 13,
+      "pass_gate": true,
+      "coverage_threshold": 6,
+      "source_threshold": 4,
+      "repeat_fraction": [
+        2,
+        3
+      ],
+      "confirmed_source_threshold": 3
+    },
+    "R": {
+      "discovered": 5,
+      "sources": 3,
+      "confirmed": 4,
+      "confirmed_sources": 3,
+      "pass_gate": false,
+      "coverage_threshold": 6,
+      "source_threshold": 4,
+      "repeat_fraction": [
+        2,
+        3
+      ],
+      "confirmed_source_threshold": 3
+    }
+  },
+  "skipped_nodes": {
+    "G3_repeat_training": {
+      "state": "skipped",
+      "reason": "R coverage is 5 cases and 3 sources; preregistered minimum is 6 cases and 4 sources"
+    },
+    "B_local_and_B_training": {
+      "state": "skipped",
+      "reason": "repeat route not eligible; H3b remains unmeasured"
+    }
+  },
+  "stop_condition": "All protocol-permitted tasks completed; retain N under the preregistered safety veto",
+  "technical_blockers": []
 }
