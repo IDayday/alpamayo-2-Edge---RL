@@ -47,9 +47,14 @@ def train(name):
   h.train(v['mode']);random.setstate(v['python']);np.random.set_state(v['numpy']);torch.set_rng_state(v['cpu']);torch.cuda.set_rng_state(v['cuda'])
  put(d/f'initialization_rank{rank}.json',dict(source='RC102/u10000',seed=int(name.split('_')[-1]),resume_step=start,mode=h.training,recipe=cfg))
  for k in range(start+1,3001):
-  if k%20==1:guard()
+  if k%20==1:
+   guard();deadline=float(os.environ.get('G_DEADLINE','0'))
+   halt=torch.tensor(int(bool(deadline and time.time()>=deadline-180)),device='cuda');dist.all_reduce(halt)
+   if halt.item():
+    commit(k-1,h,m,d);break
   b={n:t.index_select(0,clock[k-1]).cuda(non_blocking=True)for n,t in data.items()};loss,terms=step_loss(h,b,denoising_ids(4,k),cfg);loss.backward();gn=m.step(rate(k,cfg));append(d/f'steps_rank{rank}.jsonl',dict(k=k,rank=rank,loss=float(loss.detach()),terms=terms.tolist(),gnorm=float(gn),lr=rate(k,cfg),batch=part['batches'][k-1],phase=denoising_ids(4,k,'cpu').tolist(),optimizer_step=float(m.opt.state[m.master]['step'])))
   if k%500==0:commit(k,h,m,d)
  dist.destroy_process_group()
+ if not(d/'3000.pt').exists():raise InterruptedError('temporary allocation drained at full paired checkpoint')
 if __name__=='__main__':
  sys.path.insert(0,str(P.parent/'plugin'));rank=int(os.environ['LOCAL_RANK']);train(sys.argv[1])

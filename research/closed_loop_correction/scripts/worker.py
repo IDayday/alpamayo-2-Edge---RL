@@ -31,6 +31,9 @@ def stop(p):
 def run(port):
  def interrupted(*_):raise InterruptedError('lane stopped')
  signal.signal(signal.SIGTERM,interrupted)
+ deadline=float(os.environ.get('G_DEADLINE','0'))
+ if deadline:
+  signal.signal(signal.SIGALRM,interrupted);signal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()-120))
  gpu=os.environ['CUDA_VISIBLE_DEVICES'];work=WORK/'lanes'/str(port);work.mkdir(parents=True,exist_ok=True)
  anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')}
  procs=[]
@@ -50,6 +53,7 @@ def run(port):
   while True:
    guard()
    if (work/'DRAIN').exists():return
+   if deadline and time.time()>=deadline-1800:return
    t=claim_task()
    if t is None:
     if (WORK/'FINAL.json').exists()or time.time()-idle>1800:return

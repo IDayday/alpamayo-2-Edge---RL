@@ -36,6 +36,11 @@ def run(request):
  p=WORK/'features'/(row['name']+'.pt');p.parent.mkdir(parents=True,exist_ok=True);torch.save(o,p)
  put(WORK/'labels'/(row['name']+'.json'),row)
 if __name__=='__main__':
+ import signal
+ deadline=float(os.environ.get('G_DEADLINE','0'))
+ if deadline:
+  def end_grant(*_):raise InterruptedError('temporary allocation expires')
+  signal.signal(signal.SIGALRM,end_grant);signal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()-120))
  sys.path.insert(0,str(P.parent/'plugin'))
  model=es.load(os.environ['WE_MODEL']);model.expert.load_state_dict(torch.load(js(P/'rcsd/rc102_long_1221/train/u10000/policy.json')['snapshot'],map_location='cpu',weights_only=True,mmap=True))
  for q in js(Path(sys.argv[1])):run(q)

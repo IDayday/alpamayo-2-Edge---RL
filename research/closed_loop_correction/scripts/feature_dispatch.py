@@ -10,12 +10,12 @@ def execute(requests,ordinary=False):
   with lock(WORK/'feature.lock'):
    while remaining:
     guard();placed=False
-    for host in dispatch.HOSTS:
+    for host in dispatch.hosts():
      m=dispatch.sample(host)
      for line in m['gpu'].strip().splitlines():
       gpu,free,load=map(int,line.split(','))
       if free<26000:continue
-      cmd='source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/feature_worker.py" '+shlex.quote(str(path))
+      cmd='export G_DEADLINE='+str(dispatch.deadline_for(host))+';source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/feature_worker.py" '+shlex.quote(str(path))
       with open(WORK/'labels/feature.log','a')as log:
        rc=subprocess.run(dispatch.SSH+[host,cmd],stdout=log,stderr=subprocess.STDOUT).returncode
       if rc:raise RuntimeError('feature materialization failed; frozen observation inputs preserved')

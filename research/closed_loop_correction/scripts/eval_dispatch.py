@@ -6,7 +6,7 @@ def blocks(table):
  pending=[k for k in table if not(WORK/'evaluation'/k/'complete.json').exists()]
  with cf.ThreadPoolExecutor(max_workers=64)as pool:
   futures=[]
-  for host in dispatch.HOSTS:
+  for host in dispatch.hosts():
    if not pending:break
    meter=dispatch.sample(host)
    for line in meter['gpu'].splitlines():
@@ -14,7 +14,7 @@ def blocks(table):
     while free>=34000 and pending:
      # Each lane atomically claims complete blocks, never individual arms.
      port=next(x for x in range(30900,31900)if not(WORK/'lanes'/str(x)).exists());(WORK/'lanes'/str(port)).mkdir(parents=True)
-     cmd='source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/eval_worker.py" '+str(port)
+     cmd='export G_DEADLINE='+str(dispatch.deadline_for(host))+';source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/eval_worker.py" '+str(port)
      def call(host=host,cmd=cmd,port=port):
       with open(WORK/'lanes'/str(port)/'launch.log','a')as log:return subprocess.run(dispatch.SSH+[host,cmd],stdout=log,stderr=subprocess.STDOUT).returncode
      futures.append(pool.submit(call));free-=32000;pending.pop()

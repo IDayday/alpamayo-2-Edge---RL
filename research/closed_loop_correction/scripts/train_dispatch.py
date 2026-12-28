@@ -11,7 +11,7 @@ def execute(runs,budget,nodes):
    guard()
    for name in list(pending):
     if(WORK/'training'/name/'3000.pt').exists():pending.remove(name)
-   for host in dispatch.HOSTS:
+   for host in dispatch.hosts():
     if not pending:break
     m=dispatch.sample(host)
     busy={g for _,h,gg in running.values() if h==host for g in gg}
@@ -23,7 +23,7 @@ def execute(runs,budget,nodes):
     cards.sort(key=lambda x:-x[1])
     while pending and len(cards)>=2 and free_ram>=112640:
      gpu=[x[0]for x in cards[:2]];cards=cards[2:];name=pending.pop(0);free_ram-=102400
-     command='source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+','.join(map(str,gpu))+';bash "$P/env.sh" -m torch.distributed.run --standalone --nproc_per_node=2 "$CODE/train.py" '+shlex.quote(name)
+     command='export G_DEADLINE='+str(dispatch.deadline_for(host))+';source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+','.join(map(str,gpu))+';bash "$P/env.sh" -m torch.distributed.run --standalone --nproc_per_node=2 "$CODE/train.py" '+shlex.quote(name)
      def call(host=host,command=command,name=name):
       with open(WORK/'training'/name/'launch.log','a')as log:return subprocess.run(dispatch.SSH+[host,command],stdout=log,stderr=subprocess.STDOUT).returncode
      running[name]=(pool.submit(call),host,gpu)

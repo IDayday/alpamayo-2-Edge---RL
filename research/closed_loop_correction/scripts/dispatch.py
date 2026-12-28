@@ -1,8 +1,22 @@
 """Memory-based lane admission, shared reservations, and 600-second resource sampling."""
 from common import *
 import subprocess,shlex,socket
-HOSTS=['zhangt-tsinghua-worker-1','vlawm-tsinghua-zt4']
-if not(WORK/'WORKER9_PREPARING').exists():HOSTS.insert(0,'zhangt-tsinghua-worker-9')
+def deadline_for(host):
+ for p in (WORK/'authorization').glob('*.json'):
+  a=js(p)
+  if isinstance(a,dict)and a.get('host')==host and a.get('until'):return a['until']
+ return 0
+
+def hosts():
+ out=[]
+ for record in js(WORK/'authorization/resources.json'):
+  alias=record['alias']
+  if record.get('preparing')and(WORK/record['preparing']).exists():continue
+  until=deadline_for(alias)
+  if until and time.time()>=until-1800:continue
+  out.append(alias)
+ return out
+HOSTS=hosts()
 RESERVE=32000;MARGIN=2000
 LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=True)
 SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
@@ -27,7 +41,7 @@ def start():
  policy=js('/mnt/project/server_dispatch_policy.json')
  assert policy['core_dynamic_dispatch_policy']['monitor_and_reschedule_interval_seconds']==600
  with lock(LEASES/'dispatch.lock',True):
-  for host in HOSTS:
+  for host in hosts():
    if needed<=len(active):break
    try:meter=sample(host)
    except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='unavailable',error=type(e).__name__));continue
@@ -41,7 +55,7 @@ def start():
    if path.exists() and js(path)!=observed:raise PermissionError('container rebuilt during this run')
    if not path.exists():put(path,observed)
    append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='sample',gpu=meter['gpu']))
-   for line in meter['gpu'].strip().splitlines():
+   for line in sorted(meter['gpu'].strip().splitlines(),key=lambda s:(int(s.split(',')[2]),-int(s.split(',')[1]))):
     gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu]
     # Resident memory already appears in free. Reserve capacity for starting jobs only.
     waiting=sum(RESERVE for a in team)
@@ -49,7 +63,8 @@ def start():
     while left>=RESERVE+MARGIN and len(active)<needed:
      port=next(p for p in range(30100,30900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
      rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)
-     script='source '+shlex.quote(str(WORK/'env'))+'; export CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote("import json,time;json.dump(dict(rc="+'"$rc"'+",time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))")
+     deadline=deadline_for(host)
+     script='export G_DEADLINE='+str(deadline)+'; source '+shlex.quote(str(WORK/'env'))+'; export CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote("import json,time;json.dump(dict(rc="+'"$rc"'+",time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))")
      # Preserve exact child exit without depending on SSH transport lifetime.
      boot="import subprocess;f=open("+repr(str(lane/'launcher.log'))+",'ab');p=subprocess.Popen(['bash','--noprofile','--norc','-c',"+repr(script)+"],stdout=f,stderr=subprocess.STDOUT,start_new_session=True);print(p.pid)"
      try:
