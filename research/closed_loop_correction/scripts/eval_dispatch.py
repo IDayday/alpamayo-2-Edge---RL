@@ -4,7 +4,7 @@ import dispatch,subprocess,shlex
 
 def launch(host,gpu,port,attempt=1):
  lane=WORK/'lanes'/str(port);lane.mkdir(parents=True,exist_ok=True)
- rec=dict(host=host,gpu=gpu,port=port,time=time.time(),scope='paired_autonomous',attempt=attempt)
+ rec=dict(host=host,gpu=gpu,port=port,time=time.time(),scope='paired_autonomous',attempt=attempt,reserve=dispatch.RESERVE)
  put(lane/'launch.json',rec)
  for name in ['exit.json','ready.json','DRAIN']:(lane/name).unlink(missing_ok=True)
  finish="import sys,time,json;json.dump(dict(rc=int(sys.argv[1]),time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))"
@@ -48,8 +48,8 @@ def blocks(table):
      except Exception as e:append(WORK/'evaluation/runtime_errors.jsonl',dict(time=time.time(),event='resource_unavailable',error=type(e).__name__));continue
      append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='evaluation_600s_or_lane_exit_sample',gpu=m['gpu']))
      for line in m['gpu'].strip().splitlines():
-      gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu];left=dispatch.available_mib(free,len(team),m.get('own_mib',{}).get(str(gpu),0))
-      for replica in range(max(0,(left-2000)//32000)):candidates.append((replica,load,-free,host,gpu))
+      gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu];left=dispatch.available_mib(free,len(team),dispatch.owned_mib(m,gpu,team),dispatch.RESERVE)
+      for replica in range(max(0,(left-dispatch.MARGIN)//dispatch.RESERVE)):candidates.append((replica,load,-free,host,gpu))
     for _,_,_,host,gpu in sorted(candidates)[:max(0,len(pending)-len(active))]:
      port=next(x for x in range(30900,31900)if not(WORK/'lanes'/str(x)).exists());launch(host,gpu,port)
   status(dict(js(WORK/'status.json')['nodes'],TRAIN='done',EVAL='running'),phase='EVAL',evaluation_blocks_done=len(table)-len(pending),evaluation_blocks_total=len(table),training_allowed=False)

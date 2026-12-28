@@ -46,6 +46,11 @@ def document(final):
  cost['allocated_gpu_hours_union']=union_seconds(intervals)/3600
  cost['effective_optimizer_updates']=sum(js(p)['step']for p in(WORK/'training').glob('*/committed.json'))
  cost['optimizer_update_records']=sum(sum(bool(line.strip())for line in p.open())for p in(WORK/'training').glob('*/steps_rank0.jsonl'))
+ if(WORK/'labels/requests.json').exists():
+  requests=js(WORK/'labels/requests.json');cost['new_control_labels']=len(requests);cost['existing_observation_features_reused']=sum('cached'in q['source']for q in requests);cost['actual_observations_requiring_native_capture']=sum('payload'in q['source']for q in requests)
+ old_features={r['name']for p in(WORK/'training').glob('*/partition*.json')for r in js(p)['rows']if not r['name'].startswith('g/')}
+ cost['unchanged_training_feature_references']=len(old_features)
+ cost['reused_parent_heads']=1;cost['reused_N_endpoints']=2 if cost['autonomous_episodes']else 0
  cost['resource_scope']='per-device union of resident, model-feature and training allocation windows, including initialization and waiting; not measured compute utilization. The separate original two-example native forward has no precise allocation duration.'
  if(WORK/'control/runtime_fixes.jsonl').exists():cost['runtime_fixes']=[json.loads(l)for l in(WORK/'control/runtime_fixes.jsonl').read_text().splitlines()]
  final.update(answers=[dict(question=q,answer=a)for q,a in answers],cost=cost)
@@ -55,5 +60,5 @@ def document(final):
  for i,(q,a)in enumerate(answers,1):text+=f'{i}. **{q}**　{a}\n\n'
  if final.get('primary_evidence'):
   text+='固定主要对照 '+final['primary_comparison']+' 的配对数值如下；判定使用原始精度，不根据显示舍入修改阈值。修复与丢失分解、双向翻转及其他场景贡献见同目录的聚合表。\n\n```json\n'+json.dumps(final['primary_evidence'],ensure_ascii=False,indent=2)+'\n```\n\n'
- text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。结论仅针对本轮 NavSafe 开发道路、RC102 学生与固定专家对，不外推独立道路。达到预定停止条件后不启动新路线。\n'
+ text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。C/N 对照同时改变干预位置、可见状态和独特标签覆盖，估计整套监督替换的效果，不能唯一归因为示范更短。普通标注 B 未测时，不主张超过该替代。结论仅针对本轮 NavSafe 开发道路、RC102 学生与固定专家对，不外推独立道路。达到预定停止条件后不启动新路线。\n'
  (PLAN/'results/FINAL.md').write_text(text)

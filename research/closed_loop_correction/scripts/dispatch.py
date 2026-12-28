@@ -20,7 +20,12 @@ def hosts():
   out.append(alias)
  return out
 HOSTS=hosts()
-RESERVE=32000;MARGIN=2000
+admission=js(WORK/'authorization/admission.json')if(WORK/'authorization/admission.json').exists()else{}
+RESERVE=int(admission.get('resident_peak_mib',32000));MARGIN=int(admission.get('margin_mib',2000))
+def owned_mib(meter,gpu,team):
+ floor=int(admission.get('ready_model_floor_mib',0))
+ ready=sum((WORK/'lanes'/str(a['port'])/'ready.json').exists()for a in team)
+ return max(meter.get('own_mib',{}).get(str(gpu),0),floor*ready)
 LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=True)
 SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
 def sample(host):
@@ -91,7 +96,7 @@ def start():
    for line in sorted(meter['gpu'].strip().splitlines(),key=lambda s:(int(s.split(',')[2]),-int(s.split(',')[1]))):
     gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu]
     # Reserve latent peak growth; attributed allocations already appear in free memory.
-    left=available_mib(free,len(team),meter.get('own_mib',{}).get(str(gpu),0))
+    left=available_mib(free,len(team),owned_mib(meter,gpu,team),RESERVE)
     while left>=RESERVE+MARGIN and len(active)<needed:
      port=next(p for p in range(30100,30900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
      rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)

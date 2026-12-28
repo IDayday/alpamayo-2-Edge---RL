@@ -19,6 +19,9 @@ def run():
     status(dict(js(WORK/'status.json')['nodes'],FINAL='done'),phase='FINAL',training_allowed=False)
     publish('Complete pending final correction-study publication');put(WORK/'FINAL_PUBLISHED',dict(time=time.time()))
    return
+  if (WORK/'TRAIN_PUBLISHED').exists()and(WORK/'frozen/training.json').exists():
+   from evaluate import run as evaluate
+   evaluate(js(WORK/'frozen/training.json')['budget'],js(WORK/'status.json')['nodes']);return
   if not(WORK/'inventory/anchors.json').exists():anchors,meta=build()
   else:anchors=js(WORK/'inventory/anchors.json');meta=js(WORK/'inventory/summary.json')
   nodes=js(WORK/'status.json')['nodes']if(WORK/'status.json').exists()else{}
