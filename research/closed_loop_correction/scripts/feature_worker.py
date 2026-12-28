@@ -24,17 +24,28 @@ def context(q):
  ticks=q['ticks'];a=ticks[0];theta=a['heading'];xy=np.array([r['position'][:2]for r in ticks])-a['position'][:2];xy=xy@np.array([[math.cos(theta),-math.sin(theta)],[math.sin(theta),math.cos(theta)]])
  st=np.column_stack([xy,[math.remainder(r['heading']-theta,2*math.pi)for r in ticks],[r['speed']for r in ticks]])
  delta=a.get('controller_pre')
- if delta is None:delta=-.6*q['previous']['control']['commanded_steering']if q['previous']else 0.
+ if delta is None:
+  previous=q['previous']
+  if previous and 'commanded_steering'in previous['control']:delta=-.6*previous['control']['commanded_steering']
+  elif q['frame']==8 and (previous is None or previous['control'].get('execution_mode')=='replay'):delta=0.
+  else:raise ValueError('missing actual pre-controller steering state')
  commands=[[r['control']['commanded_steering'],r['control']['commanded_acceleration']]for r in ticks]
  return [delta]+st.ravel().tolist()+sum(commands,[])+[1]*5+[r['control']['target_speed_mps']for r in ticks]
 
-def run(request):
+def materialize(request):
+ global model
  if (WORK/'labels'/request['name']).with_suffix('.json').exists():return
+ if 'cached'not in request['source']and model is None:
+  model=es.load(os.environ['WE_MODEL']);model.expert.load_state_dict(torch.load(js(P/'rcsd/rc102_long_1221/train/u10000/policy.json')['snapshot'],map_location='cpu',weights_only=True,mmap=True))
  o=feature(request['source']['cached'])if'cached'in request['source']else capture(model,js(request['source']['payload']))
  row=dict(name=request['name'],owner=request['owner'],role='repair',f=request['frame'],ctx=context(request),xy=[])
  _,_,alpha,base,_=jactrl([(row,1.)],[o]);row.update(alpha=alpha[0].tolist(),base=base[0].tolist())
  p=WORK/'features'/(row['name']+'.pt');p.parent.mkdir(parents=True,exist_ok=True);torch.save(o,p)
  put(WORK/'labels'/(row['name']+'.json'),row)
+def run(request):
+ try:
+  with lock(WORK/'feature_leases'/(request['name']+'.lock')):materialize(request)
+ except BlockingIOError:pass
 if __name__=='__main__':
  import signal
  deadline=float(os.environ.get('G_DEADLINE','0'))
@@ -42,5 +53,5 @@ if __name__=='__main__':
   def end_grant(*_):raise InterruptedError('temporary allocation expires')
   signal.signal(signal.SIGALRM,end_grant);signal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()-120))
  sys.path.insert(0,str(P.parent/'plugin'))
- model=es.load(os.environ['WE_MODEL']);model.expert.load_state_dict(torch.load(js(P/'rcsd/rc102_long_1221/train/u10000/policy.json')['snapshot'],map_location='cpu',weights_only=True,mmap=True))
+ model=None
  for q in js(Path(sys.argv[1])):run(q)
