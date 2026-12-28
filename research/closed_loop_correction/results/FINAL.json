@@ -299,5 +299,17 @@
         "detail": "At the initial frame 8 only, the preceding replay has no tracker command and the actual uncalled controller starts at zero steering. Other missing controller states remain errors. Completed valid labels retained."
       }
     ]
+  },
+  "research_summary": {
+    "decision": "retain_N",
+    "global_ds_evidence": "未决；未达到正向或反向 Use",
+    "target_learning_evidence": "未通过 Local",
+    "application": "预定安全与保持否决",
+    "next_priority": "解释 K 域安全与旧能力保持退化；不追加本轮试验",
+    "new_training_heads": 2,
+    "effective_updates": 6000,
+    "valid_simulations": 1458,
+    "formal_episodes": 1120,
+    "formal_retries": 0
   }
 }
