@@ -22,6 +22,11 @@
     "structure": 1,
     "other": 1
   },
+  "student_after_last_at_least_15": {
+    "S": 29,
+    "R": 5
+  },
+  "nominal_comparable": 5,
   "observed_mechanisms": {
     "timing": 13,
     "duration": 8,
@@ -29,7 +34,7 @@
     "I": 3,
     "WI": 0
   },
-  "physical_tasks": 224,
+  "physical_tasks": 338,
   "terminations": {
     "contact_at_fault": 98,
     "off_drivable": 37,

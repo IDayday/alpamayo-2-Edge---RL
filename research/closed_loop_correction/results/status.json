@@ -1,21 +1,15 @@
 {
-  "updated": "2026-12-28T15:16:16Z",
+  "updated": "2026-12-28T15:20:39Z",
   "nodes": {
     "INDEX": "done",
     "SIM": "implemented",
-    "LEARN": "pending contract adaptation",
-    "G1_d": "running",
-    "G2_d": "conditional pipeline",
+    "LEARN": "original paired slots and native loss semantics ready",
+    "G1_d": "done",
+    "G2_d": "done",
     "G1_v": "running",
-    "G2_v": "running"
+    "G2_v": "running",
+    "LOCK1": "computed"
   },
-  "phase": "validation",
-  "tasks": {
-    "pending": 82,
-    "running": 32,
-    "retry": 0,
-    "done": 224,
-    "blocked": 0
-  },
+  "phase": "LOCK1",
   "training_allowed": false
 }

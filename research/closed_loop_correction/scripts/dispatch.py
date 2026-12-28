@@ -7,6 +7,9 @@ def deadline_for(host):
   if isinstance(a,dict)and a.get('host')==host and a.get('until'):return a['until']
  return 0
 
+def renderer_for(host):
+ return next((a.get('renderer','renderer.sh')for a in js(WORK/'authorization/resources.json')if a['alias']==host),'renderer.sh')
+
 def hosts():
  out=[]
  for record in js(WORK/'authorization/resources.json'):
@@ -58,13 +61,14 @@ def start():
    for line in sorted(meter['gpu'].strip().splitlines(),key=lambda s:(int(s.split(',')[2]),-int(s.split(',')[1]))):
     gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu]
     # Resident memory already appears in free. Reserve capacity for starting jobs only.
-    waiting=sum(RESERVE for a in team)
+    waiting=sum(RESERVE for a in team if not(WORK/'lanes'/str(a['port'])/'ready.json').exists())
     left=free-waiting
     while left>=RESERVE+MARGIN and len(active)<needed:
      port=next(p for p in range(30100,30900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
      rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)
+     renderer=renderer_for(host)
      deadline=deadline_for(host)
-     script='export G_DEADLINE='+str(deadline)+'; source '+shlex.quote(str(WORK/'env'))+'; export CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote("import json,time;json.dump(dict(rc="+'"$rc"'+",time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))")
+     script='export G_DEADLINE='+str(deadline)+'; source '+shlex.quote(str(WORK/'env'))+'; export RENDERER='+shlex.quote(renderer)+' CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote("import json,time;json.dump(dict(rc="+'"$rc"'+",time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))")
      # Preserve exact child exit without depending on SSH transport lifetime.
      boot="import subprocess;f=open("+repr(str(lane/'launcher.log'))+",'ab');p=subprocess.Popen(['bash','--noprofile','--norc','-c',"+repr(script)+"],stdout=f,stderr=subprocess.STDOUT,start_new_session=True);print(p.pid)"
      try:
