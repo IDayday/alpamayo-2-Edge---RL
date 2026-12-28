@@ -20,12 +20,12 @@ def conclude(records,nodes):
   for order in design.ORDERS:
    rr=[r for r in records if r['arm']==arm and r['order']==order];k=sum(not r['success']for r in rr if r['case']in groups['K']);u=sum(r['success']for r in rr if r['case']in groups['U'])
    if sum(r['success']for r in rr)!=221+u-k:raise ValueError('autonomous success decomposition mismatch')
-   totals[arm+'_'+order]=dict(repaired=u,lost=k,success=221+u-k,strict=sum(r['strict']for r in rr),fault=sum(r['fault']for r in rr),any_contact=sum(r['contacts']>0 for r in rr))
+   totals[arm+'_'+order]=dict(mean_ds=sum(r['DS']for r in rr)/len(rr),repaired=u,lost=k,success=221+u-k,strict=sum(r['strict']for r in rr),fault=sum(r['fault']for r in rr),any_contact=sum(r['contacts']>0 for r in rr))
    group_counts[arm+'_'+order]={}
    for group,cases in groups.items():
     rows=[r for r in rr if r['case']in cases]
     if not rows:continue
-    group_counts[arm+'_'+order][group]=dict(cases=len(rows),success=sum(r['success']for r in rows),strict=sum(r['strict']for r in rows),fault=sum(r['fault']for r in rows),any_contact=sum(r['contacts']>0 for r in rows),repaired=sum(r['success']for r in rows if r['case']in groups['U']),lost=sum(not r['success']for r in rows if r['case']in groups['K']))
+    group_counts[arm+'_'+order][group]=dict(cases=len(rows),mean_ds=sum(r['DS']for r in rows)/len(rows),success=sum(r['success']for r in rows),strict=sum(r['strict']for r in rows),fault=sum(r['fault']for r in rows),any_contact=sum(r['contacts']>0 for r in rows),repaired=sum(r['success']for r in rows if r['case']in groups['U']),lost=sum(not r['success']for r in rows if r['case']in groups['K']))
  def compare(x,y):
   key=x+'-'+y;changes[key]={};flips[key]={}
   for g,cases in groups.items():
@@ -71,6 +71,7 @@ def conclude(records,nodes):
  if 'B'in arms and changes['B-D']['R_B']['local']:states['H3b']='反向支持'
  states['H3c']='支持'if main['use']else'反向支持'if checks['N-'+method]['use']else'未达预定应用量级'if changes[method+'-N']['full']['interval'][1]<1.else'未决'
  primary={group:changes[method+'-N'][group]for group in ['full','T','U','K']}
+ primary['target_only_scale']=dict(target_cases=len(target),full_panel_cases=280,target_ds_needed_for_full_plus_one_if_all_other_cases_unchanged=280/len(target))
  mechanisms=js(PLAN/'results/mechanisms.json');finish=dict(state='FINAL',route=route,findings=findings,mechanisms=mechanisms,budget=js(WORK/'frozen/training.json')['budget'],hypothesis_states=states,primary_comparison=method+'-N',primary_evidence=primary,replacement_of_N=bool(main['use']and not main['veto']and not main['unresolved_risk']),deployment_authorized=False)
  put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)
  text='# 最终研究判定\n\n介入时机、多专家与间隔机制分别按固定动作流的复现门判定，训练后自主增益按同批全量配对判据判定。\n\n'+json.dumps(finish,ensure_ascii=False,indent=2)+'\n\n全部比较、修复与旧成功丢失、严格成功、责任接触、目标组和其他组的贡献见 effects.json。完整逐回合证据留在服务器。两个训练顺序及同库动作流均不能代表独立道路。\n\n唯一后续方向为'+next_+'本轮不自动执行新的课题。\n'
