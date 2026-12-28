@@ -62,4 +62,7 @@ if __name__=='__main__':
  if deadline:
   def expired(*_):raise InterruptedError('temporary resource hard boundary; last committed paired state retained')
   signal.signal(signal.SIGALRM,expired);signal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()-120))
- sys.path.insert(0,str(P.parent/'plugin'));rank=int(os.environ['LOCAL_RANK']);train(sys.argv[1])
+ sys.path.insert(0,str(P.parent/'plugin'));rank=int(os.environ['LOCAL_RANK'])
+ if rank==0:
+  with lock(WORK/'training'/sys.argv[1]/'train.lock'):train(sys.argv[1])
+ else:train(sys.argv[1])

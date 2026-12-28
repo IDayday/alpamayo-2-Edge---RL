@@ -17,7 +17,7 @@ def execute(requests,ordinary=False):
       gpu,free,load=map(int,line.split(','))
       for replica in range(max(0,(free-2000)//26000)):candidates.append((replica,load,-free,host,gpu))
     candidates.sort()
-    if not candidates:time.sleep(10);continue
+    if not candidates:time.sleep(600);continue
     bins=[[]for _ in range(min(len(remaining),len(candidates)))]
     for i,q in enumerate(remaining):bins[i%len(bins)].append(q)
     for (_,_,_,host,gpu),rows in zip(candidates,bins):

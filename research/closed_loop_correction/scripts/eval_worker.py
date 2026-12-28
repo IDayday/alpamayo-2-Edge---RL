@@ -15,10 +15,11 @@ def next_task():
  for key,seq in TABLE.items():
   d=WORK/'evaluation'/key
   if(d/'complete.json').exists():continue
+  if(d/'assignment.json').exists()and js(d/'assignment.json')['port']!=port:continue
   try:
    lease=lock(d/'lease');lease.__enter__()
   except BlockingIOError:continue
-  retained.append(lease);current=key;ids=[enqueue(j['case'],'d',[],kind='autonomous',head=j['head'])for j in seq];put(d/'tasks.json',ids);return next_task()
+  retained.append(lease);put(d/'assignment.json',dict(port=port,worker=os.uname().nodename,gpu=os.environ['CUDA_VISIBLE_DEVICES']));current=key;ids=[enqueue(j['case'],'d',[],kind='autonomous',head=j['head'])for j in seq];put(d/'tasks.json',ids);return next_task()
  raise StopIteration('all remaining blocks already claimed')
 if __name__=='__main__':
  port=int(sys.argv[1]);retained=[];worker.claim_task=next_task

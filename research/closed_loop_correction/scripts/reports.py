@@ -66,5 +66,6 @@ def validation(plans,mapping,gates):
   tab[kind]=dict(discovered=len(panel),confirmed=len(confirmed),confirmed_sources=len({panel[c]for c in confirmed}),passed=passed)
  put(PLAN/'results/mechanisms.json',tab)
  for stage,g in [('G1','S'),('G2','R')]:
-  with(PLAN/'results'/stage/'REPORT.md').open('a')as f:f.write('\n## 固定动作流复现\n\n'+json.dumps(gates[g],ensure_ascii=False,indent=2)+'\n\n'+json.dumps(tab,ensure_ascii=False,indent=2)+'\n')
+  path=PLAN/'results'/stage/'REPORT.md';base=path.read_text().split('\n## 固定动作流复现')[0]
+  path.write_text(base+'\n## 固定动作流复现\n\n'+json.dumps(gates[g],ensure_ascii=False,indent=2)+'\n\n'+json.dumps(tab,ensure_ascii=False,indent=2)+'\n')
  return tab

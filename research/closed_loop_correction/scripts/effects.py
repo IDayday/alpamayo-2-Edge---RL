@@ -3,6 +3,11 @@ from common import *
 import importlib.util
 from collections import defaultdict
 
+def application_check(full,subgroups,repairs,unresolved):
+ use=full['stable']and full['mean']['ds']>=1. and repairs and full['mean']['strict']>=0 and full['mean']['fault']<=0
+ veto=any(g.get('mean',{}).get('fault',0)>0 or g.get('mean',{}).get('strict',0)<0 for g in subgroups.values())or not repairs or subgroups['K']['mean']['success']<0
+ return dict(use=bool(use),veto=bool(veto),unresolved_risk=bool(unresolved),local=bool(subgroups['T'].get('local',False)))
+
 def conclude(records,nodes):
  source=PLAN.parent/'student_value/paired.py';spec=importlib.util.spec_from_file_location('g_paired',source);paired=importlib.util.module_from_spec(spec);spec.loader.exec_module(paired)
  with(PLAN.parent/'student_value/results/S1/bank/panel.csv').open()as f:panel=list(csv.DictReader(f))
@@ -42,10 +47,8 @@ def conclude(records,nodes):
    changes[key][g]=z
   z=changes[key]['full'];ug=changes[key]['U'];kg=changes[key]['K'];tg=changes[key]['T']
   repairs=all(totals[x+'_'+o]['repaired']>=totals[y+'_'+o]['repaired']for o in design.ORDERS)
-  use=z['stable']and z['mean']['ds']>=1. and repairs and z['mean']['strict']>=0 and z['mean']['fault']<=0
-  veto=any(changes[key][g].get('mean',{}).get('fault',0)>0 or changes[key][g].get('mean',{}).get('strict',0)<0 for g in ['full','U','K','T'])or not repairs or kg['mean']['success']<0
   unresolved=any(totals[x+'_'+o]['lost']>totals[y+'_'+o]['lost']for o in design.ORDERS)and kg['mean']['success']>=0
-  return dict(use=bool(use),veto=bool(veto),unresolved_risk=bool(unresolved),local=bool(tg.get('local',False)))
+  return application_check(z,{g:changes[key][g]for g in ['full','U','K','T']},repairs,unresolved)
  checks={}
  for x in arms:
   for y in arms:

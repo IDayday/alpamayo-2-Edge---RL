@@ -22,20 +22,34 @@ def document(final):
  intervals={}
  for p in(WORK/'lanes').glob('*/launch.json'):
   a=js(p);end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else time.time();intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
- seconds=0
- for spans in intervals.values():
-  left=right=None
-  for a,b in sorted(spans):
-   if left is None:left,right=a,b
-   elif a<=right:right=max(right,b)
-   else:seconds+=right-left;left,right=a,b
-  if left is not None:seconds+=right-left
- cost['resident_reserved_gpu_hours_union']=seconds/3600
- cost['resource_scope']='union of per-device resident allocation windows, including initialization and waiting; not measured compute utilization'
+ def union_seconds(items):
+  total=0
+  for spans in items.values():
+   left=right=None
+   for a,b in sorted(spans):
+    if left is None:left,right=a,b
+    elif a<=right:right=max(right,b)
+    else:total+=right-left;left,right=a,b
+   if left is not None:total+=right-left
+  return total
+ cost['resident_reserved_gpu_hours_union']=union_seconds(intervals)/3600
+ for p in(WORK/'labels/jobs').glob('*/launch.json'):
+  a=js(p);requests=js(p.parent/'requests.json')
+  if not any('cached'not in q['source']for q in requests):continue
+  end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else time.time();intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
+ for p in(WORK/'training').glob('*/attempts/*/launch.json'):
+  a=js(p);d=p.parents[2]
+  end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else(d/'committed.json').stat().st_mtime if(d/'committed.json').exists()else time.time()
+  for gpu in a['gpus']:intervals.setdefault((a['host'],gpu),[]).append((a['time'],end))
+ cost['allocated_gpu_hours_union']=union_seconds(intervals)/3600
+ cost['effective_optimizer_updates']=sum(js(p)['step']for p in(WORK/'training').glob('*/committed.json'))
+ cost['optimizer_update_records']=sum(sum(bool(line.strip())for line in p.open())for p in(WORK/'training').glob('*/steps_rank0.jsonl'))
+ cost['resource_scope']='per-device union of resident, model-feature and training allocation windows, including initialization and waiting; not measured compute utilization. The separate original two-example native forward has no precise allocation duration.'
  if(WORK/'control/runtime_fixes.jsonl').exists():cost['runtime_fixes']=[json.loads(l)for l in(WORK/'control/runtime_fixes.jsonl').read_text().splitlines()]
  final.update(answers=[dict(question=q,answer=a)for q,a in answers],cost=cost)
  put(WORK/'FINAL.json',final);put(PLAN/'results/FINAL.json',final)
- text='# 最终研究判定\n\n本轮分别考察介入时机、专家协作及交还后的纠偏，并按固定准入门决定自主学习实验。详细判定与技术边界如下。\n\n'
+ duration=mechanisms.get('duration',{}).get('passed',False)
+ text='# 最终研究判定\n\n'+('延长短时介入在固定时长对照中获得复现支持。'if duration else'短时介入长度的独立增量未达到预定复现门。')+evidence('timing')+' 换专家协同：'+evidence('W')+' 训练后自主收益：'+('未测。'if application is None else'达到预定应用门；仍须结合风险判定。'if application['use']else'未达到预定应用门。')+'\n\n'
  for i,(q,a)in enumerate(answers,1):text+=f'{i}. **{q}**　{a}\n\n'
  text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。结论仅针对本轮 NavSafe 开发道路、RC102 学生与固定专家对，不外推独立道路。达到预定停止条件后不启动新路线。\n'
  (PLAN/'results/FINAL.md').write_text(text)

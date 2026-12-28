@@ -49,3 +49,28 @@ class AllocationClock(unittest.TestCase):
   self.assertTrue(accepts_task(expiry,expiry-1801))
   self.assertFalse(accepts_task(expiry,expiry-1800))
   self.assertFalse(accepts_task(expiry,expiry+1))
+
+class ScientificDecision(unittest.TestCase):
+ def fixture(self):
+  import copy
+  row=dict(stable=True,mean=dict(ds=1.,strict=0.,fault=0.,success=0.),local=True)
+  return {k:copy.deepcopy(row)for k in ['full','U','K','T']}
+ def test_application_threshold_and_reverse(self):
+  from effects import application_check
+  g=self.fixture();self.assertTrue(application_check(g['full'],g,True,False)['use'])
+  g['full']['mean']['ds']=.999999;self.assertFalse(application_check(g['full'],g,True,False)['use'])
+  g['full']['mean']['ds']=-1.;g['full']['stable']=False;self.assertFalse(application_check(g['full'],g,True,False)['use'])
+ def test_group_safety_veto(self):
+  from effects import application_check
+  g=self.fixture();g['T']['mean']['fault']=.5
+  r=application_check(g['full'],g,True,False);self.assertTrue(r['use']);self.assertTrue(r['veto'])
+ def test_order_loss_risk_is_not_erased_by_mean(self):
+  from effects import application_check
+  g=self.fixture();r=application_check(g['full'],g,True,True)
+  self.assertTrue(r['unresolved_risk']);self.assertFalse(r['veto'])
+ def test_incomplete_pair_refused(self):
+  import importlib.util
+  source=Path(__file__).parent.parent/'student_value/paired.py'
+  spec=importlib.util.spec_from_file_location('required_paired',source);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+  panel=[dict(case='a',drive='d1'),dict(case='b',drive='d2')]
+  with self.assertRaises(ValueError):m.estimate(panel,[],dict(C=1.,N=-1.),['1','2'])

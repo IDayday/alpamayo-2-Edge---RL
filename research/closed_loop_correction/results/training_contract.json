@@ -1,0 +1,44 @@
+{
+  "1222252": {
+    "global_slots": 24000,
+    "positions": {
+      "repair": 13709,
+      "prefix": 1291,
+      "retain": 9000
+    },
+    "target_repair_positions": 8660,
+    "unique_replacement_observations": 45,
+    "exposure_per_new_observation_min": 94,
+    "exposure_per_new_observation_max": 326,
+    "all_frozen_new_observations_exposed": true,
+    "unchanged_roles": [
+      "prefix",
+      "retain"
+    ],
+    "source": "frozen original N rank and update positions",
+    "short_supervision_ticks": 5,
+    "training_initialization": "RC102/u10000",
+    "planned_optimizer_steps": 3000
+  },
+  "1222251": {
+    "global_slots": 24000,
+    "positions": {
+      "repair": 13782,
+      "retain": 9000,
+      "prefix": 1218
+    },
+    "target_repair_positions": 8694,
+    "unique_replacement_observations": 45,
+    "exposure_per_new_observation_min": 93,
+    "exposure_per_new_observation_max": 327,
+    "all_frozen_new_observations_exposed": true,
+    "unchanged_roles": [
+      "prefix",
+      "retain"
+    ],
+    "source": "frozen original N rank and update positions",
+    "short_supervision_ticks": 5,
+    "training_initialization": "RC102/u10000",
+    "planned_optimizer_steps": 3000
+  }
+}
