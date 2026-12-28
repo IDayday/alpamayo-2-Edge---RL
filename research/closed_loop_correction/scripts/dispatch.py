@@ -1,0 +1,44 @@
+"""Memory-based lane admission, shared reservations, and 600-second resource sampling."""
+from common import *
+import subprocess,shlex,socket
+HOSTS=['zhangt-tsinghua-worker-1','vlawm-tsinghua-zt4']
+RESERVE=32000;MARGIN=2000
+LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=True)
+SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
+def sample(host):
+ command="python3 -c "+shlex.quote("import subprocess,json,os; print(json.dumps(dict(host=os.uname().nodename,cgroup=open('/proc/self/cgroup').read(),gpu=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True))))")
+ return json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
+def start():
+ tasks_now=tasks();needed=sum(t['state']in('pending','retry')for t in tasks_now.values())
+ active=[]
+ for p in (WORK/'lanes').glob('*/launch.json'):
+  a=js(p)
+  if (p.parent/'exit.json').exists():continue
+  active.append(a)
+ if needed<=len(active):return
+ policy=js('/mnt/project/server_dispatch_policy.json')
+ assert policy['core_dynamic_dispatch_policy']['monitor_and_reschedule_interval_seconds']==600
+ with lock(LEASES/'dispatch.lock',True):
+  for host in HOSTS:
+   if needed<=len(active):break
+   try:meter=sample(host)
+   except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='unavailable',error=type(e).__name__));continue
+   binds=[v for v in policy['container_bindings'].values()if v['pod']==meter['host']]
+   if not binds or binds[0]['uid']not in meter['cgroup']:raise PermissionError('resource binding changed')
+   append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='sample',gpu=meter['gpu']))
+   for line in meter['gpu'].strip().splitlines():
+    gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu]
+    # Resident memory already appears in free. Reserve capacity for starting jobs only.
+    waiting=sum(RESERVE for a in team if not(WORK/'lanes'/str(a['port'])/'ready.json').exists())
+    left=free-waiting
+    while left>=RESERVE+MARGIN and len(active)<needed:
+     port=next(p for p in range(30100,30900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
+     rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)
+     script='source '+shlex.quote(str(WORK/'env'))+'; export CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote("import json,time;json.dump(dict(rc="+'"$rc"'+",time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))")
+     # Preserve exact child exit without depending on SSH transport lifetime.
+     boot="import subprocess;f=open("+repr(str(lane/'launcher.log'))+",'ab');p=subprocess.Popen(['bash','--noprofile','--norc','-c',"+repr(script)+"],stdout=f,stderr=subprocess.STDOUT,start_new_session=True);print(p.pid)"
+     try:
+      pid=subprocess.check_output(SSH+[host,'python3 -c '+shlex.quote(boot)],text=True,timeout=25);rec['pid']=int(pid);put(lane/'launch.json',rec)
+     except Exception as e:put(lane/'exit.json',dict(rc=255,error=repr(e)))
+     else:active.append(rec)
+     left-=RESERVE

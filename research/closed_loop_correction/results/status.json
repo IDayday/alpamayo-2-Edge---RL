@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-28T14:37:48Z",
+  "nodes": {
+    "INDEX": "done",
+    "SIM": "implemented",
+    "LEARN": "pending contract adaptation"
+  },
+  "phase": "LOCK0",
+  "training_allowed": false
+}

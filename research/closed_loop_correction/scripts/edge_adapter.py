@@ -1,0 +1,57 @@
+"""Native camera history throughout expert control, followed by live student handback."""
+import os,json,sys
+from pathlib import Path
+base=Path(os.environ['A_PLUGIN'])/'edge_adapter.py'
+exec(compile('\n'.join(s for s in base.read_text().splitlines()if 'hashlib'not in s),str(base),'exec'),globals())
+NativeEdge=Edge
+sys.path.insert(0,os.environ['G_TEACHER'])
+from rc102_tree import Tree
+from rc102_drive import DriveRL
+spec=json.loads(Path(os.environ['G_SPEC']).read_text());segments=spec['segments']
+records=json.loads(Path(os.environ['G_ROOT_PLANS']).read_text())['predictions'];prefix={r['frame']:r for r in records}
+first=min([s[0]for s in segments]+[spec.get('switch') if spec.get('switch')is not None else 1201])
+class Edge(NativeEdge):
+ def load_model(self):
+  super().load_model()
+  self.actor='student';self.teacher=Tree('none');self.teacher.load_model();self.teacher.fork=-1
+ def perceive(self,env,frame_id):
+  super().perceive(env,frame_id);self.teacher.perceive(env,frame_id)
+ def prepare_input(self,images,ego_state,scenario_data,frame_id):
+  frame=frame_id;self.actor='student'
+  native=super().prepare_input(images,ego_state,scenario_data,frame_id)
+  # Every decision preserves its actual camera and ego history, including expert decisions.
+  with (Path(os.environ['A_DEST'])/'observations.jsonl').open('a')as f:
+   f.write(json.dumps(dict(frame=frame,hist=native['hist'],ids=native['ids'],ts=native['ts'],nav=native['nav']))+'\n')
+  if frame<first:
+   if frame not in prefix:raise RuntimeError('missing nominal prefix decision')
+   self.actor='prefix';return ('prefix',prefix[frame])
+  actors=[c for t,k,c in segments if t<=frame<t+k]
+  if len(actors)>1:raise RuntimeError('overlapping expert segments')
+  if actors:
+   self.actor=actors[0];self.teacher.schedule=[[0,self.actor]]
+   return ('expert',self.teacher.prepare_input(images,ego_state,scenario_data,frame))
+  return ('student',native)
+ def run_inference(self,x):
+  mode,data=x
+  if mode=='prefix':return dict(trajectory=np.asarray(data['selected_ego'],np.float32))
+  if mode=='expert':return self.teacher.run_inference(data)
+  return NativeEdge.run_inference(self,data)
+ def parse_output(self,out,ego):
+  if self.actor=='student':return NativeEdge.parse_output(self,out,ego)
+  if self.actor=='prefix':return out
+  return self.teacher.parse_output(out,ego)
+ def get_waypoint_dt(self):return self.teacher.get_waypoint_dt()if self.actor not in ('student','prefix')else .1
+ def get_trajectory_time_horizon(self):return self.teacher.get_trajectory_time_horizon()if self.actor not in ('student','prefix')else 6.4
+ def preserves_trajectory_timing(self):return self.teacher.preserves_trajectory_timing()if self.actor not in ('student','prefix')else False
+from navsafe.evaluation.evaluator import Evaluator
+step=Evaluator._step
+
+def record(ev):
+ frame=ev.frame;n=len(ev._history['actions']);pre=ev.env.get_ego_state();pos=np.asarray(pre['position']).tolist()
+ ret=step(ev)
+ if ev._step_crash:raise RuntimeError(str(ev._step_crash))
+ if len(ev._history['actions'])>n:
+  row=dict(frame=frame,actor=getattr(ev.adapter,'actor','warmup'),action=np.asarray(ev._history['actions'][-1]).tolist(),position=pos,heading=float(pre['heading']),speed=float(pre['speed']),control=ev._reactivity_control_context,metrics=ev._history['metrics'][-1])
+  with(Path(os.environ['A_DEST'])/'ticks.jsonl').open('a')as f:f.write(json.dumps(row,default=lambda v:np.asarray(v).tolist())+'\n')
+ return ret
+Evaluator._step=record

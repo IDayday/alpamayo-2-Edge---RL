@@ -1,0 +1,73 @@
+"""Claim atomic tasks in a long-lived model/renderer lane; retain every technical attempt."""
+from common import *
+import subprocess as sp,socket,signal,traceback,shutil
+
+def claim_task():
+ with lock(WORK/'queue.lock',True):
+  guard()
+  for name,t in sorted(tasks().items()):
+   if t['state']not in ('pending','retry'):continue
+   t.update(state='running',worker=os.uname().nodename,pid=os.getpid(),attempts=t['attempts']+1)
+   put(WORK/'tasks'/(name+'.json'),t);return t
+
+def finalize(t,out):
+ m=js(out/'results/navsafe_metrics.json');v=m['metrics'];end=m['termination'];ticks=[json.loads(l)for l in (out/'ticks.jsonl').read_text().splitlines()]
+ fallback=int('NAVSAFE_MODEL_FALLBACK'in (out/'eval.log').read_text()or 'ROUTE_FALLBACK'in (out/'eval.log').read_text())
+ details=[]
+ for i,(start,length,actor)in enumerate(t['spec']['segments']):
+  right=t['spec']['segments'][i+1][0]if i+1<len(t['spec']['segments'])else 100000
+  count=sum(x['actor']==actor and start<=x['frame']<start+length for x in ticks)
+  stu=[x for x in ticks if start+length<=x['frame']<right and x['actor']=='student']
+  details.append(dict(start=start,length=length,actor=actor,actual_ticks=count,student_cycles_after=sum(1 for j in range(start+length,min(right,ticks[-1]["frame"]+1),5)if all(any(x['frame']==j+k for x in stu)for k in range(5)))))
+ middle=True if len(details)<2 else details[0]['student_cycles_after']>=1
+ return dict(status='done',scored=int(m['status']=='scored'),fallback=fallback,success=int(v['success']),goal=end['reason']=='goal_reached',contacts=end['collision_count'],fault=int(end['reason']=='contact_at_fault'),comfort=v['comfort'],DS=v['driving_score'],termination=end['reason'],end=max(x['frame']for x in ticks)+1,segments=details,middle_student=middle,last_student_ticks=sum(x['actor']=='student'and x['frame']>=(details[-1]['start']+details[-1]['length']if details else 0)for x in ticks),attempt=str(out))
+
+def stop(p):
+ if p.poll()is None:
+  os.killpg(p.pid,signal.SIGTERM)
+  try:p.wait(15)
+  except sp.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
+
+def run(port):
+ gpu=os.environ['CUDA_VISIBLE_DEVICES'];work=WORK/'lanes'/str(port);work.mkdir(parents=True,exist_ok=True)
+ anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')}
+ procs=[]
+ env=dict(os.environ,EDGE_SOCKET=str(work/'edge.sock'),CURRENT=str(work/'current.json'),NAVSAFE_NRE_HOME_SUFFIX='clc_'+str(port),NAVSAFE_NRE_MIN_FREE_MIB='19000',A_PLUGIN=str(P.parent/'plugin'),G_TEACHER=str(PLAN.parents[1]/'rc102/teacher/plugin'))
+ if Path(env['EDGE_SOCKET']).exists():Path(env['EDGE_SOCKET']).unlink()
+ def start(cmd,name):
+  f=open(work/name,'a');p=sp.Popen(cmd,env=env,cwd=P.parent,stdout=f,stderr=sp.STDOUT,start_new_session=True);procs.append(p)
+ try:
+  start(['bash',os.environ['RENDERER'],'serve',gpu,str(port)],'renderer.log')
+  start(['bash',str(P/'env.sh'),str(PLAN/'scripts/resident.py')],'model.log')
+  deadline=time.time()+600
+  while not Path(env['EDGE_SOCKET']).exists() or 'Serving on 127.0.0.1:'not in (work/'renderer.log').read_text(errors='ignore'):
+   if time.time()>deadline or any(p.poll()is not None for p in procs):raise RuntimeError('lane startup failed')
+   time.sleep(2)
+  put(work/'ready.json',dict(time=time.time()))
+  idle=time.time()
+  while True:
+   guard();t=claim_task()
+   if t is None:
+    if (WORK/'DISCOVERY_COMPLETE').exists()or time.time()-idle>1800:return
+    time.sleep(5);continue
+   idle=time.time();name=t['id'];a=anchors[t['spec']['case']];out=WORK/'episodes'/name/str(t['attempts']);out.mkdir(parents=True,exist_ok=True)
+   put(work/'current.json',dict(t,out=str(out)));put(out/'spec.json',t['spec'])
+   req=dict(token=a['token'],plans=a['root_plans'],switch=-1,K=8,update=2400,schedule=[[0,a['x']]],second=str(out/'second.json'))
+   put(out/'request.json',req);put(out/'second.json',dict(req,update=3800))
+   local=dict(env,A_DEST=str(out),G_SPEC=str(out/'spec.json'),G_ROOT_PLANS=a['root_plans'],DRIVERL_REQUEST=str(out/'request.json'))
+   try:
+    with open(out/'wrapper.log','w')as log:
+     proc=sp.Popen(['bash',str(PLAN/'scripts/episode.sh'),str(port),a['token']],env=local,stdout=log,stderr=sp.STDOUT,start_new_session=True)
+     try:proc.wait(timeout=3600)
+     finally:stop(proc)
+    if proc.returncode:raise RuntimeError('episode exit '+str(proc.returncode))
+    res=finalize(t,out)
+    if outcome(res)=='invalid':raise RuntimeError('invalid native branch')
+    t.update(state='done',result=res)
+   except Exception:
+    text=traceback.format_exc();(out/'error.txt').write_text(text);t.update(state='blocked'if t['attempts']>=3 else'retry',error=text[-2500:])
+   with lock(WORK/'queue.lock',True):put(WORK/'tasks'/(name+'.json'),t)
+ finally:
+  for p in procs:stop(p)
+if __name__=='__main__':
+ with lock(WORK/'leases'/('lane-'+sys.argv[1])):run(int(sys.argv[1]))
