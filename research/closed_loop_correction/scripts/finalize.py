@@ -19,6 +19,20 @@ def document(final):
   ('哪些假设得到支持或需要放弃',json.dumps(dict(H3a='未测'if h3a is None else'支持'if h3a else'未支持',H3b='未测'if h3b is None else'支持'if h3b else'未支持',gates=gates),ensure_ascii=False)+' 不以证据未决冒充反证，也不追加试验获得正结果。'),
   ('保留组件与唯一后续方向',findings.get('next_direction','保留 N 与有实际复现证据的简单日程。自主学习未测，不据此推荐更换学生策略。'))]
  ts=tasks();cost=dict(physical_completed=sum(t['state']=='done'for t in ts.values()),technical_attempts=sum(max(0,t.get('attempts',0)-1)for t in ts.values()),flows=dict(Counter(t['spec']['flow']for t in ts.values()if t['state']=='done')),new_heads=final.get('budget',{}).get('new_heads',0),updates=final.get('budget',{}).get('updates',0),autonomous_episodes=final.get('budget',{}).get('episodes',0))
+ intervals={}
+ for p in(WORK/'lanes').glob('*/launch.json'):
+  a=js(p);end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else time.time();intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
+ seconds=0
+ for spans in intervals.values():
+  left=right=None
+  for a,b in sorted(spans):
+   if left is None:left,right=a,b
+   elif a<=right:right=max(right,b)
+   else:seconds+=right-left;left,right=a,b
+  if left is not None:seconds+=right-left
+ cost['resident_reserved_gpu_hours_union']=seconds/3600
+ cost['resource_scope']='union of per-device resident allocation windows, including initialization and waiting; not measured compute utilization'
+ if(WORK/'control/runtime_fixes.jsonl').exists():cost['runtime_fixes']=[json.loads(l)for l in(WORK/'control/runtime_fixes.jsonl').read_text().splitlines()]
  final.update(answers=[dict(question=q,answer=a)for q,a in answers],cost=cost)
  put(WORK/'FINAL.json',final);put(PLAN/'results/FINAL.json',final)
  text='# 最终研究判定\n\n本轮分别考察介入时机、专家协作及交还后的纠偏，并按固定准入门决定自主学习实验。详细判定与技术边界如下。\n\n'

@@ -55,4 +55,4 @@ def conclude(records,nodes):
  from finalize import document
  document(finish)
  status(dict(nodes,TRAIN='done',EVAL='done',DECIDE='done',FINAL='done'),phase='FINAL',training_allowed=False)
- publish('Publish final paired correction-study findings and preregistered decision')
+ publish('Publish final paired correction-study findings and preregistered decision');put(WORK/'FINAL_PUBLISHED',dict(time=time.time()))

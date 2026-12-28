@@ -38,3 +38,14 @@ class QueueSemantics(unittest.TestCase):
   from design import V_OFFSET
   for frame in (0,5,8,13,18):
    self.assertEqual(frame+(V_OFFSET if frame>=13 else 0),frame if frame<13 else frame+20261228)
+
+class AllocationClock(unittest.TestCase):
+ def test_unlimited_worker_keeps_accepting_after_startup(self):
+  from worker import accepts_task
+  self.assertTrue(accepts_task(0,1798471200))
+ def test_temporary_worker_drains_before_expiry(self):
+  from worker import accepts_task
+  expiry=1798502422
+  self.assertTrue(accepts_task(expiry,expiry-1801))
+  self.assertFalse(accepts_task(expiry,expiry-1800))
+  self.assertFalse(accepts_task(expiry,expiry+1))

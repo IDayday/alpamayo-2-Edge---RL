@@ -1,6 +1,7 @@
 """Prespecified discovery counts and mechanism gates, with no score-based sample filtering."""
 from common import *
 from collections import Counter
+import math
 
 def actual(r):return all(s['actual_ticks']==s['length']for s in r['segments'])
 def mechanisms(s,a):
@@ -33,7 +34,15 @@ def discovery(states):
    if actual(tested[f,5])and actual(tested[f,15]):
     opportunities['duration_pairs_actually_intervened']+=1
     if outcome(tested[f,5])=='F'and outcome(tested[f,15])=='Q':opportunities['duration_rescues']+=1
- ts=tasks();terms=Counter(t['result']['termination']for t in ts.values()if t['state']=='done'and t['spec']['flow']=='d');summary=dict(cases=46,sources=23,single_coverage_of_M=counts['S']/46,single_coverage_of_U=counts['S']/59,opportunities=dict(opportunities),groups=dict(counts),observed_mechanisms={k:sum(v.get(k,False)for v in mech.values())for k in ['timing','duration','W','I','WI']},physical_tasks=len(ts),terminations=dict(terms),new_heads=0,updates=0)
+ offsets=[]
+ for s in states:
+  if s.get('group')!='R':continue
+  r=result(s['selected']);g=s['representative']['g'];out=Path(r['attempt']);ticks=[json.loads(z)for z in(out/'ticks.jsonl').read_text().splitlines()];live=next((z for z in ticks if z['frame']==g),None);nominal=js(Path(anchors[s['case']]['plans']))['executed']
+  if live is None or g==0 or g>len(nominal):offsets.append(dict(case=s['case'],comparable=False));continue
+  old=nominal[g-1];lp=live['position'];op=old['position'];speed=old.get('speed_mps',old.get('speed'))
+  offsets.append(dict(case=s['case'],comparable=speed is not None,position_m=math.hypot(lp[0]-op[0],lp[1]-op[1]),heading_rad=abs(math.remainder(live['heading']-old['heading'],2*math.pi)),speed_mps=None if speed is None else live['speed']-speed))
+ put(WORK/'frozen/nominal_offsets.json',offsets)
+ ts=tasks();terms=Counter(t['result']['termination']for t in ts.values()if t['state']=='done'and t['spec']['flow']=='d');summary=dict(cases=46,sources=23,single_coverage_of_M=counts['S']/46,single_coverage_of_U=counts['S']/59,opportunities=dict(opportunities),groups=dict(counts),student_after_last_at_least_15={g:sum(result(s['selected'])['last_student_ticks']>=15 for s in states if s.get('group')==g)for g in ['S','R']},nominal_comparable=sum(r['comparable']for r in offsets),observed_mechanisms={k:sum(v.get(k,False)for v in mech.values())for k in ['timing','duration','W','I','WI']},physical_tasks=len(ts),terminations=dict(terms),new_heads=0,updates=0)
  put(PLAN/'results/discovery.json',summary)
  for stage,g in [('G1','S'),('G2','R')]:
   d=PLAN/'results'/stage;d.mkdir(exist_ok=True)

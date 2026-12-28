@@ -28,12 +28,14 @@ def stop(p):
   try:p.wait(15)
   except sp.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
 
+def accepts_task(grant_end,now):return not grant_end or now<grant_end-1800
+
 def run(port):
  def interrupted(*_):raise InterruptedError('lane stopped')
  signal.signal(signal.SIGTERM,interrupted)
- deadline=float(os.environ.get('G_DEADLINE','0'))
- if deadline:
-  signal.signal(signal.SIGALRM,interrupted);signal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()-120))
+ grant_end=float(os.environ.get('G_DEADLINE','0'))
+ if grant_end:
+  signal.signal(signal.SIGALRM,interrupted);signal.setitimer(signal.ITIMER_REAL,max(.01,grant_end-time.time()-120))
  gpu=os.environ['CUDA_VISIBLE_DEVICES'];work=WORK/'lanes'/str(port);work.mkdir(parents=True,exist_ok=True)
  anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')}
  procs=[]
@@ -44,16 +46,16 @@ def run(port):
  try:
   start(['bash',os.environ['RENDERER'],'serve',gpu,str(port)],'renderer.log')
   start(['bash',str(P/'env.sh'),str(PLAN/'scripts/resident.py')],'model.log')
-  deadline=time.time()+600
+  startup_end=time.time()+600
   while not Path(env['EDGE_SOCKET']).exists() or 'Serving on 127.0.0.1:'not in (work/'renderer.log').read_text(errors='ignore'):
-   if time.time()>deadline or any(p.poll()is not None for p in procs):raise RuntimeError('lane startup failed')
+   if time.time()>startup_end or any(p.poll()is not None for p in procs):raise RuntimeError('lane startup failed')
    time.sleep(2)
   put(work/'ready.json',dict(time=time.time()))
   idle=time.time()
   while True:
    guard()
    if (work/'DRAIN').exists():return
-   if deadline and time.time()>=deadline-1800:return
+   if not accepts_task(grant_end,time.time()):return
    t=claim_task()
    if t is None:
     if (WORK/'FINAL.json').exists()or time.time()-idle>1800:return

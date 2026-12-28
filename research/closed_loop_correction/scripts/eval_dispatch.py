@@ -14,9 +14,11 @@ def blocks(table,attempt=0):
     while free>=34000 and pending:
      # Each lane atomically claims complete blocks, never individual arms.
      port=next(x for x in range(30900,31900)if not(WORK/'lanes'/str(x)).exists());(WORK/'lanes'/str(port)).mkdir(parents=True)
+     put(WORK/'lanes'/str(port)/'launch.json',dict(host=host,gpu=gpu,port=port,time=time.time(),scope='paired_autonomous'))
      cmd='export G_DEADLINE='+str(dispatch.deadline_for(host))+';source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/eval_worker.py" '+str(port)
      def call(host=host,cmd=cmd,port=port):
-      with open(WORK/'lanes'/str(port)/'launch.log','a')as log:return subprocess.run(dispatch.SSH+[host,cmd],stdout=log,stderr=subprocess.STDOUT).returncode
+      with open(WORK/'lanes'/str(port)/'launch.log','a')as log:rc=subprocess.run(dispatch.SSH+[host,cmd],stdout=log,stderr=subprocess.STDOUT).returncode
+      put(WORK/'lanes'/str(port)/'exit.json',dict(rc=rc,time=time.time()));return rc
      futures.append(pool.submit(call));free-=32000;pending.pop()
   if not futures:time.sleep(600)
   for f in cf.as_completed(futures):

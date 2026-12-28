@@ -19,6 +19,20 @@ def run(states,gates,nodes):
  route=design.route(gates['R']['pass_gate'],gates['S']['pass_gate'],b_ok)
  budget=design.train_budget(route);runs=[]
  token={a['case']:a['token']for a in js(WORK/'inventory/anchors.json')};mapping={token[c]:c for c in panel}
+ conflict={}
+ for order in design.ORDERS:
+  rows=[];exposure=0
+  for rank in (0,1):
+   part=js(SV/'training'/f'S2_{order}_N'/f'partition{rank}.json');weights={}
+   for batch in part['batches']:
+    for index in batch:weights[index]=weights.get(index,0)+1
+   for index,r in enumerate(part['rows']):
+    c=mapping.get(r['token'])
+    if c is not None and r['role']=='prefix'and int(r['f'])==int(labels[c]['first'][0]['f']):
+     rows.append(dict(case=c,rank=rank,frame=r['f'],prefix_name=r['name'],new_name=labels[c]['first'][0]['name'],positions=weights.get(index,0),same_causal_input='original parent before first intervention',targets_differ=r['ctx'][21:41]!=labels[c]['first'][0]['ctx'][21:41]));exposure+=weights.get(index,0)
+  conflict[order]=dict(rows=rows,prefix_positions=exposure)
+ put(WORK/'contract/prefix_conflicts.json',conflict)
+ put(PLAN/'results/prefix_conflicts.json',{order:dict(rows=len(v['rows']),positions=v['prefix_positions'],policy='original N prefix slots preserved')for order,v in conflict.items()})
  for order in design.ORDERS:
   for arm in budget['arms']:
    if arm=='N':continue
