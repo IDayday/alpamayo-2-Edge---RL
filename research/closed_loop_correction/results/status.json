@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:39:30Z",
+  "updated": "2026-12-28T16:51:44Z",
   "nodes": {
     "INDEX": "done",
     "SIM": "implemented",
@@ -14,7 +14,7 @@
     "EVAL": "running"
   },
   "phase": "EVAL",
-  "evaluation_blocks_done": 222,
+  "evaluation_blocks_done": 302,
   "evaluation_blocks_total": 560,
   "training_allowed": false
 }

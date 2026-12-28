@@ -60,5 +60,5 @@ def document(final):
  for i,(q,a)in enumerate(answers,1):text+=f'{i}. **{q}**　{a}\n\n'
  if final.get('primary_evidence'):
   text+='固定主要对照 '+final['primary_comparison']+' 的配对数值如下；判定使用原始精度，不根据显示舍入修改阈值。修复与丢失分解、双向翻转及其他场景贡献见同目录的聚合表。\n\n```json\n'+json.dumps(final['primary_evidence'],ensure_ascii=False,indent=2)+'\n```\n\n'
- text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。C/N 对照同时改变干预位置、可见状态和独特标签覆盖，估计整套监督替换的效果，不能唯一归因为示范更短。普通标注 B 未测时，不主张超过该替代。结论仅针对本轮 NavSafe 开发道路、RC102 学生与固定专家对，不外推独立道路。达到预定停止条件后不启动新路线。\n'
+ text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。C/N 对照同时改变干预位置、可见状态和独特标签覆盖，估计整套监督替换的效果，不能唯一归因为示范更短。普通标注 B 未测时，不主张超过该替代。结论仅针对本轮 NavSafe 开发道路、RC102 学生、固定专家对及固定缓存下末五层的 3,000 步配方，不外推独立道路、其他学生或全网络训练。达到预定停止条件后不启动新路线。\n'
  (PLAN/'results/FINAL.md').write_text(text)
