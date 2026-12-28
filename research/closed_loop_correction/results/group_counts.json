@@ -1,0 +1,250 @@
+{
+  "C_1222251": {
+    "full": {
+      "cases": 280,
+      "mean_ds": 86.4105857142857,
+      "success": 228,
+      "strict": 225,
+      "fault": 32,
+      "any_contact": 36,
+      "repaired": 18,
+      "lost": 11
+    },
+    "T": {
+      "cases": 29,
+      "mean_ds": 62.20882758620691,
+      "success": 14,
+      "strict": 14,
+      "fault": 9,
+      "any_contact": 11,
+      "repaired": 14,
+      "lost": 0
+    },
+    "M_without_T": {
+      "cases": 17,
+      "mean_ds": 38.7424705882353,
+      "success": 2,
+      "strict": 1,
+      "fault": 10,
+      "any_contact": 12,
+      "repaired": 2,
+      "lost": 0
+    },
+    "U_without_M": {
+      "cases": 13,
+      "mean_ds": 27.58176923076923,
+      "success": 2,
+      "strict": 1,
+      "fault": 7,
+      "any_contact": 7,
+      "repaired": 2,
+      "lost": 0
+    },
+    "K": {
+      "cases": 221,
+      "mean_ds": 96.71367873303168,
+      "success": 210,
+      "strict": 209,
+      "fault": 6,
+      "any_contact": 6,
+      "repaired": 0,
+      "lost": 11
+    },
+    "U": {
+      "cases": 59,
+      "mean_ds": 47.81764406779661,
+      "success": 18,
+      "strict": 16,
+      "fault": 26,
+      "any_contact": 30,
+      "repaired": 18,
+      "lost": 0
+    }
+  },
+  "C_1222252": {
+    "full": {
+      "cases": 280,
+      "mean_ds": 85.98033214285712,
+      "success": 224,
+      "strict": 221,
+      "fault": 34,
+      "any_contact": 38,
+      "repaired": 17,
+      "lost": 14
+    },
+    "T": {
+      "cases": 29,
+      "mean_ds": 66.00637931034485,
+      "success": 14,
+      "strict": 14,
+      "fault": 8,
+      "any_contact": 10,
+      "repaired": 14,
+      "lost": 0
+    },
+    "M_without_T": {
+      "cases": 17,
+      "mean_ds": 37.19041176470588,
+      "success": 2,
+      "strict": 1,
+      "fault": 11,
+      "any_contact": 13,
+      "repaired": 2,
+      "lost": 0
+    },
+    "U_without_M": {
+      "cases": 13,
+      "mean_ds": 27.855769230769234,
+      "success": 1,
+      "strict": 0,
+      "fault": 7,
+      "any_contact": 7,
+      "repaired": 1,
+      "lost": 0
+    },
+    "K": {
+      "cases": 221,
+      "mean_ds": 95.7735113122172,
+      "success": 207,
+      "strict": 206,
+      "fault": 8,
+      "any_contact": 8,
+      "repaired": 0,
+      "lost": 14
+    },
+    "U": {
+      "cases": 59,
+      "mean_ds": 49.297406779661,
+      "success": 17,
+      "strict": 15,
+      "fault": 26,
+      "any_contact": 30,
+      "repaired": 17,
+      "lost": 0
+    }
+  },
+  "N_1222251": {
+    "full": {
+      "cases": 280,
+      "mean_ds": 86.46234285714286,
+      "success": 227,
+      "strict": 224,
+      "fault": 32,
+      "any_contact": 35,
+      "repaired": 15,
+      "lost": 9
+    },
+    "T": {
+      "cases": 29,
+      "mean_ds": 63.32106896551724,
+      "success": 12,
+      "strict": 12,
+      "fault": 11,
+      "any_contact": 12,
+      "repaired": 12,
+      "lost": 0
+    },
+    "M_without_T": {
+      "cases": 17,
+      "mean_ds": 37.626411764705885,
+      "success": 2,
+      "strict": 1,
+      "fault": 10,
+      "any_contact": 12,
+      "repaired": 2,
+      "lost": 0
+    },
+    "U_without_M": {
+      "cases": 13,
+      "mean_ds": 21.76115384615385,
+      "success": 1,
+      "strict": 1,
+      "fault": 8,
+      "any_contact": 8,
+      "repaired": 1,
+      "lost": 0
+    },
+    "K": {
+      "cases": 221,
+      "mean_ds": 97.06154298642535,
+      "success": 212,
+      "strict": 210,
+      "fault": 3,
+      "any_contact": 3,
+      "repaired": 0,
+      "lost": 9
+    },
+    "U": {
+      "cases": 59,
+      "mean_ds": 46.76025423728814,
+      "success": 15,
+      "strict": 14,
+      "fault": 29,
+      "any_contact": 32,
+      "repaired": 15,
+      "lost": 0
+    }
+  },
+  "N_1222252": {
+    "full": {
+      "cases": 280,
+      "mean_ds": 86.76801428571429,
+      "success": 228,
+      "strict": 226,
+      "fault": 29,
+      "any_contact": 33,
+      "repaired": 18,
+      "lost": 11
+    },
+    "T": {
+      "cases": 29,
+      "mean_ds": 67.44196551724139,
+      "success": 15,
+      "strict": 15,
+      "fault": 10,
+      "any_contact": 12,
+      "repaired": 15,
+      "lost": 0
+    },
+    "M_without_T": {
+      "cases": 17,
+      "mean_ds": 39.13617647058824,
+      "success": 2,
+      "strict": 1,
+      "fault": 9,
+      "any_contact": 11,
+      "repaired": 2,
+      "lost": 0
+    },
+    "U_without_M": {
+      "cases": 13,
+      "mean_ds": 21.81876923076923,
+      "success": 1,
+      "strict": 1,
+      "fault": 8,
+      "any_contact": 8,
+      "repaired": 1,
+      "lost": 0
+    },
+    "K": {
+      "cases": 221,
+      "mean_ds": 96.78854298642534,
+      "success": 210,
+      "strict": 209,
+      "fault": 2,
+      "any_contact": 2,
+      "repaired": 0,
+      "lost": 11
+    },
+    "U": {
+      "cases": 59,
+      "mean_ds": 49.233491525423716,
+      "success": 18,
+      "strict": 17,
+      "fault": 27,
+      "any_contact": 31,
+      "repaired": 18,
+      "lost": 0
+    }
+  }
+}

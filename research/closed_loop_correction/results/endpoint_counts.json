@@ -1,0 +1,38 @@
+{
+  "C_1222251": {
+    "mean_ds": 86.4105857142857,
+    "repaired": 18,
+    "lost": 11,
+    "success": 228,
+    "strict": 225,
+    "fault": 32,
+    "any_contact": 36
+  },
+  "C_1222252": {
+    "mean_ds": 85.98033214285712,
+    "repaired": 17,
+    "lost": 14,
+    "success": 224,
+    "strict": 221,
+    "fault": 34,
+    "any_contact": 38
+  },
+  "N_1222251": {
+    "mean_ds": 86.46234285714286,
+    "repaired": 15,
+    "lost": 9,
+    "success": 227,
+    "strict": 224,
+    "fault": 32,
+    "any_contact": 35
+  },
+  "N_1222252": {
+    "mean_ds": 86.76801428571429,
+    "repaired": 18,
+    "lost": 11,
+    "success": 228,
+    "strict": 226,
+    "fault": 29,
+    "any_contact": 33
+  }
+}

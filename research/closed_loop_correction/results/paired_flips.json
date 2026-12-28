@@ -1,0 +1,654 @@
+{
+  "C-N": {
+    "full": {
+      "1222251": {
+        "success": {
+          "left_only": 12,
+          "right_only": 11,
+          "both": 216,
+          "neither": 41
+        },
+        "strict": {
+          "left_only": 11,
+          "right_only": 10,
+          "both": 214,
+          "neither": 45
+        },
+        "fault": {
+          "left_only": 8,
+          "right_only": 8,
+          "both": 24,
+          "neither": 240
+        },
+        "any_contact": {
+          "left_only": 9,
+          "right_only": 8,
+          "both": 27,
+          "neither": 236
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 10,
+          "right_only": 14,
+          "both": 214,
+          "neither": 42
+        },
+        "strict": {
+          "left_only": 9,
+          "right_only": 14,
+          "both": 212,
+          "neither": 45
+        },
+        "fault": {
+          "left_only": 13,
+          "right_only": 8,
+          "both": 21,
+          "neither": 238
+        },
+        "any_contact": {
+          "left_only": 13,
+          "right_only": 8,
+          "both": 25,
+          "neither": 234
+        }
+      }
+    },
+    "T": {
+      "1222251": {
+        "success": {
+          "left_only": 5,
+          "right_only": 3,
+          "both": 9,
+          "neither": 12
+        },
+        "strict": {
+          "left_only": 5,
+          "right_only": 3,
+          "both": 9,
+          "neither": 12
+        },
+        "fault": {
+          "left_only": 1,
+          "right_only": 3,
+          "both": 8,
+          "neither": 17
+        },
+        "any_contact": {
+          "left_only": 2,
+          "right_only": 3,
+          "both": 9,
+          "neither": 15
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 5,
+          "right_only": 6,
+          "both": 9,
+          "neither": 9
+        },
+        "strict": {
+          "left_only": 5,
+          "right_only": 6,
+          "both": 9,
+          "neither": 9
+        },
+        "fault": {
+          "left_only": 3,
+          "right_only": 5,
+          "both": 5,
+          "neither": 16
+        },
+        "any_contact": {
+          "left_only": 3,
+          "right_only": 5,
+          "both": 7,
+          "neither": 14
+        }
+      }
+    },
+    "M_without_T": {
+      "1222251": {
+        "success": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 2,
+          "neither": 15
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 1,
+          "neither": 16
+        },
+        "fault": {
+          "left_only": 1,
+          "right_only": 1,
+          "both": 9,
+          "neither": 6
+        },
+        "any_contact": {
+          "left_only": 1,
+          "right_only": 1,
+          "both": 11,
+          "neither": 4
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 2,
+          "neither": 15
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 1,
+          "neither": 16
+        },
+        "fault": {
+          "left_only": 2,
+          "right_only": 0,
+          "both": 9,
+          "neither": 6
+        },
+        "any_contact": {
+          "left_only": 2,
+          "right_only": 0,
+          "both": 11,
+          "neither": 4
+        }
+      }
+    },
+    "U_without_M": {
+      "1222251": {
+        "success": {
+          "left_only": 1,
+          "right_only": 0,
+          "both": 1,
+          "neither": 11
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 1,
+          "neither": 12
+        },
+        "fault": {
+          "left_only": 0,
+          "right_only": 1,
+          "both": 7,
+          "neither": 5
+        },
+        "any_contact": {
+          "left_only": 0,
+          "right_only": 1,
+          "both": 7,
+          "neither": 5
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 1,
+          "right_only": 1,
+          "both": 0,
+          "neither": 11
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 1,
+          "both": 0,
+          "neither": 12
+        },
+        "fault": {
+          "left_only": 0,
+          "right_only": 1,
+          "both": 7,
+          "neither": 5
+        },
+        "any_contact": {
+          "left_only": 0,
+          "right_only": 1,
+          "both": 7,
+          "neither": 5
+        }
+      }
+    },
+    "K": {
+      "1222251": {
+        "success": {
+          "left_only": 6,
+          "right_only": 8,
+          "both": 204,
+          "neither": 3
+        },
+        "strict": {
+          "left_only": 6,
+          "right_only": 7,
+          "both": 203,
+          "neither": 5
+        },
+        "fault": {
+          "left_only": 6,
+          "right_only": 3,
+          "both": 0,
+          "neither": 212
+        },
+        "any_contact": {
+          "left_only": 6,
+          "right_only": 3,
+          "both": 0,
+          "neither": 212
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 4,
+          "right_only": 7,
+          "both": 203,
+          "neither": 7
+        },
+        "strict": {
+          "left_only": 4,
+          "right_only": 7,
+          "both": 202,
+          "neither": 8
+        },
+        "fault": {
+          "left_only": 8,
+          "right_only": 2,
+          "both": 0,
+          "neither": 211
+        },
+        "any_contact": {
+          "left_only": 8,
+          "right_only": 2,
+          "both": 0,
+          "neither": 211
+        }
+      }
+    },
+    "U": {
+      "1222251": {
+        "success": {
+          "left_only": 6,
+          "right_only": 3,
+          "both": 12,
+          "neither": 38
+        },
+        "strict": {
+          "left_only": 5,
+          "right_only": 3,
+          "both": 11,
+          "neither": 40
+        },
+        "fault": {
+          "left_only": 2,
+          "right_only": 5,
+          "both": 24,
+          "neither": 28
+        },
+        "any_contact": {
+          "left_only": 3,
+          "right_only": 5,
+          "both": 27,
+          "neither": 24
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 6,
+          "right_only": 7,
+          "both": 11,
+          "neither": 35
+        },
+        "strict": {
+          "left_only": 5,
+          "right_only": 7,
+          "both": 10,
+          "neither": 37
+        },
+        "fault": {
+          "left_only": 5,
+          "right_only": 6,
+          "both": 21,
+          "neither": 27
+        },
+        "any_contact": {
+          "left_only": 5,
+          "right_only": 6,
+          "both": 25,
+          "neither": 23
+        }
+      }
+    }
+  },
+  "N-C": {
+    "full": {
+      "1222251": {
+        "success": {
+          "left_only": 11,
+          "right_only": 12,
+          "both": 216,
+          "neither": 41
+        },
+        "strict": {
+          "left_only": 10,
+          "right_only": 11,
+          "both": 214,
+          "neither": 45
+        },
+        "fault": {
+          "left_only": 8,
+          "right_only": 8,
+          "both": 24,
+          "neither": 240
+        },
+        "any_contact": {
+          "left_only": 8,
+          "right_only": 9,
+          "both": 27,
+          "neither": 236
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 14,
+          "right_only": 10,
+          "both": 214,
+          "neither": 42
+        },
+        "strict": {
+          "left_only": 14,
+          "right_only": 9,
+          "both": 212,
+          "neither": 45
+        },
+        "fault": {
+          "left_only": 8,
+          "right_only": 13,
+          "both": 21,
+          "neither": 238
+        },
+        "any_contact": {
+          "left_only": 8,
+          "right_only": 13,
+          "both": 25,
+          "neither": 234
+        }
+      }
+    },
+    "T": {
+      "1222251": {
+        "success": {
+          "left_only": 3,
+          "right_only": 5,
+          "both": 9,
+          "neither": 12
+        },
+        "strict": {
+          "left_only": 3,
+          "right_only": 5,
+          "both": 9,
+          "neither": 12
+        },
+        "fault": {
+          "left_only": 3,
+          "right_only": 1,
+          "both": 8,
+          "neither": 17
+        },
+        "any_contact": {
+          "left_only": 3,
+          "right_only": 2,
+          "both": 9,
+          "neither": 15
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 6,
+          "right_only": 5,
+          "both": 9,
+          "neither": 9
+        },
+        "strict": {
+          "left_only": 6,
+          "right_only": 5,
+          "both": 9,
+          "neither": 9
+        },
+        "fault": {
+          "left_only": 5,
+          "right_only": 3,
+          "both": 5,
+          "neither": 16
+        },
+        "any_contact": {
+          "left_only": 5,
+          "right_only": 3,
+          "both": 7,
+          "neither": 14
+        }
+      }
+    },
+    "M_without_T": {
+      "1222251": {
+        "success": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 2,
+          "neither": 15
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 1,
+          "neither": 16
+        },
+        "fault": {
+          "left_only": 1,
+          "right_only": 1,
+          "both": 9,
+          "neither": 6
+        },
+        "any_contact": {
+          "left_only": 1,
+          "right_only": 1,
+          "both": 11,
+          "neither": 4
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 2,
+          "neither": 15
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 1,
+          "neither": 16
+        },
+        "fault": {
+          "left_only": 0,
+          "right_only": 2,
+          "both": 9,
+          "neither": 6
+        },
+        "any_contact": {
+          "left_only": 0,
+          "right_only": 2,
+          "both": 11,
+          "neither": 4
+        }
+      }
+    },
+    "U_without_M": {
+      "1222251": {
+        "success": {
+          "left_only": 0,
+          "right_only": 1,
+          "both": 1,
+          "neither": 11
+        },
+        "strict": {
+          "left_only": 0,
+          "right_only": 0,
+          "both": 1,
+          "neither": 12
+        },
+        "fault": {
+          "left_only": 1,
+          "right_only": 0,
+          "both": 7,
+          "neither": 5
+        },
+        "any_contact": {
+          "left_only": 1,
+          "right_only": 0,
+          "both": 7,
+          "neither": 5
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 1,
+          "right_only": 1,
+          "both": 0,
+          "neither": 11
+        },
+        "strict": {
+          "left_only": 1,
+          "right_only": 0,
+          "both": 0,
+          "neither": 12
+        },
+        "fault": {
+          "left_only": 1,
+          "right_only": 0,
+          "both": 7,
+          "neither": 5
+        },
+        "any_contact": {
+          "left_only": 1,
+          "right_only": 0,
+          "both": 7,
+          "neither": 5
+        }
+      }
+    },
+    "K": {
+      "1222251": {
+        "success": {
+          "left_only": 8,
+          "right_only": 6,
+          "both": 204,
+          "neither": 3
+        },
+        "strict": {
+          "left_only": 7,
+          "right_only": 6,
+          "both": 203,
+          "neither": 5
+        },
+        "fault": {
+          "left_only": 3,
+          "right_only": 6,
+          "both": 0,
+          "neither": 212
+        },
+        "any_contact": {
+          "left_only": 3,
+          "right_only": 6,
+          "both": 0,
+          "neither": 212
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 7,
+          "right_only": 4,
+          "both": 203,
+          "neither": 7
+        },
+        "strict": {
+          "left_only": 7,
+          "right_only": 4,
+          "both": 202,
+          "neither": 8
+        },
+        "fault": {
+          "left_only": 2,
+          "right_only": 8,
+          "both": 0,
+          "neither": 211
+        },
+        "any_contact": {
+          "left_only": 2,
+          "right_only": 8,
+          "both": 0,
+          "neither": 211
+        }
+      }
+    },
+    "U": {
+      "1222251": {
+        "success": {
+          "left_only": 3,
+          "right_only": 6,
+          "both": 12,
+          "neither": 38
+        },
+        "strict": {
+          "left_only": 3,
+          "right_only": 5,
+          "both": 11,
+          "neither": 40
+        },
+        "fault": {
+          "left_only": 5,
+          "right_only": 2,
+          "both": 24,
+          "neither": 28
+        },
+        "any_contact": {
+          "left_only": 5,
+          "right_only": 3,
+          "both": 27,
+          "neither": 24
+        }
+      },
+      "1222252": {
+        "success": {
+          "left_only": 7,
+          "right_only": 6,
+          "both": 11,
+          "neither": 35
+        },
+        "strict": {
+          "left_only": 7,
+          "right_only": 5,
+          "both": 10,
+          "neither": 37
+        },
+        "fault": {
+          "left_only": 6,
+          "right_only": 5,
+          "both": 21,
+          "neither": 27
+        },
+        "any_contact": {
+          "left_only": 6,
+          "right_only": 5,
+          "both": 25,
+          "neither": 23
+        }
+      }
+    }
+  }
+}

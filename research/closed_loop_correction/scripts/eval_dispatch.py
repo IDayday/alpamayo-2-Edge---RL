@@ -38,19 +38,22 @@ def blocks(table):
      if a['host']not in dispatch.hosts():raise RuntimeError('paired lane resource grant expired; partial block retained for explicit recovery')
      if a.get('attempt',1)>=3:raise RuntimeError('paired lane interrupted repeatedly; partial blocks retained')
      launch(a['host'],a['gpu'],a['port'],a.get('attempt',1)+1);seen_exits.discard(a['port'])
-  if event or time.time()-clock>=600:
+  unassigned=[key for key in pending if not(WORK/'evaluation'/key/'assignment.json').exists()]
+  routine_due=time.time()-clock>=600
+  if routine_due or(event and unassigned):
    clock=time.time()
    active=[js(p)for p in(WORK/'lanes').glob('*/launch.json')if js(p).get('scope')=='paired_autonomous'and not(p.parent/'exit.json').exists()]
    with lock(dispatch.LEASES/'dispatch.lock',True):
     candidates=[]
-    for host in dispatch.hosts():
+    targets=dispatch.hosts()if unassigned else sorted({a['host']for a in active})
+    for host in targets:
      try:m=dispatch.sample(host)
      except Exception as e:append(WORK/'evaluation/runtime_errors.jsonl',dict(time=time.time(),event='resource_unavailable',error=type(e).__name__));continue
      append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='evaluation_600s_or_lane_exit_sample',gpu=m['gpu']))
      for line in m['gpu'].strip().splitlines():
       gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu];left=dispatch.available_mib(free,len(team),dispatch.owned_mib(m,gpu,team),dispatch.RESERVE)
       for replica in range(max(0,(left-dispatch.MARGIN)//dispatch.RESERVE)):candidates.append((replica,load,-free,host,gpu))
-    for _,_,_,host,gpu in sorted(candidates)[:max(0,len(pending)-len(active))]:
+    for _,_,_,host,gpu in sorted(candidates)[:max(0,len(pending)-len(active))if unassigned else 0]:
      port=next(x for x in range(30900,31900)if not(WORK/'lanes'/str(x)).exists());launch(host,gpu,port)
-  status(dict(js(WORK/'status.json')['nodes'],TRAIN='done',EVAL='running'),phase='EVAL',evaluation_blocks_done=len(table)-len(pending),evaluation_blocks_total=len(table),training_allowed=False)
+  status(dict(js(WORK/'status.json')['nodes'],TRAIN='done',EVAL='running'),phase='EVAL',evaluation_blocks_done=len(table)-len(pending),evaluation_blocks_total=len(table),unassigned_blocks=len(unassigned),active_lanes=len(active),training_allowed=False)
   time.sleep(15)
