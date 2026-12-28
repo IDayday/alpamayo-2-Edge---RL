@@ -57,4 +57,9 @@ def train(name):
  dist.destroy_process_group()
  if not(d/'3000.pt').exists():raise InterruptedError('temporary allocation drained at full paired checkpoint')
 if __name__=='__main__':
+ import signal
+ deadline=float(os.environ.get('G_DEADLINE','0'))
+ if deadline:
+  def expired(*_):raise InterruptedError('temporary resource hard boundary; last committed paired state retained')
+  signal.signal(signal.SIGALRM,expired);signal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()-120))
  sys.path.insert(0,str(P.parent/'plugin'));rank=int(os.environ['LOCAL_RANK']);train(sys.argv[1])

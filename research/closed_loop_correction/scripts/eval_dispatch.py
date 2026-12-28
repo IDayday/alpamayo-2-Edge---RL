@@ -2,7 +2,7 @@
 from common import *
 import dispatch,subprocess,shlex,concurrent.futures as cf
 
-def blocks(table):
+def blocks(table,attempt=0):
  pending=[k for k in table if not(WORK/'evaluation'/k/'complete.json').exists()]
  with cf.ThreadPoolExecutor(max_workers=64)as pool:
   futures=[]
@@ -20,5 +20,7 @@ def blocks(table):
      futures.append(pool.submit(call));free-=32000;pending.pop()
   if not futures:time.sleep(600)
   for f in cf.as_completed(futures):
-   if f.result():raise RuntimeError('evaluation lane failed; completed blocks retained')
- if any(not(WORK/'evaluation'/k/'complete.json').exists()for k in table):return blocks(table)
+   if f.result():append(WORK/'evaluation/recovery.jsonl',dict(time=time.time(),event='lane_error',attempt=attempt))
+ if any(not(WORK/'evaluation'/k/'complete.json').exists()for k in table):
+  if attempt>=2:raise RuntimeError('paired evaluation repeatedly blocked; completed blocks retained')
+  return blocks(table,attempt+1)
