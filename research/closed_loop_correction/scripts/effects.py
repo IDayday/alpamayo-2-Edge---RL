@@ -52,5 +52,7 @@ def conclude(records,nodes):
  put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)
  text='# 最终研究判定\n\n介入时机、多专家与间隔机制分别按固定动作流的复现门判定，训练后自主增益按同批全量配对判据判定。\n\n'+json.dumps(finish,ensure_ascii=False,indent=2)+'\n\n全部比较、修复与旧成功丢失、严格成功、责任接触、目标组和其他组的贡献见 effects.json。完整逐回合证据留在服务器。两个训练顺序及同库动作流均不能代表独立道路。\n\n唯一后续方向为'+next_+'本轮不自动执行新的课题。\n'
  (PLAN/'results/FINAL.md').write_text(text);g3=PLAN/'results/G3';g3.mkdir(exist_ok=True);(g3/'REPORT.md').write_text(text)
+ from finalize import document
+ document(finish)
  status(dict(nodes,TRAIN='done',EVAL='done',DECIDE='done',FINAL='done'),phase='FINAL',training_allowed=False)
  publish('Publish final paired correction-study findings and preregistered decision')

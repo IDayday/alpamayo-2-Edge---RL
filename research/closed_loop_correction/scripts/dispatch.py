@@ -2,6 +2,7 @@
 from common import *
 import subprocess,shlex,socket
 HOSTS=['zhangt-tsinghua-worker-1','vlawm-tsinghua-zt4']
+if not(WORK/'WORKER9_PREPARING').exists():HOSTS.insert(0,'zhangt-tsinghua-worker-9')
 RESERVE=32000;MARGIN=2000
 LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=True)
 SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
@@ -9,7 +10,7 @@ def sample(host):
  command="python3 -c "+shlex.quote("import subprocess,json,os; print(json.dumps(dict(host=os.uname().nodename,cgroup=open('/proc/self/cgroup').read(),gpu=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True))))")
  return json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
 def start():
- tasks_now=tasks();needed=sum(t['state']in('pending','retry')for t in tasks_now.values())
+ tasks_now=tasks();needed=sum(t['state']in('pending','retry','running')for t in tasks_now.values())
  active=[]
  for p in (WORK/'lanes').glob('*/launch.json'):
   a=js(p)

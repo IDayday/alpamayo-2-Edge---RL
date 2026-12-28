@@ -5,6 +5,13 @@ from contextlib import contextmanager
 PLAN=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PLAN))
 import design
+if 'G_WORK'not in os.environ:
+ import subprocess,shlex
+ pointer=Path.home()/'.config/alpamayo_closed_loop_correction/runtime.json'
+ if not pointer.exists():raise RuntimeError('Set G_WORK and source its private env before executing this study')
+ envfile=json.loads(pointer.read_text())['env']
+ raw=subprocess.check_output(['bash','--noprofile','--norc','-c','source '+shlex.quote(envfile)+'; env -0'])
+ os.environ.update(dict(x.decode().split('=',1)for x in raw.split(b'\0')if b'='in x))
 WORK=Path(os.environ['G_WORK'])
 Y=Path(os.environ['Y']);P=Path(os.environ['P']);SV=Path(os.environ['SV_OLD_O'])
 def js(p):return json.loads(Path(p).read_text())
@@ -38,6 +45,7 @@ def result(name):
  p=WORK/'tasks'/(name+'.json')
  if not p.exists():return None
  t=js(p)
+ if t['state']=='alias':return result(t['target'])
  return t.get('result') if t['state']=='done'else None
 
 def outcome(r):

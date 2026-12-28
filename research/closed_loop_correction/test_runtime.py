@@ -19,3 +19,22 @@ class Endpoints(unittest.TestCase):
   r=self.base();r['fallback']=1;self.assertEqual(outcome(r),'invalid')
  def test_comfort(self):
   r=self.base();r['comfort']=.799;self.assertEqual(outcome(r),'other')
+
+class QueueSemantics(unittest.TestCase):
+ def test_same_physical_task_alias(self):
+  import common
+  old=common.WORK
+  with tempfile.TemporaryDirectory()as root:
+   common.WORK=Path(root)
+   try:
+    a=common.enqueue('c001','d',[[8,5,'P']]);b=common.enqueue('c001','d',[[8,5,'P']]);v=common.enqueue('c001','v',[[8,5,'P']],switch=8)
+    self.assertEqual(a,b);self.assertNotEqual(a,v);self.assertEqual(len(common.tasks()),2)
+   finally:common.WORK=old
+ def test_second_interval_and_deletion(self):
+  from learning import local_window
+  self.assertEqual(local_window(8,28,[13,18,23,28,33,38]),28)
+  self.assertIsNone(local_window(28,28,[13,18,23,28,33,38]))
+ def test_independent_stream_before_switch(self):
+  from design import V_OFFSET
+  for frame in (0,5,8,13,18):
+   self.assertEqual(frame+(V_OFFSET if frame>=13 else 0),frame if frame<13 else frame+20261228)

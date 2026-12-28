@@ -11,10 +11,12 @@ def schedule(a):
  if result(state['g1']['0']):
   r=outcome(result(state['g1']['0']))
   if r=='F':
-   for i in (1,2):state['g1'].setdefault(str(i),job(i))
+   for i in (1,2):
+    if str(i)not in state['g1']:state['g1'][str(i)]=job(i)
    indices=[0,1,2]
    if all(result(state['g1'][str(i)])for i in (1,2)) and all(outcome(result(state['g1'][str(i)]))=='F'for i in (1,2)):
-    state['g1'].setdefault('3',job(3));indices.append(3)
+    if '3'not in state['g1']:state['g1']['3']=job(3)
+    indices.append(3)
  if all(result(state['g1'][str(i)])for i in indices):
   vals=[outcome(result(state['g1'][str(i)]))for i in indices]
   if 'invalid'not in vals:
@@ -37,9 +39,17 @@ def schedule(a):
    r=result(cell['task'])
    if not r or outcome(r)!='Q':continue
    g,z=cell['g'],cell['z'];s=cell.setdefault('controls',{})
-   specs={'drop_first':[[g,15,z]],'continuous_xz':[[t,k,a['x']],[t+k,15,z]],'continuous_xx':[[t,k+15,a['x']]]}
+   specs={'drop_first':[[g,15,z]],'continuous_xz':([[t,k+15,a['x']]]if z==a['x']else[[t,k,a['x']],[t+k,15,z]]),'continuous_xx':[[t,k+15,a['x']]]}
    if z!=a['x']:specs['yy']=[[t,k,a['y']],[g,15,a['y']]]
-   for name,segments in specs.items():s.setdefault(name,enqueue(c,'d',segments))
+   for name,segments in specs.items():
+    if name not in s:s[name]=enqueue(c,'d',segments)
+   if z==a['x'] and 'continuous_xz'in s and 'continuous_xx'in s and s['continuous_xz']!=s['continuous_xx']:
+    x,y=s['continuous_xz'],s['continuous_xx'];keep=x if result(x)else y if result(y)else min(x,y);other=y if keep==x else x
+    with lock(WORK/'queue.lock',True):
+     old=js(WORK/'tasks'/(other+'.json'))
+     if old['state']in ('pending','retry'):
+      old.update(state='alias',target=keep);put(WORK/'tasks'/(other+'.json'),old)
+    s['continuous_xz']=s['continuous_xx']=keep
   if all(result(x['task'])for x in cells) and all(all(result(v)for v in x.get('controls',{}).values())for x in cells):
    valid=True;chosen=None
    for cell in cells:

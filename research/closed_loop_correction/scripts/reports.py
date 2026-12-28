@@ -18,7 +18,22 @@ def mechanisms(s,a):
 
 def discovery(states):
  anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')};counts=Counter(s.get('group')for s in states);mech={s['case']:mechanisms(s,anchors[s['case']])for s in states};put(WORK/'frozen/mechanisms.json',mech)
- ts=tasks();terms=Counter(t['result']['termination']for t in ts.values()if t['state']=='done'and t['spec']['flow']=='d');summary=dict(cases=46,sources=23,groups=dict(counts),observed_mechanisms={k:sum(v.get(k,False)for v in mech.values())for k in ['timing','duration','W','I','WI']},physical_tasks=len(ts),terminations=dict(terms),new_heads=0,updates=0)
+ opportunities=Counter()
+ for s in states:
+  a=anchors[s['case']];f=a['grid'][0][0];alt=a['grid'][1][0]
+  tested={tuple(js(WORK/'tasks'/(n+'.json'))['spec']['segments'][0][:2]):result(n)for n in s['g1'].values()}
+  for k in (5,15):
+   if (f,k)in tested and (alt,k)in tested:
+    left,right=tested[f,k],tested[alt,k];opportunities['time_pairs']+=1
+    if actual(left)and actual(right):
+     opportunities['time_pairs_actually_intervened']+=1
+     if outcome(left)=='F'and outcome(right)=='Q':opportunities['time_rescues']+=1
+  if (f,5)in tested and(f,15)in tested:
+   opportunities['duration_pairs']+=1
+   if actual(tested[f,5])and actual(tested[f,15]):
+    opportunities['duration_pairs_actually_intervened']+=1
+    if outcome(tested[f,5])=='F'and outcome(tested[f,15])=='Q':opportunities['duration_rescues']+=1
+ ts=tasks();terms=Counter(t['result']['termination']for t in ts.values()if t['state']=='done'and t['spec']['flow']=='d');summary=dict(cases=46,sources=23,single_coverage_of_M=counts['S']/46,single_coverage_of_U=counts['S']/59,opportunities=dict(opportunities),groups=dict(counts),observed_mechanisms={k:sum(v.get(k,False)for v in mech.values())for k in ['timing','duration','W','I','WI']},physical_tasks=len(ts),terminations=dict(terms),new_heads=0,updates=0)
  put(PLAN/'results/discovery.json',summary)
  for stage,g in [('G1','S'),('G2','R')]:
   d=PLAN/'results'/stage;d.mkdir(exist_ok=True)
