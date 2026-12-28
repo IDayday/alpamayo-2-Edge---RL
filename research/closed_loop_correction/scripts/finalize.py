@@ -13,10 +13,10 @@ def document(final):
   return ('支持本轮限定对照中的独立增量。'if z['passed']else'未达到事前机制复现门，不能推广。')+f" 发现 {z['discovered']} 场，复现 {z['confirmed']} 场、{z['confirmed_sources']} 条来源。"
  findings=final.get('findings',{});h3a=findings.get('H3a');h3b=findings.get('H3b');application=findings.get('H3c')
  answers=[
-  ('不同时刻介入的独立修复价值',evidence('timing')),
+  ('不同时刻介入的独立修复价值','介入时刻：'+evidence('timing')+' 介入时长：'+evidence('duration')),
   ('不同专家协同的独立增量',evidence('W')+' 结论只涉及事前指定的异族专家对。'),
   ('交还学生后再次纠偏的必要性',evidence('I')+' 连续对照同时改变第二次介入时刻，不能只归因于学生动作本身。'),
-  ('反馈监督是否优于完整示范 N','未测，未产生获准自主学习端点。'if application is None else ('达到预定应用门。'if application['use']else'未达到预定应用门。')+' 风险否决及目标域效应见配对判定。'),
+  ('反馈监督是否优于完整示范 N','未测，未产生获准自主学习端点。'if application is None else ('目标域局部门通过。'if application['local']else'目标域局部门未通过。')+('达到预定全量应用门。'if application['use']else'未达到预定全量应用门。')+' 风险否决及目标域效应见配对判定。'),
   ('是否优于普通学生状态专家标注','未测，普通标注组未获准或本轮未进入自主训练。'if h3b is None else'支持目标域局部优势。'if h3b else'未支持预定目标域优势。'),
   ('哪些假设得到支持或需要放弃',json.dumps(dict(hypotheses=final.get('hypothesis_states',dict(H3a='未测',H3b='未测',H3c='未测')),gates=gates),ensure_ascii=False)+' 不以证据未决冒充反证，也不追加试验获得正结果。'),
   ('保留组件与唯一后续方向',('仅进入独立确认，未经确认不部署。'if final.get('replacement_of_N')else'保留 N。')+findings.get('next_direction','保留有实际复现证据的简单日程。自主学习未测，不据此推荐更换学生策略。'))]

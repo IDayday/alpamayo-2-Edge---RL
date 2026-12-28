@@ -41,7 +41,9 @@ def conclude(records,nodes):
      flips[key][g][order][metric]=dict(left_only=sum(a==1 and b==0 for a,b in pairs),right_only=sum(a==0 and b==1 for a,b in pairs),both=sum(a==1 and b==1 for a,b in pairs),neither=sum(a==0 and b==0 for a,b in pairs))
    if len({a['drive']for a in p})<2:
     changes[key][g]=dict(state='descriptive_only',cases=len(p));continue
-   z=paired.estimate(p,r,{x:1.,y:-1.},list(design.ORDERS));z['stable']=min(v['ds']for v in z['orders'].values())>0 and z['interval'][0]>0 and z['delete_one'][0]>0
+   z=paired.estimate(p,r,{x:1.,y:-1.},list(design.ORDERS))
+   for legacy_flag in ['robust','lead','success_gain']:z.pop(legacy_flag,None)
+   z['stable']=min(v['ds']for v in z['orders'].values())>0 and z['interval'][0]>0 and z['delete_one'][0]>0
    z['local']=z['stable']and z['mean']['success']>0 and z['mean']['strict']>=0 and z['mean']['fault']<=0
    z['contribution_to_full_ds']=z['mean']['ds']*len(p)/280
    changes[key][g]=z

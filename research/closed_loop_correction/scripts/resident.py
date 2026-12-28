@@ -8,8 +8,8 @@ import edge_server as es
 def predict(d):
  global current,out,spec
  f=d['frame'];request=js(Path(os.environ['CURRENT']))
- if current!=request['id']:
-  current=request['id'];out=Path(request['out']);spec=request['spec']
+ if current!=(request['id'],request['out']):
+  current=(request['id'],request['out']);out=Path(request['out']);spec=request['spec']
   head=spec.get('head','A')
   if head!='A':
    arm,order=head.split('_');path=SV/'training'/f'S2_{order}_N/3000.pt'if arm=='N'else WORK/'training'/head/'3000.pt'
