@@ -1,6 +1,8 @@
 # 如何选择学生能学会的闭环修正轨迹
 
-**当前执行 · 半秒执行误差与示范学习收益**　[F1–F3 计划](execution_error/README.md) · [选择规则](execution_error/PROTOCOL.md) · [训练与裁决](execution_error/F3.md) · [服务器持续执行](execution_error/RUNBOOK.md)
+**当前计划 · 多专家、多时刻与学生反复纠偏**　[G1–G3 总览](closed_loop_correction/README.md) · [仿真干预](closed_loop_correction/PROTOCOL.md) · [自主学习与判定](closed_loop_correction/LEARNING.md) · [服务器持续执行](closed_loop_correction/RUNBOOK.md)
+
+**已结题 · 半秒执行误差与示范学习收益**　[F1–F3 结论](execution_error/results/FINAL.md) ·　[F1–F3 计划](execution_error/README.md) · [选择规则](execution_error/PROTOCOL.md) · [训练与裁决](execution_error/F3.md) · [服务器持续执行](execution_error/RUNBOOK.md)
 
 **已结题 · 成功示范的可转化性**　[E1–E4 结论](transferability/results/FINAL.md) · [阶段台账](transferability/results/progress.md) · [留出结果](transferability/results/E2/REPORT.md)
 
