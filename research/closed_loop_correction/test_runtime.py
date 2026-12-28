@@ -74,3 +74,21 @@ class ScientificDecision(unittest.TestCase):
   spec=importlib.util.spec_from_file_location('required_paired',source);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
   panel=[dict(case='a',drive='d1'),dict(case='b',drive='d2')]
   with self.assertRaises(ValueError):m.estimate(panel,[],dict(C=1.,N=-1.),['1','2'])
+
+class RecoveryLedger(unittest.TestCase):
+ def test_final_cost_uses_committed_training_end(self):
+  import finalize,json
+  old_work,old_plan,old_tasks=finalize.WORK,finalize.PLAN,finalize.tasks
+  with tempfile.TemporaryDirectory()as root:
+   work=Path(root)/'private';plan=Path(root)/'public';(plan/'results').mkdir(parents=True)
+   d=work/'training/C_1';a=d/'attempts/1';a.mkdir(parents=True)
+   (a/'launch.json').write_text(json.dumps(dict(host='test',gpus=[0,1],time=1.)))
+   (d/'committed.json').write_text(json.dumps(dict(step=3000)));os.utime(d/'committed.json',(10.,10.))
+   finalize.WORK,finalize.PLAN,finalize.tasks=work,plan,lambda:{}
+   try:
+    finalize.document(dict(state='FINAL',route='single',budget=dict(new_heads=1,updates=3000,episodes=0)))
+    out=json.loads((work/'FINAL.json').read_text())
+    self.assertEqual(out['cost']['effective_optimizer_updates'],3000)
+    self.assertAlmostEqual(out['cost']['allocated_gpu_hours_union'],18./3600)
+    self.assertEqual(len(out['answers']),7)
+   finally:finalize.WORK,finalize.PLAN,finalize.tasks=old_work,old_plan,old_tasks

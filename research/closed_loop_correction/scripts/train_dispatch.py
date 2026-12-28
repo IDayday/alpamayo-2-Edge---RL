@@ -45,5 +45,6 @@ def execute(runs,budget,nodes):
    if pending and not running:time.sleep(600)
  (PLAN/'results/TRAIN.md').write_text('# 训练端点\n\n全部 '+str(len(runs))+' 个获准端点已完成 3000 步，共 '+str(len(runs)*3000)+' 次有效更新。N 两终点直接复用。\n')
  publish('Publish all gate-qualified correction training endpoints')
+ put(WORK/'TRAIN_PUBLISHED',dict(time=time.time()))
  from evaluate import run
  run(budget,nodes)

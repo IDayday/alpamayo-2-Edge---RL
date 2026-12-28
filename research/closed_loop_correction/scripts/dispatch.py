@@ -1,6 +1,6 @@
 """Memory-based lane admission, shared reservations, and 600-second resource sampling."""
 from common import *
-import subprocess,shlex,socket
+import subprocess,shlex,socket,re
 def deadline_for(host):
  for p in (WORK/'authorization').glob('*.json'):
   a=js(p)
@@ -25,7 +25,15 @@ LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=Tru
 SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
 def sample(host):
  command="python3 -c "+shlex.quote("import subprocess,json,os; print(json.dumps(dict(host=os.uname().nodename,cgroup=open('/proc/self/cgroup').read(),gpu=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True))))")
- return json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
+ meter=json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
+ policy=js('/mnt/project/server_dispatch_policy.json')
+ if not any(v['pod']==meter['host']for v in policy['container_bindings'].values()):raise PermissionError('resource hostname outside authorized alias')
+ found=re.findall(r'/pod([0-9a-f-]{36})/',meter['cgroup'])
+ if not found:raise PermissionError('resource container identity unavailable')
+ observed=dict(host=meter['host'],pod_uid=found[0]);path=WORK/'bindings'/(host+'.json')
+ if path.exists()and js(path)!=observed:raise PermissionError('container rebuilt during this run')
+ if not path.exists():put(path,observed)
+ return meter
 def start():
  tasks_now=tasks();needed=sum(t['state']in('pending','retry','running')for t in tasks_now.values())
  active=[]

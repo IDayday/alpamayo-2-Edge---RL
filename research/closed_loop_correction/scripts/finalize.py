@@ -2,6 +2,8 @@
 from common import *
 from collections import Counter
 
+def ended(path,fallback):return js(path).get('time',Path(path).stat().st_mtime)if Path(path).exists()else fallback
+
 def document(final):
  mechanisms=js(PLAN/'results/mechanisms.json')if(PLAN/'results/mechanisms.json').exists()else{}
  gates=js(PLAN/'results/GATES.json')if(PLAN/'results/GATES.json').exists()else{}
@@ -21,7 +23,7 @@ def document(final):
  ts=tasks();cost=dict(physical_completed=sum(t['state']=='done'for t in ts.values()),technical_attempts=sum(max(0,t.get('attempts',0)-1)for t in ts.values()),flows=dict(Counter(t['spec']['flow']for t in ts.values()if t['state']=='done')),new_heads=final.get('budget',{}).get('new_heads',0),updates=final.get('budget',{}).get('updates',0),autonomous_episodes=final.get('budget',{}).get('episodes',0))
  intervals={}
  for p in(WORK/'lanes').glob('*/launch.json'):
-  a=js(p);end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else time.time();intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
+  a=js(p);end=ended(p.parent/'exit.json',time.time());intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
  def union_seconds(items):
   total=0
   for spans in items.values():
@@ -36,10 +38,10 @@ def document(final):
  for p in(WORK/'labels/jobs').glob('*/launch.json'):
   a=js(p);requests=js(p.parent/'requests.json')
   if not any('cached'not in q['source']for q in requests):continue
-  end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else time.time();intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
+  end=ended(p.parent/'exit.json',time.time());intervals.setdefault((a['host'],a['gpu']),[]).append((a['time'],end))
  for p in(WORK/'training').glob('*/attempts/*/launch.json'):
   a=js(p);d=p.parents[2]
-  end=js(p.parent/'exit.json')['time']if(p.parent/'exit.json').exists()else(d/'committed.json').stat().st_mtime if(d/'committed.json').exists()else time.time()
+  end=ended(p.parent/'exit.json',(d/'committed.json').stat().st_mtime if(d/'committed.json').exists()else time.time())
   for gpu in a['gpus']:intervals.setdefault((a['host'],gpu),[]).append((a['time'],end))
  cost['allocated_gpu_hours_union']=union_seconds(intervals)/3600
  cost['effective_optimizer_updates']=sum(js(p)['step']for p in(WORK/'training').glob('*/committed.json'))

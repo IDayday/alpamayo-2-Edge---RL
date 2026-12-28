@@ -8,8 +8,15 @@ import dispatch
 def run():
  with lock(WORK/'controller.lock'):
   guard()
+  if (WORK/'controller_error.txt').exists():
+   archive=WORK/'control/controller_errors'/str(time.time_ns());archive.parent.mkdir(parents=True,exist_ok=True);(WORK/'controller_error.txt').replace(archive.with_suffix('.txt'))
   if (WORK/'FINAL.json').exists():
    if not(WORK/'FINAL_PUBLISHED').exists():
+    final=js(WORK/'FINAL.json')
+    if not final.get('answers'):
+     from finalize import document
+     document(final)
+    status(dict(js(WORK/'status.json')['nodes'],FINAL='done'),phase='FINAL',training_allowed=False)
     publish('Complete pending final correction-study publication');put(WORK/'FINAL_PUBLISHED',dict(time=time.time()))
    return
   if not(WORK/'inventory/anchors.json').exists():anchors,meta=build()
@@ -33,7 +40,6 @@ def run():
     nodes['G1_d']='technical blockage';status(nodes,phase='BLOCKED',tasks=counts,training_allowed=False)
     report='# 技术阻塞\n\n实际回合未能产生有效且无回退的原生结果。已保留三次技术尝试。未按科学失败填充，未放宽后续准入。\n\n具体异常与恢复入口保留在服务器。修复对应接口后运行 `python scripts/run.py --resume`。\n'
     (PLAN/'results/BLOCKED.md').write_text(report);publish('Record native intervention runtime blockage and recovery state');return
-   if any((WORK/'lanes'/str(a['port'])/'exit.json').exists()for a in []):pass
    time.sleep(15)
 
 def freeze_discovery(states,nodes):
@@ -74,5 +80,6 @@ def freeze_discovery(states,nodes):
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--resume',action='store_true');args=parser.parse_args()
  try:run()
+ except BlockingIOError:print('This study already has an active controller.',flush=True)
  except Exception:
   (WORK/'controller_error.txt').write_text(traceback.format_exc());raise

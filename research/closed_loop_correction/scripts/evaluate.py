@@ -3,6 +3,8 @@ from common import *
 import dispatch
 
 def run(budget,nodes):
+ # This entry is called only after train_dispatch successfully publishes TRAIN.
+ if not(WORK/'TRAIN_PUBLISHED').exists():put(WORK/'TRAIN_PUBLISHED',dict(time=time.time()))
  arms=list(budget['arms']);table={}
  for q in range(280):
   c=f'c{q+1:03d}'
