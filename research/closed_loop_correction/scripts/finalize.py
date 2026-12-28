@@ -18,8 +18,8 @@ def document(final):
   ('交还学生后再次纠偏的必要性',evidence('I')+' 连续对照同时改变第二次介入时刻，不能只归因于学生动作本身。'),
   ('反馈监督是否优于完整示范 N','未测，未产生获准自主学习端点。'if application is None else ('达到预定应用门。'if application['use']else'未达到预定应用门。')+' 风险否决及目标域效应见配对判定。'),
   ('是否优于普通学生状态专家标注','未测，普通标注组未获准或本轮未进入自主训练。'if h3b is None else'支持目标域局部优势。'if h3b else'未支持预定目标域优势。'),
-  ('哪些假设得到支持或需要放弃',json.dumps(dict(H3a='未测'if h3a is None else'支持'if h3a else'未支持',H3b='未测'if h3b is None else'支持'if h3b else'未支持',gates=gates),ensure_ascii=False)+' 不以证据未决冒充反证，也不追加试验获得正结果。'),
-  ('保留组件与唯一后续方向',findings.get('next_direction','保留 N 与有实际复现证据的简单日程。自主学习未测，不据此推荐更换学生策略。'))]
+  ('哪些假设得到支持或需要放弃',json.dumps(dict(hypotheses=final.get('hypothesis_states',dict(H3a='未测',H3b='未测',H3c='未测')),gates=gates),ensure_ascii=False)+' 不以证据未决冒充反证，也不追加试验获得正结果。'),
+  ('保留组件与唯一后续方向',('仅进入独立确认，未经确认不部署。'if final.get('replacement_of_N')else'保留 N。')+findings.get('next_direction','保留有实际复现证据的简单日程。自主学习未测，不据此推荐更换学生策略。'))]
  ts=tasks();cost=dict(physical_completed=sum(t['state']=='done'for t in ts.values()),technical_attempts=sum(max(0,t.get('attempts',0)-1)for t in ts.values()),flows=dict(Counter(t['spec']['flow']for t in ts.values()if t['state']=='done')),new_heads=final.get('budget',{}).get('new_heads',0),updates=final.get('budget',{}).get('updates',0),autonomous_episodes=final.get('budget',{}).get('episodes',0))
  intervals={}
  for p in(WORK/'lanes').glob('*/launch.json'):
@@ -53,5 +53,7 @@ def document(final):
  duration=mechanisms.get('duration',{}).get('passed',False)
  text='# 最终研究判定\n\n'+('延长短时介入在固定时长对照中获得复现支持。'if duration else'短时介入长度的独立增量未达到预定复现门。')+' 改变介入时刻：'+evidence('timing')+' 换专家协同：'+evidence('W')+' 训练后自主收益：'+('未测。'if application is None else'达到预定应用门；仍须结合风险判定。'if application['use']else'未达到预定应用门。')+'\n\n'
  for i,(q,a)in enumerate(answers,1):text+=f'{i}. **{q}**　{a}\n\n'
+ if final.get('primary_evidence'):
+  text+='固定主要对照 '+final['primary_comparison']+' 的配对数值如下；判定使用原始精度，不根据显示舍入修改阈值。修复与丢失分解、双向翻转及其他场景贡献见同目录的聚合表。\n\n```json\n'+json.dumps(final['primary_evidence'],ensure_ascii=False,indent=2)+'\n```\n\n'
  text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。结论仅针对本轮 NavSafe 开发道路、RC102 学生与固定专家对，不外推独立道路。达到预定停止条件后不启动新路线。\n'
  (PLAN/'results/FINAL.md').write_text(text)

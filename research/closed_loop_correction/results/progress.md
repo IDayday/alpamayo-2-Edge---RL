@@ -1,6 +1,6 @@
 # 执行进度
 
-2026-12-28T15:52:31Z
+2026-12-28T16:00:23Z
 
 - INDEX　done
 - SIM　implemented
@@ -11,4 +11,5 @@
 - G2_v　done
 - GATES　computed
 - LOCK1　published
-- TRAIN　running
+- TRAIN　done
+- EVAL　running

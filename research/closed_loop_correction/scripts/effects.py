@@ -64,7 +64,12 @@ def conclude(records,nodes):
  else:decision='retain_N_unresolved';next_='对仍允许的有用收益进行独立复核。'
  findings=dict(H3a=h3a,H3b=h3b,H3c=main,decision=decision,next_direction=next_)
  put(WORK/'effects/paired.json',changes);put(PLAN/'results/effects.json',changes);put(PLAN/'results/endpoint_counts.json',totals);put(PLAN/'results/group_counts.json',group_counts);put(PLAN/'results/paired_flips.json',flips)
- mechanisms=js(PLAN/'results/mechanisms.json');finish=dict(state='FINAL',route=route,findings=findings,mechanisms=mechanisms,budget=js(WORK/'frozen/training.json')['budget'],hypothesis_states={k:'未测'if v is None else'支持'if v else'未支持'for k,v in [('H3a',h3a),('H3b',h3b)]},replacement_of_N=bool(main['use']and not main['veto']and not main['unresolved_risk']))
+ states={k:'未测'if v is None else'支持'if v else'未决（未通过预定门）'for k,v in [('H3a',h3a),('H3b',h3b)]}
+ if 'D'in arms and changes['C-D']['T']['local']:states['H3a']='反向支持'
+ if 'B'in arms and changes['B-D']['R_B']['local']:states['H3b']='反向支持'
+ states['H3c']='支持'if main['use']else'反向支持'if checks['N-'+method]['use']else'未达预定应用量级'if changes[method+'-N']['full']['interval'][1]<1.else'未决'
+ primary={group:changes[method+'-N'][group]for group in ['full','T','U','K']}
+ mechanisms=js(PLAN/'results/mechanisms.json');finish=dict(state='FINAL',route=route,findings=findings,mechanisms=mechanisms,budget=js(WORK/'frozen/training.json')['budget'],hypothesis_states=states,primary_comparison=method+'-N',primary_evidence=primary,replacement_of_N=bool(main['use']and not main['veto']and not main['unresolved_risk']),deployment_authorized=False)
  put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)
  text='# 最终研究判定\n\n介入时机、多专家与间隔机制分别按固定动作流的复现门判定，训练后自主增益按同批全量配对判据判定。\n\n'+json.dumps(finish,ensure_ascii=False,indent=2)+'\n\n全部比较、修复与旧成功丢失、严格成功、责任接触、目标组和其他组的贡献见 effects.json。完整逐回合证据留在服务器。两个训练顺序及同库动作流均不能代表独立道路。\n\n唯一后续方向为'+next_+'本轮不自动执行新的课题。\n'
  (PLAN/'results/FINAL.md').write_text(text);g3=PLAN/'results/G3';g3.mkdir(exist_ok=True);(g3/'REPORT.md').write_text(text)

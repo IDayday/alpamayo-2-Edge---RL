@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:52:31Z",
+  "updated": "2026-12-28T16:00:23Z",
   "nodes": {
     "INDEX": "done",
     "SIM": "implemented",
@@ -10,9 +10,11 @@
     "G2_v": "done",
     "GATES": "computed",
     "LOCK1": "published",
-    "TRAIN": "running"
+    "TRAIN": "done",
+    "EVAL": "running"
   },
-  "phase": "TRAIN",
-  "training_tasks": 1,
-  "training_allowed": true
+  "phase": "EVAL",
+  "evaluation_blocks_done": 0,
+  "evaluation_blocks_total": 560,
+  "training_allowed": false
 }
