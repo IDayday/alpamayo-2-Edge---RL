@@ -24,7 +24,24 @@ RESERVE=32000;MARGIN=2000
 LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=True)
 SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
 def sample(host):
- command="python3 -c "+shlex.quote("import subprocess,json,os; print(json.dumps(dict(host=os.uname().nodename,cgroup=open('/proc/self/cgroup').read(),gpu=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True))))")
+ ports=[str(js(p)['port'])for p in(WORK/'lanes').glob('*/launch.json')if js(p)['host']==host and not(p.parent/'exit.json').exists()]
+ code="""import subprocess,json,os
+from pathlib import Path
+rows=[l.split(',')for l in subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.total,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True).strip().splitlines()]
+by_uuid={r[1].strip():r[0].strip()for r in rows};own={r[0].strip():0 for r in rows}
+try:
+ apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,gpu_uuid,used_gpu_memory','--format=csv,noheader,nounits'],text=True,stderr=subprocess.DEVNULL)
+ for line in apps.splitlines():
+  try:
+   pid,uuid,memory=[v.strip()for v in line.split(',')];args=Path('/proc',pid,'cmdline').read_bytes().decode().split('\\0')
+   matched=any(v in scripts for v in args)or('serve-grpc'in args and '--port'in args and args[args.index('--port')+1]in ports)
+   if matched and uuid in by_uuid:own[by_uuid[uuid]]+=int(memory)
+  except (OSError,ValueError,IndexError):pass
+except subprocess.SubprocessError:pass
+print(json.dumps(dict(host=os.uname().nodename,cgroup=Path('/proc/self/cgroup').read_text(),gpu='\\n'.join(','.join([r[0],r[3],r[4]])for r in rows),own_mib=own)))
+"""
+ prefix='ports='+repr(ports)+';scripts='+repr([str(PLAN/'scripts'/s)for s in ['resident.py','train.py','feature_worker.py']])+'\n'
+ command='python3 -c '+shlex.quote(prefix+code)
  meter=json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
  policy=js('/mnt/project/server_dispatch_policy.json')
  if not any(v['pod']==meter['host']for v in policy['container_bindings'].values()):raise PermissionError('resource hostname outside authorized alias')
@@ -73,9 +90,8 @@ def start():
    append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='sample',gpu=meter['gpu']))
    for line in sorted(meter['gpu'].strip().splitlines(),key=lambda s:(int(s.split(',')[2]),-int(s.split(',')[1]))):
     gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu]
-    # Resident memory already appears in free. Reserve capacity for starting jobs only.
-    waiting=sum(RESERVE for a in team if not(WORK/'lanes'/str(a['port'])/'ready.json').exists())
-    left=free-waiting
+    # Reserve latent peak growth; attributed allocations already appear in free memory.
+    left=available_mib(free,len(team),meter.get('own_mib',{}).get(str(gpu),0))
     while left>=RESERVE+MARGIN and len(active)<needed:
      port=next(p for p in range(30100,30900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
      rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)

@@ -40,6 +40,13 @@ class QueueSemantics(unittest.TestCase):
    self.assertEqual(frame+(V_OFFSET if frame>=13 else 0),frame if frame<13 else frame+20261228)
 
 class AllocationClock(unittest.TestCase):
+ def test_latent_peak_reservation(self):
+  from common import available_mib
+  self.assertEqual(available_mib(80000,0,0),80000)
+  self.assertEqual(available_mib(40000,1,15000),23000)
+  self.assertEqual(available_mib(65000,1,15000),48000)
+  self.assertEqual(available_mib(20000,2,60000),16000)
+  self.assertEqual(available_mib(80000,2,0),16000)
  def test_unlimited_worker_keeps_accepting_after_startup(self):
   from worker import accepts_task
   self.assertTrue(accepts_task(0,1798471200))

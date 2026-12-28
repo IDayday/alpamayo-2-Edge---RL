@@ -15,6 +15,7 @@ if 'G_WORK'not in os.environ:
 WORK=Path(os.environ['G_WORK'])
 Y=Path(os.environ['Y']);P=Path(os.environ['P']);SV=Path(os.environ['SV_OLD_O'])
 def js(p):return json.loads(Path(p).read_text())
+def available_mib(free,count,owned,reserve=32000):return free-max(0,reserve*count-owned)
 def put(p,x):
  p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
  with tempfile.NamedTemporaryFile('w',dir=p.parent,delete=False)as f:json.dump(x,f,ensure_ascii=False,allow_nan=False,indent=2);f.flush();os.fsync(f.fileno())

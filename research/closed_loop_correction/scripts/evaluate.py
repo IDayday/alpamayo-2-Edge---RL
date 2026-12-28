@@ -3,6 +3,9 @@ from common import *
 import dispatch
 
 def run(budget,nodes):
+ # Refresh the scheduler at the completed-training boundary without restarting jobs.
+ import importlib,common as runtime_common
+ importlib.reload(runtime_common);importlib.reload(dispatch)
  # This entry is called only after train_dispatch successfully publishes TRAIN.
  if not(WORK/'TRAIN_PUBLISHED').exists():put(WORK/'TRAIN_PUBLISHED',dict(time=time.time()))
  arms=list(budget['arms']);table={}
