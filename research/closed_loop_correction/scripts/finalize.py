@@ -51,7 +51,7 @@ def document(final):
  final.update(answers=[dict(question=q,answer=a)for q,a in answers],cost=cost)
  put(WORK/'FINAL.json',final);put(PLAN/'results/FINAL.json',final)
  duration=mechanisms.get('duration',{}).get('passed',False)
- text='# 最终研究判定\n\n'+('延长短时介入在固定时长对照中获得复现支持。'if duration else'短时介入长度的独立增量未达到预定复现门。')+evidence('timing')+' 换专家协同：'+evidence('W')+' 训练后自主收益：'+('未测。'if application is None else'达到预定应用门；仍须结合风险判定。'if application['use']else'未达到预定应用门。')+'\n\n'
+ text='# 最终研究判定\n\n'+('延长短时介入在固定时长对照中获得复现支持。'if duration else'短时介入长度的独立增量未达到预定复现门。')+' 改变介入时刻：'+evidence('timing')+' 换专家协同：'+evidence('W')+' 训练后自主收益：'+('未测。'if application is None else'达到预定应用门；仍须结合风险判定。'if application['use']else'未达到预定应用门。')+'\n\n'
  for i,(q,a)in enumerate(answers,1):text+=f'{i}. **{q}**　{a}\n\n'
  text+='实际新增计算与恢复尝试记录如下。\n\n```json\n'+json.dumps(cost,ensure_ascii=False,indent=2)+'\n```\n\n完整逐帧、逐回合和训练记录留在私有工作区。结论仅针对本轮 NavSafe 开发道路、RC102 学生与固定专家对，不外推独立道路。达到预定停止条件后不启动新路线。\n'
  (PLAN/'results/FINAL.md').write_text(text)

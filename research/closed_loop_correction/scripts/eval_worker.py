@@ -24,5 +24,6 @@ def next_task():
 if __name__=='__main__':
  port=int(sys.argv[1]);retained=[];worker.claim_task=next_task
  # The native lane exits after exhausting its full-block queue.
- try:worker.run(port)
+ try:
+  with lock(WORK/'leases'/('lane-'+str(port))):worker.run(port)
  except StopIteration:pass

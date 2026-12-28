@@ -15,7 +15,7 @@ def execute(runs,budget,nodes):
     if not pending:break
     m=dispatch.sample(host)
     busy={g for _,h,gg in running.values() if h==host for g in gg}
-    cards=[(int(x[0]),int(x[1]),int(x[2]))for x in (v.split(',')for v in m['gpu'].splitlines())if int(x[1])>=16500 and int(x[0])not in busy]
+    cards=[(int(x[0]),int(x[1]),int(x[2]))for x in (v.split(',')for v in m['gpu'].splitlines())if int(x[1])>=64000 and int(x[0])not in busy]
     # Host-bank footprint follows the original N partitions, approximately 100 GiB per head.
     memcmd="python3 -c "+shlex.quote("print(next(int(l.split()[1]) for l in open('/proc/meminfo') if l.startswith('MemAvailable:'))//1024)")
     free_ram=int(subprocess.check_output(dispatch.SSH+[host,memcmd],text=True,timeout=20))
