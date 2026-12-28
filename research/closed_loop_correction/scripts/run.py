@@ -37,16 +37,20 @@ def run():
    time.sleep(15)
 
 def freeze_discovery(states,nodes):
- from reports import discovery
- discovery(states)
+ if (WORK/'LOCK1_PUBLISHED').exists():
+  states=js(WORK/'frozen/discovery.json')
+ else:
+  from reports import discovery
+  discovery(states)
  groups={g:[s['case']for s in states if s.get('group')==g]for g in ['S','R','other','structure','no_repeat']}
- put(WORK/'frozen/discovery.json',states)
- (PLAN/'results/LOCK1.md').write_text('# 发现阶段冻结\n\n'+json.dumps({k:len(v)for k,v in groups.items()},ensure_ascii=False)+'\n')
- status(dict(nodes,G1_d='done',G2_d='done',LOCK1='computed'),phase='LOCK1',training_allowed=False)
- from validation import plans
- anchors=js(WORK/'inventory/anchors.json');plans(states,anchors)
- publish('Freeze G1 and G2 discovery membership before independent action stream')
- put(WORK/'LOCK1_PUBLISHED',dict(time=time.time()))
+ if not(WORK/'LOCK1_PUBLISHED').exists():
+  put(WORK/'frozen/discovery.json',states)
+  (PLAN/'results/LOCK1.md').write_text('# 发现阶段冻结\n\n'+json.dumps({k:len(v)for k,v in groups.items()},ensure_ascii=False)+'\n')
+  status(dict(nodes,G1_d='done',G2_d='done',LOCK1='computed'),phase='LOCK1',training_allowed=False)
+  from validation import plans
+  anchors=js(WORK/'inventory/anchors.json');plans(states,anchors)
+  publish('Freeze G1 and G2 discovery membership before independent action stream')
+  put(WORK/'LOCK1_PUBLISHED',dict(time=time.time()))
  if not groups['S'] and not groups['R']:
   finish=dict(state='FINAL',route='stop',reason='No qualifying handback demonstrations',new_heads=0,updates=0,autonomous_episodes=0)
   put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)

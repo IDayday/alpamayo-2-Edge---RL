@@ -34,7 +34,7 @@
     "I": 3,
     "WI": 0
   },
-  "physical_tasks": 338,
+  "physical_tasks": 224,
   "terminations": {
     "contact_at_fault": 98,
     "off_drivable": 37,

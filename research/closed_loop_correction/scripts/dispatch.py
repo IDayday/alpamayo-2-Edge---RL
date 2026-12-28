@@ -44,10 +44,15 @@ def start():
  policy=js('/mnt/project/server_dispatch_policy.json')
  assert policy['core_dynamic_dispatch_policy']['monitor_and_reschedule_interval_seconds']==600
  with lock(LEASES/'dispatch.lock',True):
+  candidates=[]
   for host in hosts():
+   try:
+    meter=sample(host)
+    cards=[tuple(map(int,line.split(',')))for line in meter['gpu'].strip().splitlines()]
+    candidates.append((min((load for _,free,load in cards if free>=RESERVE+MARGIN),default=101),-max((free for _,free,_ in cards),default=0),host,meter))
+   except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='unavailable',error=type(e).__name__))
+  for _,_,host,meter in sorted(candidates):
    if needed<=len(active):break
-   try:meter=sample(host)
-   except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='unavailable',error=type(e).__name__));continue
    binds=[v for v in policy['container_bindings'].values()if v['pod']==meter['host']]
    if not binds:raise PermissionError('resource hostname outside authorized alias')
    import re
@@ -68,7 +73,8 @@ def start():
      rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)
      renderer=renderer_for(host)
      deadline=deadline_for(host)
-     script='export G_DEADLINE='+str(deadline)+'; source '+shlex.quote(str(WORK/'env'))+'; export RENDERER='+shlex.quote(renderer)+' CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote("import json,time;json.dump(dict(rc="+'"$rc"'+",time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))")
+     finish="import json,time,sys;json.dump(dict(rc=int(sys.argv[1]),time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))"
+     script='export G_DEADLINE='+str(deadline)+'; source '+shlex.quote(str(WORK/'env'))+'; export RENDERER='+shlex.quote(renderer)+' CUDA_VISIBLE_DEVICES='+str(gpu)+'; cd "$P/.."; bash "$P/env.sh" "$CODE/worker.py" '+str(port)+'; rc=$?; python3 -c '+shlex.quote(finish)+' "$rc"'
      # Preserve exact child exit without depending on SSH transport lifetime.
      boot="import subprocess;f=open("+repr(str(lane/'launcher.log'))+",'ab');p=subprocess.Popen(['bash','--noprofile','--norc','-c',"+repr(script)+"],stdout=f,stderr=subprocess.STDOUT,start_new_session=True);print(p.pid)"
      try:

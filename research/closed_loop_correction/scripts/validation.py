@@ -40,6 +40,7 @@ def gates(plans,mapping):
  put(WORK/'validation/confirmation.json',confirmation);put(WORK/'validation/gates.json',out);return out
 
 def run(states,nodes):
+ nodes.update(G1_d='done',G2_d='done',LOCK1='published')
  anchors=js(WORK/'inventory/anchors.json');p=WORK/'frozen/validation_plan.json'
  planned=js(p)if p.exists()else plans(states,anchors)
  if not(WORK/'LOCK1_PUBLISHED').exists():raise PermissionError('discovery freeze not published')
