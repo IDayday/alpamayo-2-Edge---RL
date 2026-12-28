@@ -2,6 +2,7 @@
 from common import *
 import socket,traceback
 import numpy as np,torch
+sys.path.insert(0,str(P.parent/'plugin'))
 import edge_server as es
 
 def predict(d):

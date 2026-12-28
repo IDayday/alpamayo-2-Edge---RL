@@ -1,10 +1,19 @@
 {
-  "updated": "2026-12-28T14:37:48Z",
+  "updated": "2026-12-28T14:43:56Z",
   "nodes": {
     "INDEX": "done",
     "SIM": "implemented",
-    "LEARN": "pending contract adaptation"
+    "LEARN": "pending contract adaptation",
+    "G1_d": "running",
+    "G2_d": "conditional pipeline"
   },
-  "phase": "LOCK0",
+  "phase": "discovery",
+  "tasks": {
+    "pending": 27,
+    "retry": 0,
+    "running": 34,
+    "done": 15,
+    "blocked": 0
+  },
   "training_allowed": false
 }

@@ -34,10 +34,14 @@ def run():
    time.sleep(15)
 
 def freeze_discovery(states,nodes):
+ from reports import discovery
+ discovery(states)
  groups={g:[s['case']for s in states if s.get('group')==g]for g in ['S','R','other','structure','no_repeat']}
  put(WORK/'frozen/discovery.json',states)
  (PLAN/'results/LOCK1.md').write_text('# 发现阶段冻结\n\n'+json.dumps({k:len(v)for k,v in groups.items()},ensure_ascii=False)+'\n')
  status(dict(nodes,G1_d='done',G2_d='done',LOCK1='computed'),phase='LOCK1',training_allowed=False)
+ from validation import plans
+ anchors=js(WORK/'inventory/anchors.json');plans(states,anchors)
  publish('Freeze G1 and G2 discovery membership before independent action stream')
  put(WORK/'LOCK1_PUBLISHED',dict(time=time.time()))
  if not groups['S'] and not groups['R']:
@@ -45,7 +49,17 @@ def freeze_discovery(states,nodes):
   put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)
   (PLAN/'results/FINAL.md').write_text('# 最终判定\n\n在预定单段和双段干预中未获得合格的学生接续示范。时机、多专家互补和反复交还的独有修复价值未获本轮支持。G3 未测，保留 N。\n\n严格遵守两段边界，不追加窗口、种子或训练。完整轨迹和漏斗分母保留在服务器。\n')
   status(dict(nodes,FINAL='done'),phase='FINAL',training_allowed=False);publish('Conclude preregistered correction study without training eligibility')
- else:raise RuntimeError('Validation continuation awaiting adapter completion')
+ else:
+  from validation import run as validate
+  gates=validate(states,nodes)
+  if not gates['S']['pass_gate'] and not gates['R']['pass_gate']:
+   finish=dict(state='FINAL',route='stop',reason='Prerequisite replication gates not met',gates=gates,new_heads=0,updates=0,autonomous_episodes=0)
+   put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)
+   (PLAN/'results/FINAL.md').write_text('# 最终判定\n\n发现干预及独立动作流已按固定分母运行。单段与双段组均未通过预定覆盖与复现门，不获得自主学习训练资格。各机制与训练后优势分别列为未决或未测，保留原 N。\n')
+   status(dict(nodes,FINAL='done'),phase='FINAL',training_allowed=False);publish('Conclude correction study at preregistered replication stop')
+  else:
+   from learning import run as learn
+   learn(states,gates,nodes)
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--resume',action='store_true');args=parser.parse_args()
  try:run()

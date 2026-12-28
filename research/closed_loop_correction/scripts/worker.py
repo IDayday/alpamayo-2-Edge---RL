@@ -32,7 +32,7 @@ def run(port):
  gpu=os.environ['CUDA_VISIBLE_DEVICES'];work=WORK/'lanes'/str(port);work.mkdir(parents=True,exist_ok=True)
  anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')}
  procs=[]
- env=dict(os.environ,EDGE_SOCKET=str(work/'edge.sock'),CURRENT=str(work/'current.json'),NAVSAFE_NRE_HOME_SUFFIX='clc_'+str(port),NAVSAFE_NRE_MIN_FREE_MIB='19000',A_PLUGIN=str(P.parent/'plugin'),G_TEACHER=str(PLAN.parents[1]/'rc102/teacher/plugin'))
+ env=dict(os.environ,EDGE_SOCKET='/tmp/clc_'+str(port)+'.sock',CURRENT=str(work/'current.json'),NAVSAFE_NRE_HOME_SUFFIX='clc_'+str(port),NAVSAFE_NRE_MIN_FREE_MIB='19000',A_PLUGIN=str(P.parent/'plugin'),G_TEACHER=str(PLAN.parents[1]/'rc102/teacher/plugin'))
  if Path(env['EDGE_SOCKET']).exists():Path(env['EDGE_SOCKET']).unlink()
  def start(cmd,name):
   f=open(work/name,'a');p=sp.Popen(cmd,env=env,cwd=P.parent,stdout=f,stderr=sp.STDOUT,start_new_session=True);procs.append(p)
@@ -46,9 +46,11 @@ def run(port):
   put(work/'ready.json',dict(time=time.time()))
   idle=time.time()
   while True:
-   guard();t=claim_task()
+   guard()
+   if (work/'DRAIN').exists():return
+   t=claim_task()
    if t is None:
-    if (WORK/'DISCOVERY_COMPLETE').exists()or time.time()-idle>1800:return
+    if (WORK/'FINAL.json').exists()or time.time()-idle>1800:return
     time.sleep(5);continue
    idle=time.time();name=t['id'];a=anchors[t['spec']['case']];out=WORK/'episodes'/name/str(t['attempts']);out.mkdir(parents=True,exist_ok=True)
    put(work/'current.json',dict(t,out=str(out)));put(out/'spec.json',t['spec'])

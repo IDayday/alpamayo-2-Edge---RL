@@ -28,6 +28,11 @@ class Edge(NativeEdge):
   actors=[c for t,k,c in segments if t<=frame<t+k]
   if len(actors)>1:raise RuntimeError('overlapping expert segments')
   if actors:
+   folder=Path(os.environ['A_DEST'])/'expert_inputs';folder.mkdir(exist_ok=True)
+   saved=folder/(str(frame)+'.npy')
+   import shutil
+   shutil.copyfile(native['rgb'],saved)
+   payload=dict(native,rgb=str(saved));(folder/(str(frame)+'.json')).write_text(json.dumps(payload))
    self.actor=actors[0];self.teacher.schedule=[[0,self.actor]]
    return ('expert',self.teacher.prepare_input(images,ego_state,scenario_data,frame))
   return ('student',native)
@@ -47,11 +52,11 @@ from navsafe.evaluation.evaluator import Evaluator
 step=Evaluator._step
 
 def record(ev):
- frame=ev.frame;n=len(ev._history['actions']);pre=ev.env.get_ego_state();pos=np.asarray(pre['position']).tolist()
+ frame=ev.frame;n=len(ev._history['actions']);pre=ev.env.get_ego_state();angle=float(ev.controller._steering_angle);pos=np.asarray(pre['position']).tolist()
  ret=step(ev)
  if ev._step_crash:raise RuntimeError(str(ev._step_crash))
  if len(ev._history['actions'])>n:
-  row=dict(frame=frame,actor=getattr(ev.adapter,'actor','warmup'),action=np.asarray(ev._history['actions'][-1]).tolist(),position=pos,heading=float(pre['heading']),speed=float(pre['speed']),control=ev._reactivity_control_context,metrics=ev._history['metrics'][-1])
+  row=dict(controller_pre=angle,frame=frame,actor=getattr(ev.adapter,'actor','warmup'),action=np.asarray(ev._history['actions'][-1]).tolist(),position=pos,heading=float(pre['heading']),speed=float(pre['speed']),control=ev._reactivity_control_context,metrics=ev._history['metrics'][-1])
   with(Path(os.environ['A_DEST'])/'ticks.jsonl').open('a')as f:f.write(json.dumps(row,default=lambda v:np.asarray(v).tolist())+'\n')
  return ret
 Evaluator._step=record

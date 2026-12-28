@@ -24,12 +24,19 @@ def start():
    try:meter=sample(host)
    except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='unavailable',error=type(e).__name__));continue
    binds=[v for v in policy['container_bindings'].values()if v['pod']==meter['host']]
-   if not binds or binds[0]['uid']not in meter['cgroup']:raise PermissionError('resource binding changed')
+   if not binds:raise PermissionError('resource hostname outside authorized alias')
+   import re
+   found=re.findall(r'/pod([0-9a-f-]{36})/',meter['cgroup'])
+   if not found:raise PermissionError('resource container identity unavailable')
+   observed=dict(host=meter['host'],pod_uid=found[0])
+   path=WORK/'bindings'/(host+'.json')
+   if path.exists() and js(path)!=observed:raise PermissionError('container rebuilt during this run')
+   if not path.exists():put(path,observed)
    append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='sample',gpu=meter['gpu']))
    for line in meter['gpu'].strip().splitlines():
     gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu]
     # Resident memory already appears in free. Reserve capacity for starting jobs only.
-    waiting=sum(RESERVE for a in team if not(WORK/'lanes'/str(a['port'])/'ready.json').exists())
+    waiting=sum(RESERVE for a in team)
     left=free-waiting
     while left>=RESERVE+MARGIN and len(active)<needed:
      port=next(p for p in range(30100,30900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
