@@ -6,7 +6,7 @@ def claim_task():
  with lock(WORK/'queue.lock',True):
   guard()
   for name,t in sorted(tasks().items()):
-   if t['state']not in ('pending','retry'):continue
+   if t['state']not in ('pending','retry') or t['spec']['kind']=='autonomous':continue
    t.update(state='running',worker=os.uname().nodename,pid=os.getpid(),attempts=t['attempts']+1)
    put(WORK/'tasks'/(name+'.json'),t);return t
 
@@ -29,6 +29,8 @@ def stop(p):
   except sp.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
 
 def run(port):
+ def interrupted(*_):raise InterruptedError('lane stopped')
+ signal.signal(signal.SIGTERM,interrupted)
  gpu=os.environ['CUDA_VISIBLE_DEVICES'];work=WORK/'lanes'/str(port);work.mkdir(parents=True,exist_ok=True)
  anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')}
  procs=[]
@@ -52,11 +54,14 @@ def run(port):
    if t is None:
     if (WORK/'FINAL.json').exists()or time.time()-idle>1800:return
     time.sleep(5);continue
-   idle=time.time();name=t['id'];a=anchors[t['spec']['case']];out=WORK/'episodes'/name/str(t['attempts']);out.mkdir(parents=True,exist_ok=True)
+   idle=time.time();name=t['id'];a=anchors.get(t['spec']['case'])
+   if a is None:
+    token=sorted(js(Y/'reports/root/rows.json'))[int(t['spec']['case'][1:])-1];a=dict(token=token,root_plans=str(Y/'bank/root/orig'/token/'plan_records.json'),x='P')
+   out=WORK/'episodes'/name/str(t['attempts']);out.mkdir(parents=True,exist_ok=True)
    put(work/'current.json',dict(t,out=str(out)));put(out/'spec.json',t['spec'])
    req=dict(token=a['token'],plans=a['root_plans'],switch=-1,K=8,update=2400,schedule=[[0,a['x']]],second=str(out/'second.json'))
    put(out/'request.json',req);put(out/'second.json',dict(req,update=3800))
-   local=dict(env,A_DEST=str(out),G_SPEC=str(out/'spec.json'),G_ROOT_PLANS=a['root_plans'],DRIVERL_REQUEST=str(out/'request.json'))
+   local=dict(env,G_FRAMES=str(t['spec']['segments'][0][0]+5 if t['spec']['kind']=='local'else 1200),A_DEST=str(out),G_SPEC=str(out/'spec.json'),G_ROOT_PLANS=a['root_plans'],DRIVERL_REQUEST=str(out/'request.json'))
    try:
     with open(out/'wrapper.log','w')as log:
      proc=sp.Popen(['bash',str(PLAN/'scripts/episode.sh'),str(port),a['token']],env=local,stdout=log,stderr=sp.STDOUT,start_new_session=True)

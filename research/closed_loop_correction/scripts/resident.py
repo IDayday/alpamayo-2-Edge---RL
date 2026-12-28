@@ -10,6 +10,10 @@ def predict(d):
  f=d['frame'];request=js(Path(os.environ['CURRENT']))
  if current!=request['id']:
   current=request['id'];out=Path(request['out']);spec=request['spec']
+  head=spec.get('head','A')
+  if head!='A':
+   arm,order=head.split('_');path=SV/'training'/f'S2_{order}_N/3000.pt'if arm=='N'else WORK/'training'/head/'3000.pt'
+   model.expert.load_state_dict(torch.load(path,weights_only=True,map_location='cpu',mmap=True))
  x=es.pack(d)
  switch=spec.get('switch');offset=design.V_OFFSET if spec['flow']=='v' and (switch is None or f>=switch)else 0
  with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):

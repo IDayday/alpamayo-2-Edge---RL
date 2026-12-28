@@ -15,6 +15,13 @@ def start():
   a=js(p)
   if (p.parent/'exit.json').exists():continue
   active.append(a)
+ marker=WORK/'resource_clock.json'
+ if active and (not marker.exists()or time.time()-js(marker)['time']>=600):
+  for host in sorted({a['host']for a in active}):
+   try:
+    row=sample(host);append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='routine_600s_sample',gpu=row['gpu']))
+   except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='routine_unavailable',error=type(e).__name__))
+  put(marker,dict(time=time.time()))
  if needed<=len(active):return
  policy=js('/mnt/project/server_dispatch_policy.json')
  assert policy['core_dynamic_dispatch_policy']['monitor_and_reschedule_interval_seconds']==600

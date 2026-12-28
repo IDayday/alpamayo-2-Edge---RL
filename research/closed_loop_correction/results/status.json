@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:43:56Z",
+  "updated": "2026-12-28T14:51:51Z",
   "nodes": {
     "INDEX": "done",
     "SIM": "implemented",
@@ -9,10 +9,10 @@
   },
   "phase": "discovery",
   "tasks": {
-    "pending": 27,
+    "pending": 10,
     "retry": 0,
     "running": 34,
-    "done": 15,
+    "done": 105,
     "blocked": 0
   },
   "training_allowed": false

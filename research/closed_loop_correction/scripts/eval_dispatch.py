@@ -1,0 +1,24 @@
+"""Whole evaluation blocks stay on their claimed lane and execute sequentially."""
+from common import *
+import dispatch,subprocess,shlex,concurrent.futures as cf
+
+def blocks(table):
+ pending=[k for k in table if not(WORK/'evaluation'/k/'complete.json').exists()]
+ with cf.ThreadPoolExecutor(max_workers=64)as pool:
+  futures=[]
+  for host in dispatch.HOSTS:
+   if not pending:break
+   meter=dispatch.sample(host)
+   for line in meter['gpu'].splitlines():
+    gpu,free,load=map(int,line.split(','))
+    while free>=34000 and pending:
+     # Each lane atomically claims complete blocks, never individual arms.
+     port=next(x for x in range(30900,31900)if not(WORK/'lanes'/str(x)).exists());(WORK/'lanes'/str(port)).mkdir(parents=True)
+     cmd='source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/eval_worker.py" '+str(port)
+     def call(host=host,cmd=cmd,port=port):
+      with open(WORK/'lanes'/str(port)/'launch.log','a')as log:return subprocess.run(dispatch.SSH+[host,cmd],stdout=log,stderr=subprocess.STDOUT).returncode
+     futures.append(pool.submit(call));free-=32000;pending.pop()
+  if not futures:time.sleep(600)
+  for f in cf.as_completed(futures):
+   if f.result():raise RuntimeError('evaluation lane failed; completed blocks retained')
+ if any(not(WORK/'evaluation'/k/'complete.json').exists()for k in table):return blocks(table)

@@ -8,16 +8,27 @@ sys.path.insert(0,os.environ['G_TEACHER'])
 from rc102_tree import Tree
 from rc102_drive import DriveRL
 spec=json.loads(Path(os.environ['G_SPEC']).read_text());segments=spec['segments']
-records=json.loads(Path(os.environ['G_ROOT_PLANS']).read_text())['predictions'];prefix={r['frame']:r for r in records}
-first=min([s[0]for s in segments]+[spec.get('switch') if spec.get('switch')is not None else 1201])
+records=json.loads(Path(os.environ['G_ROOT_PLANS']).read_text())['predictions'] if spec['kind']!='autonomous'else [];prefix={r['frame']:r for r in records}
+first=0 if spec['kind']=='autonomous' else min([s[0]for s in segments]+[spec.get('switch') if spec.get('switch')is not None else 1201])
 class Edge(NativeEdge):
  def load_model(self):
   super().load_model()
-  self.actor='student';self.teacher=Tree('none');self.teacher.load_model();self.teacher.fork=-1
+  self.actor='student';self.teacher=None
+  if spec['kind']!='autonomous':self.teacher=Tree('none');self.teacher.load_model();self.teacher.fork=-1
  def perceive(self,env,frame_id):
-  super().perceive(env,frame_id);self.teacher.perceive(env,frame_id)
+  super().perceive(env,frame_id)
+  if self.teacher is not None:self.teacher.perceive(env,frame_id)
+ def get_camera_configs(self):
+  if self.frame<max(0,first-20):return {}
+  return NativeEdge.get_camera_configs(self)
  def prepare_input(self,images,ego_state,scenario_data,frame_id):
   frame=frame_id;self.actor='student'
+  if frame<first:
+   if frame not in prefix:raise RuntimeError('missing nominal prefix decision')
+   self.actor='prefix';return ('prefix',prefix[frame])
+  if frame==first and frame in prefix:
+   old=prefix[frame];delta=np.linalg.norm(np.asarray(ego_state['position'][:2])-np.asarray(old['ego_position'][:2]));yaw=abs(np.angle(np.exp(1j*(ego_state['heading']-old['ego_heading']))))
+   if delta>.05 or yaw>.01:raise RuntimeError('nominal prefix state mismatch')
   native=super().prepare_input(images,ego_state,scenario_data,frame_id)
   # Every decision preserves its actual camera and ego history, including expert decisions.
   with (Path(os.environ['A_DEST'])/'observations.jsonl').open('a')as f:

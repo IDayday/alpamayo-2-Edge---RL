@@ -24,9 +24,10 @@ def lock(p,wait=False):
   fcntl.flock(f,fcntl.LOCK_EX|(0 if wait else fcntl.LOCK_NB));yield f
 
 def tasks():return {p.stem:js(p) for p in (WORK/'tasks').glob('*.json')}
-def enqueue(case,flow,segments,kind='intervention',switch=None):
+def enqueue(case,flow,segments,kind='intervention',switch=None,head='A'):
  # Full canonical inputs are the alias key. No digest or checksum is used.
  spec=dict(case=case,flow=flow,segments=segments,switch=switch,kind=kind,parent='RC102/u10000',eval_seed=0)
+ if head!='A':spec['head']=head
  with lock(WORK/'queue.lock',True):
   old=tasks()
   for name,t in old.items():

@@ -1,0 +1,56 @@
+"""Prespecified paired inference and one final route decision, after the complete endpoint batch."""
+from common import *
+import importlib.util
+from collections import defaultdict
+
+def conclude(records,nodes):
+ source=PLAN.parent/'student_value/paired.py';spec=importlib.util.spec_from_file_location('g_paired',source);paired=importlib.util.module_from_spec(spec);spec.loader.exec_module(paired)
+ with(PLAN.parent/'student_value/results/S1/bank/panel.csv').open()as f:panel=list(csv.DictReader(f))
+ if len(records)!=js(WORK/'frozen/training.json')['budget']['episodes']:raise ValueError('whole autonomous batch incomplete')
+ for r in records:r.update(score=r['DS'],strict=int(r['success']and r['goal']and r['contacts']==0))
+ arms=js(WORK/'frozen/training.json')['budget']['arms'];route=js(WORK/'frozen/training.json')['route'];target=set(js(WORK/'frozen/learning_route.json')['cases']);ordinary=set(c for c,v in js(WORK/'labels/materialized.json').items()if'ordinary'in v)
+ groups={'full':{r['case']for r in panel},'T':target,'M_without_T':{r['case']for r in panel if int(r['bank'])}-target,'U_without_M':{r['case']for r in panel if not int(r['K'])and not int(r['bank'])},'K':{r['case']for r in panel if int(r['K'])},'U':{r['case']for r in panel if not int(r['K'])},'R_B':ordinary}
+ changes={};totals={}
+ for arm in arms:
+  for order in design.ORDERS:
+   rr=[r for r in records if r['arm']==arm and r['order']==order];k=sum(not r['success']for r in rr if r['case']in groups['K']);u=sum(r['success']for r in rr if r['case']in groups['U'])
+   if sum(r['success']for r in rr)!=221+u-k:raise ValueError('autonomous success decomposition mismatch')
+   totals[arm+'_'+order]=dict(repaired=u,lost=k,success=221+u-k,strict=sum(r['strict']for r in rr),fault=sum(r['fault']for r in rr))
+ def compare(x,y):
+  key=x+'-'+y;changes[key]={}
+  for g,cases in groups.items():
+   if not cases:continue
+   p=[r for r in panel if r['case']in cases];r=[r for r in records if r['case']in cases and r['arm']in(x,y)]
+   if len({a['drive']for a in p})<2:
+    changes[key][g]=dict(state='descriptive_only',cases=len(p));continue
+   z=paired.estimate(p,r,{x:1.,y:-1.},list(design.ORDERS));z['stable']=min(v['ds']for v in z['orders'].values())>0 and z['interval'][0]>0 and z['delete_one'][0]>0
+   z['local']=z['stable']and z['mean']['success']>0 and z['mean']['strict']>=0 and z['mean']['fault']<=0
+   z['contribution_to_full_ds']=z['mean']['ds']*len(p)/280
+   changes[key][g]=z
+  z=changes[key]['full'];ug=changes[key]['U'];kg=changes[key]['K'];tg=changes[key]['T']
+  repairs=all(totals[x+'_'+o]['repaired']>=totals[y+'_'+o]['repaired']for o in design.ORDERS)
+  use=z['stable']and z['mean']['ds']>=1. and repairs and z['mean']['strict']>=0 and z['mean']['fault']<=0
+  veto=any(changes[key][g].get('mean',{}).get('fault',0)>0 or changes[key][g].get('mean',{}).get('strict',0)<0 for g in ['full','U','K','T'])or not repairs or kg['mean']['success']<0
+  unresolved=any(totals[x+'_'+o]['lost']>totals[y+'_'+o]['lost']for o in design.ORDERS)and kg['mean']['success']>=0
+  return dict(use=bool(use),veto=bool(veto),unresolved_risk=bool(unresolved),local=bool(tg.get('local',False)))
+ checks={}
+ for x in arms:
+  for y in arms:
+   if x!=y:checks[x+'-'+y]=compare(x,y)
+ method='D'if route.startswith('repeat')else'C';main=checks[method+'-N'];h3a=changes['D-C']['T']['local']if'D'in arms else None;h3b=changes['D-B']['R_B']['local']if'B'in arms else None
+ reverse=checks['N-'+method]['use']or main['veto']or('D'in arms and changes['C-D']['T']['local'])or('B'in arms and changes['B-D']['R_B']['local'])
+ if reverse:decision='retain_N_risk_or_reverse';next_='定位预注册组别中的责任接触、严格成功和监督冲突。'
+ elif h3a and h3b and main['use']and main['local']and not main['veto']:decision='independent_confirmation_required';next_='对新增来源和独立训练顺序确认，尚不部署。'
+ elif route=='single'and main['use']and main['local']and not main['veto']:decision='prefer_simple_short_intervention';next_='独立确认单段监督，重复纠偏尚未测。'
+ elif main['use']:decision='whole_method_only';next_='优先补清协议中缺少的首段或普通标注因果解释。'
+ elif main['local']:decision='retain_N_local_only';next_='解释非目标组变化及全量稀释。'
+ elif changes[method+'-N']['full']['interval'][1]<1.:decision='stop_expanding_similar_demonstrations';next_='研究观测可辨性与学生表达能力。'
+ else:decision='retain_N_unresolved';next_='对仍允许的有用收益进行独立复核。'
+ findings=dict(H3a=h3a,H3b=h3b,H3c=main,decision=decision,next_direction=next_)
+ put(WORK/'effects/paired.json',changes);put(PLAN/'results/effects.json',changes);put(PLAN/'results/endpoint_counts.json',totals)
+ mechanisms=js(PLAN/'results/mechanisms.json');finish=dict(state='FINAL',route=route,findings=findings,mechanisms=mechanisms,budget=js(WORK/'frozen/training.json')['budget'],hypothesis_states={k:'未测'if v is None else'支持'if v else'未支持'for k,v in [('H3a',h3a),('H3b',h3b)]},replacement_of_N=bool(main['use']and not main['veto']and not main['unresolved_risk']))
+ put(WORK/'FINAL.json',finish);put(PLAN/'results/FINAL.json',finish)
+ text='# 最终研究判定\n\n介入时机、多专家与间隔机制分别按固定动作流的复现门判定，训练后自主增益按同批全量配对判据判定。\n\n'+json.dumps(finish,ensure_ascii=False,indent=2)+'\n\n全部比较、修复与旧成功丢失、严格成功、责任接触、目标组和其他组的贡献见 effects.json。完整逐回合证据留在服务器。两个训练顺序及同库动作流均不能代表独立道路。\n\n唯一后续方向为'+next_+'本轮不自动执行新的课题。\n'
+ (PLAN/'results/FINAL.md').write_text(text);g3=PLAN/'results/G3';g3.mkdir(exist_ok=True);(g3/'REPORT.md').write_text(text)
+ status(dict(nodes,TRAIN='done',EVAL='done',DECIDE='done',FINAL='done'),phase='FINAL',training_allowed=False)
+ publish('Publish final paired correction-study findings and preregistered decision')
