@@ -27,8 +27,16 @@ def lock(p,wait=False):
  with p.open('a') as f:
   fcntl.flock(f,fcntl.LOCK_EX|(0 if wait else fcntl.LOCK_NB));yield f
 
+def pause_requested():
+ if any((WORK/s).exists() for s in ('PAUSE','STOP','ABORT')):return True
+ policy=Path(os.environ.get('H_POLICY_FILE','/mnt/project/server_dispatch_policy.json'))
+ if policy.is_file():
+  hold=js(policy).get('task_holds',{}).get('alpamayo_joint_feedback_H',{})
+  if hold.get('status')=='PAUSED_BY_USER':return True
+ return False
+
 def guard():
- if any((WORK/s).exists() for s in ('PAUSE','STOP','ABORT')):raise InterruptedError('H study paused')
+ if pause_requested():raise InterruptedError('H study paused')
 def stage(name,value,**extra):
  with lock(WORK/'status.lock',True):
   state=js(WORK/'status.json') if (WORK/'status.json').exists() else dict(study='H',nodes={})

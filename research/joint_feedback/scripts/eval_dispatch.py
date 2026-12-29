@@ -3,6 +3,7 @@ from common import *
 import dispatch,subprocess,shlex
 
 def launch(host,gpu,port,attempt=1):
+ guard()
  lane=WORK/'lanes'/str(port);lane.mkdir(parents=True,exist_ok=True)
  rec=dict(host=host,gpu=gpu,port=port,time=time.time(),scope='paired_autonomous',attempt=attempt,reserve=dispatch.RESERVE)
  put(lane/'launch.json',rec);dispatch.claim_resource('lane_'+str(port),host,[gpu],dispatch.RESERVE,lane/'exit.json')

@@ -1,0 +1,19 @@
+{
+  "state": "PAUSED_BY_USER",
+  "reason": "资源优先供 L-Path 项目使用",
+  "automatic_resume_allowed": false,
+  "completed_training_heads": 6,
+  "effective_training_updates": 18000,
+  "formal_episodes_completed": 943,
+  "formal_episodes_planned": 2800,
+  "complete_paired_blocks": 154,
+  "paired_blocks_planned": 560,
+  "interrupted_episode_attempts_preserved": 66,
+  "active_evaluation_lanes": 0,
+  "active_study_resource_reservations": 0,
+  "checked_active_containers": 4,
+  "remaining_study_processes": 0,
+  "other_projects_unchanged": true,
+  "weights_caches_results_preserved": true,
+  "study_not_final": true
+}

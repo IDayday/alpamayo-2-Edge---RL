@@ -11,6 +11,7 @@ def renderer_for(host):
  return next((a.get('renderer','renderer.sh')for a in js(WORK/'authorization/resources.json')if a['alias']==host),'renderer.sh')
 
 def hosts():
+ if pause_requested():return []
  policy_path=Path(os.environ.get('H_AGENTS_FILE',str(Path(os.environ['H_POLICY_FILE']).with_name('AGENTS.md'))))
  policy_path.read_text()  # Re-read the user's current scheduling instructions before placement.
  out=[]
@@ -63,6 +64,7 @@ print(json.dumps(dict(cpu_load=list(os.getloadavg()),cpu_count=len(os.sched_geta
  append(WORK/'resource_snapshots.jsonl',dict(time=time.time(),alias=host,**meter))
  return meter
 def start():
+ guard()
  tasks_now=tasks();needed=sum(t['state']in('pending','retry','running')for t in tasks_now.values())
  active=[]
  for p in (WORK/'lanes').glob('*/launch.json'):

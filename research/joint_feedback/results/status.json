@@ -6,7 +6,7 @@
     "H1c": "done",
     "H1a": "done",
     "H1_DONE": "published",
-    "CONTROLLER": "running",
+    "CONTROLLER": "paused_by_user",
     "NS_LOCK": "published",
     "NS_TRAIN": "done",
     "H3_d": "done",
@@ -16,12 +16,14 @@
     "JOINT_TRAIN": "done",
     "TRAIN_DONE": "published",
     "TRAIN": "done",
-    "EVAL": "running",
-    "RUNTIME": "active",
-    "USER_RESOURCE_MIGRATION": "dispatched"
+    "EVAL": "paused_by_user",
+    "RUNTIME": "paused_by_user",
+    "USER_RESOURCE_MIGRATION": "dispatched",
+    "RESOURCE_RELEASE": "completed",
+    "USER_PAUSE": "paused_by_user"
   },
-  "updated": "2026-12-29T06:48:10Z",
-  "phase": "EVAL",
+  "updated": "2026-12-29T07:18:43Z",
+  "phase": "EVAL_PAUSED",
   "budget": {
     "arms": [
       "N",
@@ -35,10 +37,13 @@
     "episodes": 2800
   },
   "counts": {
-    "evaluation_blocks_done": 116,
+    "evaluation_blocks_done": 154,
     "evaluation_blocks_total": 560,
-    "unassigned_blocks": 375,
-    "active_lanes": 72
+    "unassigned_blocks": 332,
+    "active_lanes": 0,
+    "formal_episodes_completed": 943,
+    "formal_episodes_total": 2800,
+    "interrupted_attempts": 66
   },
   "blockers": []
 }

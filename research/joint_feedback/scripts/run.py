@@ -36,4 +36,6 @@ if __name__=='__main__':
    put(WORK/'controller.json',dict(pid=os.getpid(),host=os.uname().nodename,started=time.time()))
    try:run()
    except BaseException:
-    error=traceback.format_exc();append(WORK/'errors.jsonl',dict(time=time.time(),error=error));(WORK/'controller_error.txt').write_text(error);stage('CONTROLLER','blocked',blockers=['技术异常，详见私有运行日志；其他独立结果已保留。']);raise
+    if pause_requested():stage('CONTROLLER','paused_by_user',blockers=[])
+    else:
+     error=traceback.format_exc();append(WORK/'errors.jsonl',dict(time=time.time(),error=error));(WORK/'controller_error.txt').write_text(error);stage('CONTROLLER','blocked',blockers=['技术异常，详见私有运行日志；其他独立结果已保留。']);raise

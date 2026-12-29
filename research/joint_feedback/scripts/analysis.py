@@ -86,6 +86,11 @@ def finalize(cfg,records):
   cost['repeated_episode_attempts_all_causes']=cost['technical_episode_retries']
   cost['user_migration_episode_restarts']=migration_restarts
   cost['technical_episode_retries']-=migration_restarts
+ pause_restarts=sum(sum(bool(h.get('attempts',0)) for h in t.get('pause_history',[])) for t in tasks().values())
+ if pause_restarts:
+  cost.setdefault('repeated_episode_attempts_all_causes',cost['technical_episode_retries'])
+  cost['user_pause_episode_restarts']=pause_restarts
+  cost['technical_episode_retries']-=pause_restarts
  final=dict(state='FINAL',route=route,H2=h2,H3=h3,hypotheses=hypotheses,decision=decision,unique_next_priority=next_,cost=cost,unspent=dict(update_ceiling=18000-cost['effective_updates'],formal_ceiling=2800-cost['formal_episodes']),limits=['同一开发来源，43 个 drive；两个训练顺序不穷尽种子不确定性。','验证动作流只提供同域动作扰动证据。','置信区间反映来源组成敏感性，不证明独立道路泛化。'],deployment_authorized=False,technical_blockers=[])
  put(WORK/'FINAL.json',final);put(PLAN/'results/FINAL.json',final)
  put(PLAN/'results/reuse.json',dict(parent='RC102/u10000',old_N_endpoints=2,old_C_endpoints=2,original_N_partitions_reused=4,G_labels_used_for_new_training=route=='single_diagnostic',old_first_segment_baselines_reused=33,new_feedback_label_decisions=cost['feedback_features'],original_features_reused=True,new_candidate_search=False,old_queues_restarted=False))

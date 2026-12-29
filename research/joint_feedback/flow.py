@@ -13,5 +13,6 @@ def next_tasks():
  elif not (WORK/'TRAIN_PUBLISHED').exists():ready=['JOINT_TRAIN' if (WORK/'READY_PUBLISHED').exists() else 'JOINT_READY']
  elif not (WORK/'EVAL_DONE').exists():ready=['EVAL']
  elif not (WORK/'FINAL_PUBLISHED').exists():ready=['H2_DECIDE','H3_DECIDE','FINAL_PUBLISH']
- return dict(ready=ready,nodes=n,active=[dict(id=k,state=t['state']) for k,t in tasks().items() if t['state']=='running'],paused=any((WORK/k).exists() for k in ['STOP','PAUSE','ABORT']))
+ paused=pause_requested()
+ return dict(ready=[] if paused else ready,suspended_ready=ready if paused else [],nodes=n,active=[dict(id=k,state=t['state']) for k,t in tasks().items() if t['state']=='running'],paused=paused)
 if __name__=='__main__':print(json.dumps(next_tasks(),ensure_ascii=False,indent=2))
