@@ -3,6 +3,10 @@ from common import *
 import concurrent.futures as cf
 
 def proceed():
+ if (WORK/'FINAL.json').exists():
+  if not(WORK/'FINAL_STATUS_PUBLISHED').exists():
+   stage('FINAL','published',phase='FINAL');stage('CONTROLLER','completed');publish('Publish final H execution status');put(WORK/'FINAL_PUBLISHED',dict(time=time.time()));put(WORK/'FINAL_STATUS_PUBLISHED',dict(time=time.time()))
+  return
  from contracts import build
  if not(WORK/'NS_LOCK_PUBLISHED').exists():build()
  nsruns=['NS_'+o for o in rules.ORDERS]

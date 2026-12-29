@@ -3,6 +3,10 @@ from common import *
 import argparse,traceback,concurrent.futures as cf
 
 def run():
+ if (WORK/'FINAL_STATUS_PUBLISHED').exists():return
+ if (WORK/'FINAL.json').exists():
+  from pipeline import proceed
+  return proceed()
  guard();stage('CONTROLLER','running',blockers=[]);stage('INVENTORY','running',phase='H1')
  # Read exact old inputs only. The three analysis workers are independent CPU tasks.
  from history import h1a,h1b,h1c

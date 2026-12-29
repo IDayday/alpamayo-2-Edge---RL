@@ -48,7 +48,7 @@ def execute(runs):
       if len(cc)<2:break
       gpus=[cc[0][0],cc[1][0]];name=pending.pop(0);launch(name,host,gpus);ram-=112640
       for c in cards:
-       if c[0] in gpus:c[1]-=26000
+       if c[0] in gpus:c[1]-=26000;c[2]=min(100,c[2]+25)
    clock=time.time()
   if active and time.time()-clock>=600:
    records=readlines(WORK/'resources.jsonl') if (WORK/'resources.jsonl').exists() else []
