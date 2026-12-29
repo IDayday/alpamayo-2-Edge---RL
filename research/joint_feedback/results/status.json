@@ -8,12 +8,25 @@
     "H1_DONE": "published",
     "CONTROLLER": "running",
     "NS_LOCK": "published",
-    "NS_TRAIN": "completed_unpublished",
+    "NS_TRAIN": "published",
     "H3_d": "done",
-    "H3_v": "running"
+    "H3_v": "running",
+    "H3_GATE": "computed"
   },
-  "updated": "2026-12-29T04:58:39Z",
-  "phase": "H3_v",
+  "updated": "2026-12-29T05:06:38Z",
+  "phase": "H3_GATE",
+  "budget": {
+    "arms": [
+      "N",
+      "C",
+      "NS",
+      "P",
+      "J"
+    ],
+    "heads": 6,
+    "updates": 18000,
+    "episodes": 2800
+  },
   "counts": {
     "training_completed": 2,
     "training_running": 0,

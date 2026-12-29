@@ -24,7 +24,7 @@ def execute(requests,ordinary=False):
      d=WORK/'labels/jobs'/str(time.time_ns());d.mkdir(parents=True)
      path=d/'requests.json';put(path,rows)
      cmd='export H_DEADLINE='+str(dispatch.deadline_for(host))+';source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+str(gpu)+';bash "$P/env.sh" "$CODE/feature_worker.py" '+shlex.quote(str(path))
-     put(d/'launch.json',dict(host=host,gpu=gpu,time=time.time(),requests=len(rows),command=cmd));jobs.append((host,cmd,d))
+     put(d/'launch.json',dict(host=host,gpu=gpu,time=time.time(),requests=len(rows),command=cmd));dispatch.claim_resource('feature_'+d.name,host,[gpu],26000,d/'exit.json');jobs.append((host,cmd,d))
    def call(job):
     host,cmd,d=job
     with open(d/'log','a')as log:rc=subprocess.run(dispatch.SSH+[host,cmd],stdout=log,stderr=subprocess.STDOUT).returncode

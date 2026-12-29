@@ -34,7 +34,13 @@ def compare_prefix(o,f,g):
   r=right[t];v=[abs(x-y) for k in ['position','action'] for x,y in zip(l[k],r[k])]+[abs(l[k]-r[k]) for k in ['speed','heading']];worst=max(worst,max(v))
   if l['actor']!=r['actor']:raise RuntimeError('O/F expert/student causal prefix differs')
  if worst>1e-4:raise RuntimeError('O/F prefix mismatch beyond original float precision; preserve attempts and repair')
- return dict(ticks=len(left),max_abs_difference=worst)
+ for filename in ['observations.jsonl','queries.jsonl']:
+  l={r['frame']:r for r in readlines(Path(o['attempt'])/filename) if r['frame']<g};rr={r['frame']:r for r in readlines(Path(f['attempt'])/filename) if r['frame']<g}
+  if l.keys()!=rr.keys():raise RuntimeError('O/F prefix observation or query clocks differ')
+  for frame,v in l.items():
+   keys=['hist','ids','ts','nav'] if filename=='observations.jsonl' else ['history','ids','timestamps','nav','general_seed','action_seed','plan']
+   if any(v[k]!=rr[frame][k] for k in keys):raise RuntimeError('O/F prefix conditioning or native plan differs')
+ return dict(ticks=len(left),max_abs_difference=worst,conditioning_and_native_plans_same=True)
 
 def discover():
  menus=js(WORK/'frozen/H3_menu.json');anchors={a['case']:a for a in js(WORK/'inventory/anchors.json')};states=js(WORK/'discovery.json') if (WORK/'discovery.json').exists() else {c:dict(case=c,at=0,tasks={},state='pending') for c in menus};last=0

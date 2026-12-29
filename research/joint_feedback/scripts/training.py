@@ -7,7 +7,7 @@ def launch(name,host,gpus):
  exitcode="import json,time,sys;json.dump(dict(rc=int(sys.argv[1]),time=time.time()),open("+repr(str(d/'exit.json'))+",'w'))"
  cmd='source '+shlex.quote(str(WORK/'env'))+';export CUDA_VISIBLE_DEVICES='+','.join(map(str,gpus))+' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1;bash "$P/env.sh" -m torch.distributed.run --standalone --nproc_per_node=2 "$CODE/train.py" '+shlex.quote(name)+';rc=$?;python3 -c '+shlex.quote(exitcode)+' "$rc"'
  rec=dict(name=name,host=host,gpus=gpus,command=cmd,time=time.time(),rank_peak_mib=24000)
- put(d/'launch.json',rec)
+ put(d/'launch.json',rec);dispatch.claim_resource('train_'+name+'_'+d.name,host,gpus,24000,d/'exit.json')
  boot="import subprocess;f=open("+repr(str(d/'log'))+",'ab');p=subprocess.Popen(['bash','--noprofile','--norc','-c',"+repr(cmd)+"],stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,start_new_session=True);print(p.pid)"
  try:rec['pid']=int(subprocess.check_output(dispatch.SSH+[host,'python3 -c '+shlex.quote(boot)],text=True,timeout=25));put(d/'launch.json',rec)
  except Exception:put(d/'exit.json',dict(rc=255,time=time.time()));raise

@@ -52,7 +52,7 @@ print(json.dumps(dict(host=os.uname().nodename,cgroup=Path('/proc/self/cgroup').
  meter=json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
  if host=='zhangt-tsinghua-10001':
   chosen=quota_cards(host,meter);meter['gpu']='\n'.join(l for l in meter['gpu'].splitlines() if int(l.split(',')[0]) in chosen)
- meter=reserve_training(host,meter)
+ meter=external_reservations(host,reserve_training(host,meter))
  policy=js(os.environ['H_POLICY_FILE'])
  if not any(v['pod']==meter['host']for v in policy['container_bindings'].values()):raise PermissionError('resource hostname outside authorized alias')
  found=re.findall(r'/pod([0-9a-f-]{36})/',meter['cgroup'])
@@ -104,7 +104,7 @@ def start():
     left=available_mib(free,len(team),owned_mib(meter,gpu,team),RESERVE)
     while left>=RESERVE+MARGIN and len(active)<needed:
      port=next(p for p in range(32100,32900)if not(WORK/'lanes'/str(p)).exists());lane=WORK/'lanes'/str(port);lane.mkdir(parents=True)
-     rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec)
+     rec=dict(host=host,gpu=gpu,port=port,reserve=RESERVE,time=time.time());put(lane/'launch.json',rec);claim_resource('lane_'+str(port),host,[gpu],RESERVE,lane/'exit.json')
      renderer=renderer_for(host)
      deadline=deadline_for(host)
      finish="import json,time,sys;json.dump(dict(rc=int(sys.argv[1]),time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))"
@@ -156,3 +156,18 @@ def reserve_training(host,meter):
  for l in meter['gpu'].splitlines():
   gpu,free,load=map(int,l.split(','));free-=reservation.get(gpu,0);lines.append(f'{gpu},{max(0,free)},{load}')
  meter['gpu']='\n'.join(lines);return meter
+
+def claim_resource(name,host,gpus,peak,exit_marker):
+ """Visible, weighted reservations for other sessions sharing this resource pool."""
+ p=LEASES/'allocations'/('H_joint_feedback_'+name.replace('/','_')+'.json')
+ put(p,dict(schema=1,study='H_joint_feedback',job=name,host=host,gpus=gpus,peak_mib_per_gpu=peak,exit_marker=str(exit_marker),created=time.time()))
+
+def external_reservations(host,meter):
+ by={}
+ for p in (LEASES/'allocations').glob('*.json'):
+  a=js(p)
+  if a.get('study')=='H_joint_feedback' or a.get('host')!=host:continue
+  if a.get('exit_marker') and Path(a['exit_marker']).exists():continue
+  for gpu in a['gpus']:by[gpu]=by.get(gpu,0)+a['peak_mib_per_gpu']
+ meter['gpu']='\n'.join(f'{g},{max(0,f-by.get(g,0))},{l}' for g,f,l in (map(int,line.split(',')) for line in meter['gpu'].splitlines()))
+ return meter

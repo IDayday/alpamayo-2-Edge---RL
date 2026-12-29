@@ -1,0 +1,26 @@
+{
+  "route": "feedback",
+  "discovery": 15,
+  "discovery_sources": 9,
+  "coverage": true,
+  "confirmed": 12,
+  "confirmed_sources": 9,
+  "confirmation_pass": true,
+  "old_single_gate": true,
+  "delta_cases": 13,
+  "delta_sources": 12,
+  "delta_coverage": true,
+  "budget": {
+    "arms": [
+      "N",
+      "C",
+      "NS",
+      "P",
+      "J"
+    ],
+    "heads": 6,
+    "updates": 18000,
+    "episodes": 2800
+  },
+  "technical_faults": false
+}

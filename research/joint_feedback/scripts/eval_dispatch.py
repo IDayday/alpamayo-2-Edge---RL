@@ -5,7 +5,7 @@ import dispatch,subprocess,shlex
 def launch(host,gpu,port,attempt=1):
  lane=WORK/'lanes'/str(port);lane.mkdir(parents=True,exist_ok=True)
  rec=dict(host=host,gpu=gpu,port=port,time=time.time(),scope='paired_autonomous',attempt=attempt,reserve=dispatch.RESERVE)
- put(lane/'launch.json',rec)
+ put(lane/'launch.json',rec);dispatch.claim_resource('lane_'+str(port),host,[gpu],dispatch.RESERVE,lane/'exit.json')
  for name in ['exit.json','ready.json','DRAIN']:(lane/name).unlink(missing_ok=True)
  finish="import sys,time,json;json.dump(dict(rc=int(sys.argv[1]),time=time.time()),open("+repr(str(lane/'exit.json'))+",'w'))"
  cmd='export H_DEADLINE='+str(dispatch.deadline_for(host))+';source '+shlex.quote(str(WORK/'env'))+';export RENDERER='+shlex.quote(dispatch.renderer_for(host))+' CUDA_VISIBLE_DEVICES='+str(gpu)+';cd "$P/..";bash "$P/env.sh" "$CODE/eval_worker.py" '+str(port)+';rc=$?;python3 -c '+shlex.quote(finish)+' "$rc"'
