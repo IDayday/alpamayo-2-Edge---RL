@@ -1,6 +1,6 @@
 # 执行进度
 
-2026-12-29T05:06:38Z
+2026-12-29T05:14:43Z
 
 - INVENTORY：done
 - H1b：done
@@ -9,7 +9,8 @@
 - H1_DONE：published
 - CONTROLLER：running
 - NS_LOCK：published
-- NS_TRAIN：published
+- NS_TRAIN：done
 - H3_d：done
 - H3_v：running
 - H3_GATE：computed
+- JOINT_READY：frozen_unpublished

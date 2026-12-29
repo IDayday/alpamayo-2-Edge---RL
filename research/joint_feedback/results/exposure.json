@@ -1,0 +1,70 @@
+{
+  "P_1222251": {
+    "arm": "P",
+    "order": "1222251",
+    "positions": {
+      "repair": 13782,
+      "retain": 9000,
+      "prefix": 1218
+    },
+    "target_cases": 15,
+    "target_positions": 4510,
+    "replaced_positions": 1063,
+    "target_fraction": 0.23569844789356983,
+    "global_fraction": 0.04429166666666667,
+    "all_original_decisions_retained": true,
+    "pool_decisions": 39,
+    "source": "fixed matched pool, every fourth occurrence of the same original decision"
+  },
+  "J_1222251": {
+    "arm": "J",
+    "order": "1222251",
+    "positions": {
+      "repair": 13782,
+      "retain": 9000,
+      "prefix": 1218
+    },
+    "target_cases": 15,
+    "target_positions": 4510,
+    "replaced_positions": 1063,
+    "target_fraction": 0.23569844789356983,
+    "global_fraction": 0.04429166666666667,
+    "all_original_decisions_retained": true,
+    "pool_decisions": 39,
+    "source": "fixed matched pool, every fourth occurrence of the same original decision"
+  },
+  "P_1222252": {
+    "arm": "P",
+    "order": "1222252",
+    "positions": {
+      "repair": 13709,
+      "prefix": 1291,
+      "retain": 9000
+    },
+    "target_cases": 15,
+    "target_positions": 4505,
+    "replaced_positions": 1067,
+    "target_fraction": 0.23684794672586015,
+    "global_fraction": 0.044458333333333336,
+    "all_original_decisions_retained": true,
+    "pool_decisions": 39,
+    "source": "fixed matched pool, every fourth occurrence of the same original decision"
+  },
+  "J_1222252": {
+    "arm": "J",
+    "order": "1222252",
+    "positions": {
+      "repair": 13709,
+      "prefix": 1291,
+      "retain": 9000
+    },
+    "target_cases": 15,
+    "target_positions": 4505,
+    "replaced_positions": 1067,
+    "target_fraction": 0.23684794672586015,
+    "global_fraction": 0.044458333333333336,
+    "all_original_decisions_retained": true,
+    "pool_decisions": 39,
+    "source": "fixed matched pool, every fourth occurrence of the same original decision"
+  }
+}

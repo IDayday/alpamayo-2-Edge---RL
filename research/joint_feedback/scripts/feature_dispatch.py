@@ -18,8 +18,10 @@ def execute(requests,ordinary=False):
       for replica in range(max(0,(free-2000)//26000)):candidates.append((replica,load,-free,host,gpu))
     candidates.sort()
     if not candidates:time.sleep(600);continue
-    bins=[[]for _ in range(min(len(remaining),len(candidates)))]
-    for i,q in enumerate(remaining):bins[i%len(bins)].append(q)
+    grouped={}
+    for q in remaining:grouped.setdefault(q['case'],[]).append(q)
+    bins=[[] for _ in range(min(len(grouped),len(candidates)))]
+    for i,rows in enumerate(grouped.values()):bins[i%len(bins)].extend(rows)
     for (_,_,_,host,gpu),rows in zip(candidates,bins):
      d=WORK/'labels/jobs'/str(time.time_ns());d.mkdir(parents=True)
      path=d/'requests.json';put(path,rows)

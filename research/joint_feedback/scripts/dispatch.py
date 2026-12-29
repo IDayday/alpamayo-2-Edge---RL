@@ -45,12 +45,12 @@ try:
    if matched and uuid in by_uuid:own[by_uuid[uuid]]+=int(memory)
   except (OSError,ValueError,IndexError):pass
 except subprocess.SubprocessError:pass
-print(json.dumps(dict(host=os.uname().nodename,cgroup=Path('/proc/self/cgroup').read_text(),gpu='\\n'.join(','.join([r[0],r[3],r[4]])for r in rows),own_mib=own)))
+print(json.dumps(dict(cpu_load=list(os.getloadavg()),cpu_count=len(os.sched_getaffinity(0)),io_pressure=Path('/proc/pressure/io').read_text() if Path('/proc/pressure/io').exists() else None,host=os.uname().nodename,cgroup=Path('/proc/self/cgroup').read_text(),gpu='\\n'.join(','.join([r[0],r[3],r[4]])for r in rows),own_mib=own)))
 """
  prefix='ports='+repr(ports)+';scripts='+repr([str(PLAN/'scripts'/s)for s in ['resident.py','train.py','feature_worker.py']])+'\n'
  command='python3 -c '+shlex.quote(prefix+code)
  meter=json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
- if host=='zhangt-tsinghua-10001':
+ if next((r.get('gpu_limit',0) for r in js(WORK/'authorization/resources.json') if r['alias']==host),0)==2:
   chosen=quota_cards(host,meter);meter['gpu']='\n'.join(l for l in meter['gpu'].splitlines() if int(l.split(',')[0]) in chosen)
  meter=external_reservations(host,reserve_training(host,meter))
  policy=js(os.environ['H_POLICY_FILE'])
@@ -117,7 +117,7 @@ def start():
      else:active.append(rec)
      left-=RESERVE
 
-# 10001: expired eight-card grant. Two distinct cards shared across all sessions.
+# Expired full-card grant: the private two-card quota is shared across all sessions.
 def quota_cards(host,meter):
  code="""import pathlib,json,os
 cards=set()
@@ -134,7 +134,7 @@ for p in pathlib.Path('/proc').iterdir():
 print(json.dumps(sorted(cards)))
 """
  existing=json.loads(subprocess.check_output(SSH+[host,'python3 -c '+shlex.quote(code)],text=True,timeout=25))
- quota=LEASES/'10001-two-card-quota.json'
+ quota=Path(os.environ['H_TWO_CARD_QUOTA'])
  prior=js(quota).get('gpus',[]) if quota.exists() else []
  if len(existing)>2:return []
  chosen=set(existing)
