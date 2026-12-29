@@ -2,6 +2,8 @@
 import sys,tempfile,unittest,json
 from pathlib import Path
 from unittest.mock import patch
+from _test_environment import activate
+activate()
 sys.path.insert(0,str(Path(__file__).parent/'scripts'))
 import common,worker,contracts,feedback
 from common import rules

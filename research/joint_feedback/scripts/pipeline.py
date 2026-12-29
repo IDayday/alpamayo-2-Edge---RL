@@ -33,6 +33,6 @@ def proceed():
  if not(WORK/'TRAIN_PUBLISHED').exists():
   from training import export_training
   export_training(cfg['runs'])
-  stage('TRAIN_DONE','completed_unpublished');publish('Publish every authorized H endpoint before combined autonomous evaluation');put(WORK/'TRAIN_PUBLISHED',dict(time=time.time()))
+  stage('TRAIN_DONE','completed_unpublished');publish('Publish every authorized H endpoint before combined autonomous evaluation');put(WORK/'TRAIN_PUBLISHED',dict(time=time.time()));stage('TRAIN_DONE','published')
  from evaluation import run
  run(cfg)

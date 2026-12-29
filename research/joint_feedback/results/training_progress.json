@@ -9,5 +9,6 @@
   },
   "global_committed_updates": 18000,
   "terminal_heads": 6,
-  "planned_new_heads": 6
+  "stage": "TRAIN_DONE",
+  "updated": "2026-12-29T06:10:47Z"
 }

@@ -8,18 +8,18 @@
     "H1_DONE": "published",
     "CONTROLLER": "running",
     "NS_LOCK": "published",
-    "NS_TRAIN": "published",
+    "NS_TRAIN": "done",
     "H3_d": "done",
     "H3_v": "done",
     "H3_GATE": "published",
     "JOINT_READY": "published",
     "JOINT_TRAIN": "done",
-    "TRAIN_DONE": "completed_unpublished",
+    "TRAIN_DONE": "published",
     "TRAIN": "done",
     "EVAL": "running",
     "RUNTIME": "active"
   },
-  "updated": "2026-12-29T05:32:32Z",
+  "updated": "2026-12-29T06:10:40Z",
   "phase": "EVAL",
   "budget": {
     "arms": [
@@ -34,9 +34,10 @@
     "episodes": 2800
   },
   "counts": {
-    "training_completed": 6,
-    "training_running": 0,
-    "training_pending": 0
+    "evaluation_blocks_done": 31,
+    "evaluation_blocks_total": 560,
+    "unassigned_blocks": 451,
+    "active_lanes": 78
   },
   "blockers": []
 }

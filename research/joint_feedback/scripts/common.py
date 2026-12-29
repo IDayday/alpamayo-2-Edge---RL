@@ -88,7 +88,9 @@ def available_mib(free,count,owned,reserve=20000):return free-max(0,reserve*coun
 def status(nodes,**extra):
  s=js(WORK/'status.json') if (WORK/'status.json').exists() else dict(study='H',nodes={})
  s['nodes'].update(nodes);put(WORK/'status.json',s)
- return stage('RUNTIME','active',**{k:v for k,v in extra.items() if k in ['phase','budget','counts']})
+ public_extra={k:v for k,v in extra.items() if k in ['phase','budget','counts']}
+ if 'evaluation_blocks_done' in extra:public_extra['counts']={k:extra[k] for k in ['evaluation_blocks_done','evaluation_blocks_total','unassigned_blocks','active_lanes'] if k in extra}
+ return stage('RUNTIME','active',**public_extra)
 
 def head_source(head):
  if head=='A':return js(P/'rcsd/rc102_long_1221/train/u10000/policy.json')['snapshot']

@@ -82,4 +82,5 @@ def export_training(runs):
   write_csv(PLAN/'results/training'/(name+'.csv'),series)
   public[name]=dict(step=3000,cursor=3000,ranks=2,committed_checkpoints=[r['step'] for r in readlines(d/'checkpoint_index.jsonl')],initialization='RC102/u10000',optimizer='FP32 fused AdamW, original clock',exact_resume=True)
  put(PLAN/'results/checkpoints.json',public)
+ put(PLAN/'results/training_progress.json',dict(committed_steps={n:3000 for n in runs},global_committed_updates=3000*len(runs),terminal_heads=len(runs),stage='published_endpoints',updated=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())))
  (PLAN/'results/TRAIN.md').write_text('# 实际训练端点\n\n'+str(len(runs))+' 个新头，每头 3000 步，有效更新合计 '+str(3000*len(runs))+'。两份 N 与两份 C 只读复用；所有新头从 RC102/u10000 初始化。每 500 步及终点双 rank 保存参数、FP32 master、AdamW、模式、随机状态与游标。逐步公开表为双 rank 原始数值聚合；全部逐 rank 明细留服务器。\n')
