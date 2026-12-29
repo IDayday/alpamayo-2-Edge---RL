@@ -13,6 +13,9 @@ def proceed():
  if not(WORK/'H3_GATE_PUBLISHED').exists():
   with cf.ThreadPoolExecutor(max_workers=2) as pool:
    ns=pool.submit(execute,nsruns);fg=pool.submit(feedback_run)
+   def failed(f):
+    if f.exception():append(WORK/'errors.jsonl',dict(time=time.time(),error=repr(f.exception()),event='parallel_stage_failure'));stage('PARALLEL_STAGE','technical_blocked',blockers=['独立阶段技术异常已记录；其余已启动任务继续。'])
+   ns.add_done_callback(failed);fg.add_done_callback(failed)
    gate=fg.result();ns.result()
  else:gate=js(WORK/'frozen/H3_GATE.json');execute(nsruns)
  # All joint training gates depend on both true NS endpoints, never on their scores.

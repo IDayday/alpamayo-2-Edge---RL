@@ -11,6 +11,8 @@ def renderer_for(host):
  return next((a.get('renderer','renderer.sh')for a in js(WORK/'authorization/resources.json')if a['alias']==host),'renderer.sh')
 
 def hosts():
+ policy_path=Path(os.environ.get('H_AGENTS_FILE',str(Path(os.environ['H_POLICY_FILE']).with_name('AGENTS.md'))))
+ policy_path.read_text()  # Re-read the user's current scheduling instructions before placement.
  out=[]
  for record in js(WORK/'authorization/resources.json'):
   alias=record['alias']

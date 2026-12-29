@@ -169,7 +169,7 @@ def difference(a,r,f,actor):
  if any(any(k not in t['control'] for k in fields) for t in q):return dict(state='native_control_fields_missing')
  d=math.dist(q[0]['position'][:2],n['position'][:2]);yaw=(q[0]['heading']-n['heading']+math.pi)%(2*math.pi)-math.pi;speed=q[0]['speed']-n['speed'];diffs=[[t['control'][k]-n[kk][j] for j,t in enumerate(q)] for k,kk in zip(fields,['steer','acc','target'])]
  s,v,hit=rules.novelty(d,yaw,speed,*diffs)
- return dict(state='observed',same_expert=n['actor']==actor,nominal_actor=n['actor'],actual_actor=actor,position=d,heading=yaw,speed=speed,s=s,a=v,new=hit,mode='controller')
+ return dict(state='observed',same_expert=n['actor']==actor,nominal_actor=n['actor'],actual_actor=actor,position=d,heading=yaw,speed=speed,s=s,a=v,new=hit,mode='controller',control_mae={k:sum(abs(x) for x in vv)/5 for k,vv in zip(['steering','acceleration','target_speed'],diffs)})
 
 def h1c():
  a,ss,ts,panel=data();reps=[s for s in ss.values() if s['group']=='R'];vmap=js(G/'validation/tasks.json');rows=[]
@@ -189,9 +189,12 @@ def h1c():
   z[flow]={}
   for cycle in [0,1,2]:
    rr=[r for r in rows if r['flow']==flow and r['cycle']==cycle];v=[r for r in rr if r['state']=='observed'];same=[r for r in v if r['same_expert']];hit=[r for r in same if r['new']]
-   z[flow][str(cycle)]=dict(n=len(rr),observed=len(v),missing=dict(Counter(r['state'] for r in rr if r['state']!='observed')),same_expert=len(same),different_expert=len(v)-len(same),two_by_two=[dict(state_changed=k[0],action_changed=k[1],n=n) for k,n in Counter((r['s']>=.1,r['a']>=.1) for r in v).items()],s=summary(r['s'] for r in v),a=summary(r['a'] for r in v),same_expert_new=len(hit),same_expert_new_sources=len({r['drive'] for r in hit}),descriptive_thresholds={str(t):sum(r['s']>=t and r['a']>=t for r in same) for t in [.05,.1,.2]})
+   z[flow][str(cycle)]=dict(n=len(rr),observed=len(v),missing=dict(Counter(r['state'] for r in rr if r['state']!='observed')),same_expert=len(same),different_expert=len(v)-len(same),two_by_two=[dict(state_changed=k[0],action_changed=k[1],n=n) for k,n in Counter((r['s']>=.1,r['a']>=.1) for r in v).items()],s=summary(r['s'] for r in v),a=summary(r['a'] for r in v),position_m=summary(r['position'] for r in v),heading_rad=summary(abs(r['heading']) for r in v),speed_mps=summary(abs(r['speed']) for r in v),control_mae={k:summary(r['control_mae'][k] for r in v) for k in ['steering','acceleration','target_speed']},mode_counts=dict(Counter(r['mode'] for r in v)),same_expert_new=len(hit),same_expert_new_sources=len({r['drive'] for r in hit}),descriptive_thresholds={str(t):sum(r['s']>=t and r['a']>=t for r in same) for t in [.05,.1,.2]})
  z['other_Q_sensitivity']=dict(unique_cases=len({r['case'] for r in sensitivity}),observed=sum(r['state']=='observed' for r in sensitivity),missing=dict(Counter(r['state'] for r in sensitivity if r['state']!='observed')))
- primary=z['d']['0'];z['conclusion']='至少三个来源的同专家新修正线索' if primary['same_expert_new']>=3 and primary['same_expert_new_sources']>=3 else '仅实例或不可识别，不能替代 H3 准入'
+ primary=z['d']['0'];percase=defaultdict(list)
+ for r in sensitivity:percase[r['case']].append(r)
+ z['other_Q_sensitivity']['case_aggregates']=dict(cases=len(percase),observed_cases=sum(any(r['state']=='observed' for r in v) for v in percase.values()),same_expert_new_cases=sum(any(r['state']=='observed' and r['same_expert'] and r['new'] for r in v) for v in percase.values()),case_mean_s=summary(statistics.mean(r['s'] for r in v if r['state']=='observed') for v in percase.values() if any(r['state']=='observed' for r in v)))
+ z['conclusion']='至少三个来源的同专家新修正线索' if primary['same_expert_new']>=3 and primary['same_expert_new_sources']>=3 else '仅实例或不可识别，不能替代 H3 准入'
  public_report('c','H1c：双段纠偏的同钟状态与控制差异',z,'主对齐使用名义 executed[g−1] 的实际后状态与分支 ticks[g] 的前状态；未对缺帧插值。控制来自完整五 tick 原生命令与原 N ctx，明确区分同专家、不同专家和不可观测。')
  return z
 

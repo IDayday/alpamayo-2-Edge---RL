@@ -1,0 +1,15 @@
+{
+  "does_not_modify_frozen_delta_or_route": true,
+  "orders": {
+    "1222251": {
+      "equal_history_cases": 16,
+      "weight_only_nontrivial_cases": 4,
+      "maximum_alpha_difference_equal_history": 0.0019285529851913452
+    },
+    "1222252": {
+      "equal_history_cases": 16,
+      "weight_only_nontrivial_cases": 4,
+      "maximum_alpha_difference_equal_history": 0.0019285529851913452
+    }
+  }
+}

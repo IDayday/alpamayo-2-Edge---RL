@@ -30,14 +30,15 @@ def lock(p,wait=False):
 def guard():
  if any((WORK/s).exists() for s in ('PAUSE','STOP','ABORT')):raise InterruptedError('H study paused')
 def stage(name,value,**extra):
- state=js(WORK/'status.json') if (WORK/'status.json').exists() else dict(study='H',nodes={})
- state['nodes'][name]=value;state.update(extra,updated=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
- put(WORK/'status.json',state)
- # Explicit public summary; paths, identities and row records never enter public state.
- public={k:state[k] for k in ('study','nodes','updated','phase','budget','counts','blockers') if k in state}
- put(PLAN/'results/status.json',public)
- (PLAN/'results/progress.md').write_text('# 执行进度\n\n'+public['updated']+'\n\n'+'\n'.join('- '+k+'：'+str(v) for k,v in public['nodes'].items())+'\n')
- return state
+ with lock(WORK/'status.lock',True):
+  state=js(WORK/'status.json') if (WORK/'status.json').exists() else dict(study='H',nodes={})
+  state['nodes'][name]=value;state.update(extra,updated=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+  put(WORK/'status.json',state)
+  # Explicit public summary; paths, identities and row records never enter public state.
+  public={k:state[k] for k in ('study','nodes','updated','phase','budget','counts','blockers') if k in state}
+  put(PLAN/'results/status.json',public)
+  (PLAN/'results/progress.md').write_text('# 执行进度\n\n'+public['updated']+'\n\n'+'\n'.join('- '+k+'：'+str(v) for k,v in public['nodes'].items())+'\n')
+  return state
 
 def publish(message):
  repo=PLAN.parents[1]
