@@ -17,9 +17,10 @@
     "TRAIN_DONE": "published",
     "TRAIN": "done",
     "EVAL": "running",
-    "RUNTIME": "active"
+    "RUNTIME": "active",
+    "USER_RESOURCE_MIGRATION": "dispatched"
   },
-  "updated": "2026-12-29T06:10:40Z",
+  "updated": "2026-12-29T06:48:10Z",
   "phase": "EVAL",
   "budget": {
     "arms": [
@@ -34,10 +35,10 @@
     "episodes": 2800
   },
   "counts": {
-    "evaluation_blocks_done": 31,
+    "evaluation_blocks_done": 116,
     "evaluation_blocks_total": 560,
-    "unassigned_blocks": 451,
-    "active_lanes": 78
+    "unassigned_blocks": 375,
+    "active_lanes": 72
   },
   "blockers": []
 }

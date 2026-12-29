@@ -77,7 +77,7 @@ def run(port):
     if outcome(res)=='invalid':raise RuntimeError('invalid native branch')
     t.update(state='done',result=res)
    except Exception:
-    text=traceback.format_exc();(out/'error.txt').write_text(text);t.update(state='blocked'if t['attempts']>=3 else'retry',error=text[-2500:])
+    text=traceback.format_exc();(out/'error.txt').write_text(text);t['failures']=t.get('failures',0)+1;t.update(state='blocked'if t['failures']>=3 else'retry',error=text[-2500:])
    with lock(WORK/'queue.lock',True):put(WORK/'tasks'/(name+'.json'),t)
  finally:
   for p in procs:stop(p)

@@ -1,6 +1,6 @@
 # 执行进度
 
-2026-12-29T06:10:40Z
+2026-12-29T06:48:10Z
 
 - INVENTORY：done
 - H1b：done
@@ -19,3 +19,4 @@
 - TRAIN：done
 - EVAL：running
 - RUNTIME：active
+- USER_RESOURCE_MIGRATION：dispatched

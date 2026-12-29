@@ -29,7 +29,7 @@ def owned_mib(meter,gpu,team):
  ready=sum((WORK/'lanes'/str(a['port'])/'ready.json').exists()for a in team)
  return max(meter.get('own_mib',{}).get(str(gpu),0),floor*ready)
 LEASES=Path(os.environ['H_LEASE_ROOT']);LEASES.mkdir(exist_ok=True)
-SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
+SSH=[sys.executable,str(PLAN/'scripts/remote.py')]
 def sample(host):
  ports=[str(js(p)['port'])for p in(WORK/'lanes').glob('*/launch.json')if js(p)['host']==host and not(p.parent/'exit.json').exists()]
  code="""import subprocess,json,os

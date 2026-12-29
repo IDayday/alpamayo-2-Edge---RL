@@ -38,7 +38,7 @@ def blocks(table):
      if a['host']not in dispatch.hosts():raise RuntimeError('paired lane resource grant expired; partial block retained for explicit recovery')
      if a.get('attempt',1)>=3:raise RuntimeError('paired lane interrupted repeatedly; partial blocks retained')
      launch(a['host'],a['gpu'],a['port'],a.get('attempt',1)+1);seen_exits.discard(a['port'])
-  unassigned=[key for key in pending if not(WORK/'evaluation'/key/'assignment.json').exists()]
+  unassigned=[key for key in pending if not(WORK/'evaluation'/key/'assignment.json').exists() or js(WORK/'evaluation'/key/'assignment.json')['port']=='eligible_pool']
   routine_due=time.time()-clock>=600
   if routine_due or(event and unassigned):
    clock=time.time()

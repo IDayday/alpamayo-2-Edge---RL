@@ -12,10 +12,14 @@ def next_task():
    with lock(WORK/'queue.lock',True):
     t=js(WORK/'tasks'/(todo[0]+'.json'));t.update(state='running',worker=os.uname().nodename,pid=os.getpid(),attempts=t['attempts']+1);put(WORK/'tasks'/(t['id']+'.json'),t);return t
   put(WORK/'evaluation'/current/'complete.json',dict(port=port,worker=os.uname().nodename));current=None
+ if (WORK/'authorization/no_new_blocks.json').exists() and os.uname().nodename in js(WORK/'authorization/no_new_blocks.json'):raise StopIteration('new block dispatch withdrawn for this worker')
  for key,seq in TABLE.items():
   d=WORK/'evaluation'/key
   if(d/'complete.json').exists():continue
-  if(d/'assignment.json').exists()and js(d/'assignment.json')['port']!=port:continue
+  if(d/'assignment.json').exists():
+   assignment=js(d/'assignment.json')
+   if assignment['port'] not in (port,'eligible_pool'):continue
+   if assignment.get('allowed_workers') and os.uname().nodename not in assignment['allowed_workers']:continue
   try:
    lease=lock(d/'lease');lease.__enter__()
   except BlockingIOError:continue
