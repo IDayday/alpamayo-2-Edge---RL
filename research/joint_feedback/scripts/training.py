@@ -50,6 +50,15 @@ def execute(runs):
       for c in cards:
        if c[0] in gpus:c[1]-=26000
    clock=time.time()
+  if active and time.time()-clock>=600:
+   records=readlines(WORK/'resources.jsonl') if (WORK/'resources.jsonl').exists() else []
+   for host in sorted({a['host'] for a in active}):
+    last_sample=max((r['time'] for r in records if r.get('host')==host and 'gpu' in r),default=0)
+    if time.time()-last_sample>=600:
+     try:
+      meter=dispatch.sample(host);append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='training_600s_sample',gpu=meter['gpu']))
+     except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,error=type(e).__name__))
+   clock=time.time()
   last_event=False
   # Task status is local; hardware sampling remains at 600 s or placement events.
   live={p for n in runs for p in (WORK/'training_jobs'/n).glob('*/launch.json') if not(p.parent/'exit.json').exists()}

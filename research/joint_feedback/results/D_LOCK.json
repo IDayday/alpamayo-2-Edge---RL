@@ -1,0 +1,18 @@
+{
+  "discovery_cases": 33,
+  "selected": 15,
+  "selected_sources": 9,
+  "coverage_pass": true,
+  "exclusions": {
+    "intervention_failure": 12,
+    "state_close": 5,
+    "O_ended_before_window": 1
+  },
+  "windows": {
+    "10": 9,
+    "20": 6
+  },
+  "overlap_old_S": 10,
+  "validation_allowed": true,
+  "validation_offset": 20261229
+}

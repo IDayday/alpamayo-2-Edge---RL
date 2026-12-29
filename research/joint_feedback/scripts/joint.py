@@ -20,6 +20,7 @@ def features(T):
 def prepare(gate):
  if (WORK/'READY_PUBLISHED').exists():return js(WORK/'frozen/training.json')
  if not (WORK/'NS_TRAIN_PUBLISHED').exists() or not(WORK/'H3_GATE_PUBLISHED').exists():raise PermissionError('Joint route and both NS endpoints must be published')
+ for p in (WORK/'lanes').glob('*/launch.json'):(p.parent/'DRAIN').touch()
  route=gate['route'];ns=js(WORK/'frozen/NS.json');a={r['case']:r for r in js(WORK/'inventory/anchors.json')};token={r['token']:c for c,r in a.items()};new={};T=[]
  if route=='feedback':
   selected=js(WORK/'frozen/D_LOCK.json')['T'];new=features(selected);T=sorted(selected)

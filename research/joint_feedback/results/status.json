@@ -9,13 +9,14 @@
     "CONTROLLER": "running",
     "NS_LOCK": "published",
     "NS_TRAIN": "running",
-    "H3_d": "running"
+    "H3_d": "done"
   },
-  "updated": "2026-12-29T04:51:34Z",
-  "phase": "H3_d",
+  "updated": "2026-12-29T04:55:36Z",
+  "phase": "TRAIN",
   "counts": {
-    "discovery_finished": 23,
-    "discovery_cases": 33
+    "training_completed": 1,
+    "training_running": 1,
+    "training_pending": 0
   },
   "blockers": []
 }
