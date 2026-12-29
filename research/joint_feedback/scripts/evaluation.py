@@ -13,6 +13,8 @@ def run(cfg):
  table={key:[dict(case=key.split('_')[0],arm=arm,head=arm+'_'+key.split('_')[1]) for arm in seq] for key,seq in rotations.items()}
  put(WORK/'frozen/evaluation_blocks.json',table)
  if not(WORK/'EVAL_DONE').exists():
+  import dispatch,importlib
+  importlib.reload(dispatch)
   from eval_dispatch import blocks
   blocks(table)
   records=[]

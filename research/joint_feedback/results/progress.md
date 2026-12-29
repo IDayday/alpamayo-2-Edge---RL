@@ -1,6 +1,6 @@
 # 执行进度
 
-2026-12-29T05:14:43Z
+2026-12-29T05:32:03Z
 
 - INVENTORY：done
 - H1b：done
@@ -14,3 +14,5 @@
 - H3_v：running
 - H3_GATE：computed
 - JOINT_READY：frozen_unpublished
+- JOINT_TRAIN：done
+- TRAIN_DONE：completed_unpublished

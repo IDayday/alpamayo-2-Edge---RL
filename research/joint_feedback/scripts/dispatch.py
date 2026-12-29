@@ -49,7 +49,7 @@ print(json.dumps(dict(cpu_load=list(os.getloadavg()),cpu_count=len(os.sched_geta
 """
  prefix='ports='+repr(ports)+';scripts='+repr([str(PLAN/'scripts'/s)for s in ['resident.py','train.py','feature_worker.py']])+'\n'
  command='python3 -c '+shlex.quote(prefix+code)
- meter=json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25))
+ meter=json.loads(subprocess.check_output(SSH+[host,command],text=True,timeout=25));meter['physical_gpu']=meter['gpu']
  if next((r.get('gpu_limit',0) for r in js(WORK/'authorization/resources.json') if r['alias']==host),0)==2:
   chosen=quota_cards(host,meter);meter['gpu']='\n'.join(l for l in meter['gpu'].splitlines() if int(l.split(',')[0]) in chosen)
  meter=external_reservations(host,reserve_training(host,meter))
@@ -60,6 +60,7 @@ print(json.dumps(dict(cpu_load=list(os.getloadavg()),cpu_count=len(os.sched_geta
  observed=dict(host=meter['host'],pod_uid=found[0]);path=WORK/'bindings'/(host+'.json')
  if path.exists()and js(path)!=observed:raise PermissionError('container rebuilt during this run')
  if not path.exists():put(path,observed)
+ append(WORK/'resource_snapshots.jsonl',dict(time=time.time(),alias=host,**meter))
  return meter
 def start():
  tasks_now=tasks();needed=sum(t['state']in('pending','retry','running')for t in tasks_now.values())
@@ -171,3 +172,10 @@ def external_reservations(host,meter):
   for gpu in a['gpus']:by[gpu]=by.get(gpu,0)+a['peak_mib_per_gpu']
  meter['gpu']='\n'.join(f'{g},{max(0,f-by.get(g,0))},{l}' for g,f,l in (map(int,line.split(',')) for line in meter['gpu'].splitlines()))
  return meter
+
+
+def resource_penalty(meter):
+ load=meter.get('cpu_load',[0,0,0])[1]/max(1,meter.get('cpu_count',1))
+ raw=meter.get('io_pressure') or ''
+ io=next((float(v.split('=')[1]) for v in raw.splitlines()[0].split() if v.startswith('avg60=')),0) if raw else 0
+ return 10*load+.2*io

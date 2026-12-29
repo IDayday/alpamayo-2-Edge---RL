@@ -30,5 +30,69 @@
     "initialization": "RC102/u10000",
     "optimizer": "FP32 fused AdamW, original clock",
     "exact_resume": true
+  },
+  "P_1222251": {
+    "step": 3000,
+    "cursor": 3000,
+    "ranks": 2,
+    "committed_checkpoints": [
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000
+    ],
+    "initialization": "RC102/u10000",
+    "optimizer": "FP32 fused AdamW, original clock",
+    "exact_resume": true
+  },
+  "J_1222251": {
+    "step": 3000,
+    "cursor": 3000,
+    "ranks": 2,
+    "committed_checkpoints": [
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000
+    ],
+    "initialization": "RC102/u10000",
+    "optimizer": "FP32 fused AdamW, original clock",
+    "exact_resume": true
+  },
+  "P_1222252": {
+    "step": 3000,
+    "cursor": 3000,
+    "ranks": 2,
+    "committed_checkpoints": [
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000
+    ],
+    "initialization": "RC102/u10000",
+    "optimizer": "FP32 fused AdamW, original clock",
+    "exact_resume": true
+  },
+  "J_1222252": {
+    "step": 3000,
+    "cursor": 3000,
+    "ranks": 2,
+    "committed_checkpoints": [
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000
+    ],
+    "initialization": "RC102/u10000",
+    "optimizer": "FP32 fused AdamW, original clock",
+    "exact_resume": true
   }
 }

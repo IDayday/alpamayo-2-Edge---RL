@@ -12,10 +12,12 @@
     "H3_d": "done",
     "H3_v": "running",
     "H3_GATE": "computed",
-    "JOINT_READY": "frozen_unpublished"
+    "JOINT_READY": "frozen_unpublished",
+    "JOINT_TRAIN": "done",
+    "TRAIN_DONE": "completed_unpublished"
   },
-  "updated": "2026-12-29T05:14:43Z",
-  "phase": "JOINT_READY",
+  "updated": "2026-12-29T05:32:03Z",
+  "phase": "TRAIN",
   "budget": {
     "arms": [
       "N",
@@ -29,7 +31,7 @@
     "episodes": 2800
   },
   "counts": {
-    "training_completed": 2,
+    "training_completed": 6,
     "training_running": 0,
     "training_pending": 0
   },

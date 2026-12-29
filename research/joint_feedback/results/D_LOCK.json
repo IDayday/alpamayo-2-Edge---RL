@@ -14,5 +14,11 @@
   },
   "overlap_old_S": 10,
   "validation_allowed": true,
-  "validation_offset": 20261229
+  "validation_offset": 20261229,
+  "actual_common_nominal_label_decisions": 39,
+  "L_sizes": {
+    "3": 9,
+    "2": 6
+  },
+  "overlap_old_R": 2
 }

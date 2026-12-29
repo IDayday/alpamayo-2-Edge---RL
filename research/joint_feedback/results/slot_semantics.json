@@ -1,0 +1,28 @@
+{
+  "1222251": {
+    "N_C_NS_role_token_positions": 24000,
+    "NS_target_positions": 8694,
+    "paired_replacement_positions_arm0": 1063,
+    "paired_replacement_positions_arm1": 1063,
+    "paired_joint_mask_equal": true,
+    "original_joint_target_decisions_retained": [
+      163,
+      163
+    ],
+    "clock_steps": 3000,
+    "global_denominator": 8
+  },
+  "1222252": {
+    "N_C_NS_role_token_positions": 24000,
+    "NS_target_positions": 8660,
+    "paired_replacement_positions_arm0": 1067,
+    "paired_replacement_positions_arm1": 1067,
+    "paired_joint_mask_equal": true,
+    "original_joint_target_decisions_retained": [
+      163,
+      163
+    ],
+    "clock_steps": 3000,
+    "global_denominator": 8
+  }
+}
