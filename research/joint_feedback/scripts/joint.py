@@ -60,4 +60,4 @@ def prepare(gate):
  cfg=dict(route=route,runs=runs,arms=arms,budget=gate['budget'],target=T)
  put(WORK/'frozen/training.json',cfg);put(WORK/'labels/pools.json',dict(new=new));put(PLAN/'results/exposure.json',exposure)
  (PLAN/'results/READY.md').write_text('# 联合训练准入\n\n唯一执行路线：'+route+'。两份 NS 已形成完整 3000 步端点；未读取其自主评测成绩。所有原 N 不同监督至少保留一次，仅同一原决策的第 4、8、12…次曝光以匹配标签替换。\n\n```json\n'+json.dumps(dict(budget=gate['budget'],exposure=exposure),ensure_ascii=False,indent=2)+'\n```\n')
- stage('JOINT_READY','frozen_unpublished',phase='JOINT_READY');publish('Freeze eligible joint supervision and matched fourth-exposure slots before training');put(WORK/'READY_PUBLISHED',dict(time=time.time()));return cfg
+ stage('JOINT_READY','frozen_unpublished',phase='JOINT_READY');publish('Freeze eligible joint supervision and matched fourth-exposure slots before training');put(WORK/'READY_PUBLISHED',dict(time=time.time()));stage('JOINT_READY','published');return cfg

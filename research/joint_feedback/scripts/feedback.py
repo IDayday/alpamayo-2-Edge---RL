@@ -122,6 +122,6 @@ def validate(d):
 
 def run():
  d=js(WORK/'frozen/D_LOCK.json') if (WORK/'D_LOCK_PUBLISHED').exists() else discover();wins=validate(d);ns=js(WORK/'frozen/NS.json');a={r['case']:r for r in js(WORK/'inventory/anchors.json')};single=js(G/'validation/gates.json')['S']['pass_gate'];different={c:a[c]['drive'] for c in ns['delta']}
- route=rules.route(d['panel'],wins,different,single)
+ stage('H3_v','done' if d['coverage'] else 'unmeasured');route=rules.route(d['panel'],wins,different,single)
  gate=dict(route=route,discovery=len(d['panel']),discovery_sources=len(set(d['panel'].values())),coverage=rules.coverage(d['panel']),confirmed=len(wins),confirmed_sources=len({d['panel'][c] for c in wins}),confirmation_pass=rules.confirmed(d['panel'],wins),old_single_gate=single,delta_cases=len(different),delta_sources=len(set(different.values())),delta_coverage=rules.coverage(different),budget=rules.budget(route),technical_faults=False)
- put(WORK/'frozen/H3_GATE.json',gate);put(PLAN/'results/H3_GATE.json',gate);stage('H3_GATE','computed',phase='H3_GATE',budget=gate['budget']);publish('Publish H3 fixed coverage and confirmation gates and sole permitted training route');put(WORK/'H3_GATE_PUBLISHED',dict(time=time.time()));return gate
+ put(WORK/'frozen/H3_GATE.json',gate);put(PLAN/'results/H3_GATE.json',gate);stage('H3_GATE','computed',phase='H3_GATE',budget=gate['budget']);publish('Publish H3 fixed coverage and confirmation gates and sole permitted training route');put(WORK/'H3_GATE_PUBLISHED',dict(time=time.time()));stage('H3_GATE','published');return gate
