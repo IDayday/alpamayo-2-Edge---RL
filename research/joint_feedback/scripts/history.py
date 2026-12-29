@@ -27,7 +27,7 @@ def coarse(r):
  if r['contacts']:return 'other_contact'
  if r['success']:return 'noncontact_nonstrict_success'
  q=r['termination']
- if 'offroad' in q or 'off_road' in q or 'off_route' in q:return 'noncontact_offroad'
+ if 'offroad' in q or 'off_road' in q or 'off_route' in q or q=='off_drivable':return 'noncontact_offroad'
  if 'timeout' in q or q in ('max_frames','frame_limit','time_limit'):return 'noncontact_timeout'
  if 'stall' in q or 'stuck' in q:return 'noncontact_stall'
  return 'other:'+q

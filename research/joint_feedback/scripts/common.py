@@ -82,3 +82,13 @@ def write_csv(p,rows):
  if not rows:return
  with p.open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+
+def available_mib(free,count,owned,reserve=20000):return free-max(0,reserve*count-owned)
+def status(nodes,**extra):
+ s=js(WORK/'status.json') if (WORK/'status.json').exists() else dict(study='H',nodes={})
+ s['nodes'].update(nodes);put(WORK/'status.json',s)
+ return stage('RUNTIME','active',**{k:v for k,v in extra.items() if k in ['phase','budget','counts']})
+
+def head_source(head):
+ if head=='A':return js(P/'rcsd/rc102_long_1221/train/u10000/policy.json')['snapshot']
+ return js(WORK/'frozen/heads.json')[head]['source']
