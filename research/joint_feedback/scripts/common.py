@@ -92,3 +92,7 @@ def status(nodes,**extra):
 def head_source(head):
  if head=='A':return js(P/'rcsd/rc102_long_1221/train/u10000/policy.json')['snapshot']
  return js(WORK/'frozen/heads.json')[head]['source']
+
+def action_offset(spec,frame):
+ switch=spec.get('switch')
+ return rules.VALIDATION_OFFSET if spec['flow']=='v' and (switch is None or frame>=switch) else 0

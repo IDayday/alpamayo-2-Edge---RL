@@ -1,7 +1,7 @@
 set -eu
 source "$NAV_ENV"
 export DRIVERL_HOME="$P/rcsd/driverl_1221/DriveRL"
-export PYTHONPATH="$DRIVERL_HOME/src:/mnt/project/DriveVLA-M0/nuplan-devkit:${PYTHONPATH:-}"
+export PYTHONPATH="$DRIVERL_HOME/src:${H_NUPLAN_DEVKIT}:${PYTHONPATH:-}"
 cd "$P/.."
 export PATH=$EDGE_RUNTIME/eval_venv/bin:$PATH
 export EDGE_PYTHON="$EDGE"

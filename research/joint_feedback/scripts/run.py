@@ -3,7 +3,7 @@ from common import *
 import argparse,traceback,concurrent.futures as cf
 
 def run():
- guard();stage('INVENTORY','running',phase='H1')
+ guard();stage('CONTROLLER','running',blockers=[]);stage('INVENTORY','running',phase='H1')
  # Read exact old inputs only. The three analysis workers are independent CPU tasks.
  from history import h1a,h1b,h1c
  for p in [G/'inventory/anchors.json',G/'frozen/discovery.json',G/'evaluation/episodes.json']:

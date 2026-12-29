@@ -54,6 +54,6 @@ def blocks(table):
       gpu,free,load=map(int,line.split(','));team=[a for a in active if a['host']==host and a['gpu']==gpu];left=dispatch.available_mib(free,len(team),dispatch.owned_mib(m,gpu,team),dispatch.RESERVE)
       for replica in range(max(0,(left-dispatch.MARGIN)//dispatch.RESERVE)):candidates.append((replica,load,-free,host,gpu))
     for _,_,_,host,gpu in sorted(candidates)[:max(0,len(pending)-len(active))if unassigned else 0]:
-     port=next(x for x in range(30900,31900)if not(WORK/'lanes'/str(x)).exists());launch(host,gpu,port)
+     port=next(x for x in range(33100,34100)if not(WORK/'lanes'/str(x)).exists());launch(host,gpu,port)
   status(dict(js(WORK/'status.json')['nodes'],TRAIN='done',EVAL='running'),phase='EVAL',evaluation_blocks_done=len(table)-len(pending),evaluation_blocks_total=len(table),unassigned_blocks=len(unassigned),active_lanes=len(active),training_allowed=False)
   time.sleep(15)

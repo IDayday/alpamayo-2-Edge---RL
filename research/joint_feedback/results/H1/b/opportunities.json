@@ -1,0 +1,222 @@
+{
+  "timing": {
+    "logical_pairs": 53,
+    "unique_cases": 33,
+    "drives": 21,
+    "both_fully_executed": 51,
+    "full_unique_cases": 32,
+    "full_drives": 21,
+    "cross": [
+      {
+        "left": "F",
+        "right": "Q",
+        "direction": "advance",
+        "n": 7
+      },
+      {
+        "left": "F",
+        "right": "other",
+        "direction": "delay",
+        "n": 1
+      },
+      {
+        "left": "F",
+        "right": "Q",
+        "direction": "delay",
+        "n": 6
+      },
+      {
+        "left": "F",
+        "right": "F",
+        "direction": "advance",
+        "n": 23
+      },
+      {
+        "left": "F",
+        "right": "F",
+        "direction": "delay",
+        "n": 16
+      }
+    ],
+    "full_cross": [
+      {
+        "left": "F",
+        "right": "Q",
+        "n": 13
+      },
+      {
+        "left": "F",
+        "right": "other",
+        "n": 1
+      },
+      {
+        "left": "F",
+        "right": "F",
+        "n": 37
+      }
+    ]
+  },
+  "duration": {
+    "logical_pairs": 33,
+    "unique_cases": 33,
+    "drives": 21,
+    "both_fully_executed": 33,
+    "full_unique_cases": 33,
+    "full_drives": 21,
+    "cross": [
+      {
+        "left": "F",
+        "right": "Q",
+        "direction": "longer",
+        "n": 10
+      },
+      {
+        "left": "F",
+        "right": "F",
+        "direction": "longer",
+        "n": 23
+      }
+    ],
+    "full_cross": [
+      {
+        "left": "F",
+        "right": "Q",
+        "n": 10
+      },
+      {
+        "left": "F",
+        "right": "F",
+        "n": 23
+      }
+    ]
+  },
+  "duration_alternate": {
+    "logical_pairs": 20,
+    "unique_cases": 20,
+    "drives": 12,
+    "both_fully_executed": 19,
+    "full_unique_cases": 19,
+    "full_drives": 12,
+    "cross": [
+      {
+        "left": "F",
+        "right": "F",
+        "direction": "longer",
+        "n": 16
+      },
+      {
+        "left": "F",
+        "right": "Q",
+        "direction": "longer",
+        "n": 4
+      }
+    ],
+    "full_cross": [
+      {
+        "left": "F",
+        "right": "F",
+        "n": 15
+      },
+      {
+        "left": "F",
+        "right": "Q",
+        "n": 4
+      }
+    ]
+  },
+  "strong_timing_only": {
+    "cases": 7,
+    "sources": 7
+  },
+  "G2_cell_opportunities": [
+    {
+      "pair": "XX",
+      "outcome": "F",
+      "fully_executed": true,
+      "XX_fully_executed": true,
+      "YY_fully_executed": false,
+      "n": 21
+    },
+    {
+      "pair": "XY",
+      "outcome": "F",
+      "fully_executed": true,
+      "XX_fully_executed": true,
+      "YY_fully_executed": false,
+      "n": 22
+    },
+    {
+      "pair": "XY",
+      "outcome": "Q",
+      "fully_executed": true,
+      "XX_fully_executed": true,
+      "YY_fully_executed": true,
+      "n": 5
+    },
+    {
+      "pair": "XX",
+      "outcome": "Q",
+      "fully_executed": true,
+      "XX_fully_executed": true,
+      "YY_fully_executed": false,
+      "n": 7
+    },
+    {
+      "pair": "XY",
+      "outcome": "Q",
+      "fully_executed": true,
+      "XX_fully_executed": true,
+      "YY_fully_executed": false,
+      "n": 1
+    }
+  ],
+  "G2_any_cell_flags": {
+    "R": {
+      "cases": 5,
+      "sources": 3,
+      "representatives": 5
+    },
+    "I": {
+      "cases": 3,
+      "sources": 2,
+      "representatives": 3
+    }
+  },
+  "G2_logical_cells": 56,
+  "G2_physical_tasks_including_controls": 91,
+  "other_time": [
+    {
+      "flow": "d",
+      "selected": "Q",
+      "other": "F",
+      "other_full": true,
+      "n": 4
+    },
+    {
+      "flow": "v",
+      "selected": "Q",
+      "other": "F",
+      "other_full": true,
+      "n": 3
+    },
+    {
+      "flow": "d",
+      "selected": "Q",
+      "other": "Q",
+      "other_full": true,
+      "n": 1
+    },
+    {
+      "flow": "v",
+      "selected": "Q",
+      "other": "Q",
+      "other_full": true,
+      "n": 1
+    }
+  ],
+  "G2_case_funnel": {
+    "all_G1_F": 16,
+    "no_window": 1,
+    "second_intervention_attempted": 15
+  }
+}

@@ -14,7 +14,7 @@ def predict(d):
    path=head_source(head)
    model.expert.load_state_dict(torch.load(path,weights_only=True,map_location='cpu',mmap=True));active_head=head
   append(out/'head_loaded.jsonl',dict(requested=head,active=active_head,reset=True))
- f=d['frame'];switch=spec.get('switch');offset=rules.VALIDATION_OFFSET if spec['flow']=='v' and (switch is None or f>=switch) else 0
+ f=d['frame'];offset=action_offset(spec,f)
  x=es.pack(d)
  with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
   torch.manual_seed(f);inp=es.hp.to_device(es.hp.prepare_model_inputs(x,model.config,model.tokenizer),'cuda')

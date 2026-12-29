@@ -8,6 +8,7 @@ sys.path.insert(0,os.environ['G_TEACHER'])
 from rc102_tree import Tree
 from rc102_drive import DriveRL
 spec=json.loads(Path(os.environ['G_SPEC']).read_text());segments=spec['segments']
+student_prefix={r['frame']:r for r in map(json.loads,Path(spec['student_prefix']).read_text().splitlines())} if spec.get('student_prefix') else {}
 records=json.loads(Path(os.environ['G_ROOT_PLANS']).read_text())['predictions'] if spec['kind']!='autonomous'else [];prefix={r['frame']:r for r in records}
 first=0 if spec['kind']=='autonomous' else min([s[0]for s in segments]+[spec.get('switch') if spec.get('switch')is not None else 1201])
 class Edge(NativeEdge):
@@ -46,9 +47,15 @@ class Edge(NativeEdge):
    payload=dict(native,rgb=str(saved));(folder/(str(frame)+'.json')).write_text(json.dumps(payload))
    self.actor=actors[0];self.teacher.schedule=[[0,self.actor]]
    return ('expert',self.teacher.prepare_input(images,ego_state,scenario_data,frame))
+  if frame<spec.get('prefix_until',0):
+   if frame not in student_prefix:raise RuntimeError('missing actual native student prefix plan')
+   record=dict(student_prefix[frame],history=native['hist'],ids=native['ids'],timestamps=native['ts'],source='reused_native_prefix')
+   with (Path(os.environ['A_DEST'])/'queries.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
+   return ('student_cached',dict(plan=student_prefix[frame]['plan']))
   return ('student',native)
  def run_inference(self,x):
   mode,data=x
+  if mode=='student_cached':return data
   if mode=='prefix':return dict(trajectory=np.asarray(data['selected_ego'],np.float32))
   if mode=='expert':return self.teacher.run_inference(data)
   return NativeEdge.run_inference(self,data)

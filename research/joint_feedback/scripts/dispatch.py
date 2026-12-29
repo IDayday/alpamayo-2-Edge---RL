@@ -26,7 +26,7 @@ def owned_mib(meter,gpu,team):
  floor=int(admission.get('ready_model_floor_mib',0))
  ready=sum((WORK/'lanes'/str(a['port'])/'ready.json').exists()for a in team)
  return max(meter.get('own_mib',{}).get(str(gpu),0),floor*ready)
-LEASES=Path('/mnt/project/experiment-resource-leases');LEASES.mkdir(exist_ok=True)
+LEASES=Path(os.environ['H_LEASE_ROOT']);LEASES.mkdir(exist_ok=True)
 SSH=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=30']
 def sample(host):
  ports=[str(js(p)['port'])for p in(WORK/'lanes').glob('*/launch.json')if js(p)['host']==host and not(p.parent/'exit.json').exists()]
@@ -51,7 +51,7 @@ print(json.dumps(dict(host=os.uname().nodename,cgroup=Path('/proc/self/cgroup').
  if host=='zhangt-tsinghua-10001':
   chosen=quota_cards(host,meter);meter['gpu']='\n'.join(l for l in meter['gpu'].splitlines() if int(l.split(',')[0]) in chosen)
  meter=reserve_training(host,meter)
- policy=js('/mnt/project/server_dispatch_policy.json')
+ policy=js(os.environ['H_POLICY_FILE'])
  if not any(v['pod']==meter['host']for v in policy['container_bindings'].values()):raise PermissionError('resource hostname outside authorized alias')
  found=re.findall(r'/pod([0-9a-f-]{36})/',meter['cgroup'])
  if not found:raise PermissionError('resource container identity unavailable')
@@ -74,7 +74,7 @@ def start():
    except Exception as e:append(WORK/'resources.jsonl',dict(time=time.time(),host=host,event='routine_unavailable',error=type(e).__name__))
   put(marker,dict(time=time.time()))
  if needed<=len(active):return
- policy=js('/mnt/project/server_dispatch_policy.json')
+ policy=js(os.environ['H_POLICY_FILE'])
  assert policy['core_dynamic_dispatch_policy']['monitor_and_reschedule_interval_seconds']==600
  with lock(LEASES/'dispatch.lock',True):
   candidates=[]
@@ -132,7 +132,7 @@ for p in pathlib.Path('/proc').iterdir():
 print(json.dumps(sorted(cards)))
 """
  existing=json.loads(subprocess.check_output(SSH+[host,'python3 -c '+shlex.quote(code)],text=True,timeout=25))
- quota=Path('/mnt/project/experiment-resource-leases/10001-two-card-quota.json')
+ quota=LEASES/'10001-two-card-quota.json'
  prior=js(quota).get('gpus',[]) if quota.exists() else []
  if len(existing)>2:return []
  chosen=set(existing)

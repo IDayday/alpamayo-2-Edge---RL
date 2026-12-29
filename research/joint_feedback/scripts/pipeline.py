@@ -17,11 +17,15 @@ def proceed():
  else:gate=js(WORK/'frozen/H3_GATE.json');execute(nsruns)
  # All joint training gates depend on both true NS endpoints, never on their scores.
  if not(WORK/'NS_TRAIN_PUBLISHED').exists():
+  from training import export_training
+  export_training(nsruns)
   stage('NS_TRAIN','completed_unpublished');publish('Publish both N-short 3000-step endpoints and checkpoint summaries');put(WORK/'NS_TRAIN_PUBLISHED',dict(time=time.time()))
  from joint import prepare
  cfg=prepare(gate)
  execute(cfg['runs'])
  if not(WORK/'TRAIN_PUBLISHED').exists():
+  from training import export_training
+  export_training(cfg['runs'])
   stage('TRAIN_DONE','completed_unpublished');publish('Publish every authorized H endpoint before combined autonomous evaluation');put(WORK/'TRAIN_PUBLISHED',dict(time=time.time()))
  from evaluation import run
  run(cfg)

@@ -21,7 +21,7 @@ class RuntimeTest(unittest.TestCase):
  def test_same_absolute_action_stream_switch(self):
   switch=18
   for frame in [0,8,13,18,23,28]:
-   offset=rules.VALIDATION_OFFSET if frame>=switch else 0
+   offset=common.action_offset(dict(flow='v',switch=switch),frame)
    self.assertEqual(frame+offset,frame if frame<switch else frame+20261229)
  def test_slot_mapping_retains_roles_and_clock(self):
   p=[dict(rows=[dict(name=str(i),owner='x',role='repair' if i<2 else 'retain')for i in range(4)],batches=[[0,1,2,3]for _ in range(3000)])for r in (0,1)]
@@ -41,6 +41,21 @@ class RuntimeTest(unittest.TestCase):
   z={k:effect()for k in ['full','U','K','target']};z['K']['orders'][rules.ORDERS[1]]['success']=-1;self.assertTrue(rules.decision(z)['k_risk'])
   del z['full']['orders'][rules.ORDERS[1]]
   with self.assertRaises(KeyError):rules.decision(z)
+ def test_camera_and_pose_history_update_through_expert_switch(self):
+  import ast
+  source=(Path(__file__).parent/'scripts/edge_adapter.py').read_text();tree=ast.parse(source);tree.body=[n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Edge']
+  class Native:
+   def perceive(self,env,frame):self.poses[frame]=env['position']
+  class Teacher:
+   def perceive(self,env,frame):self.frames.append(frame)
+  ns=dict(NativeEdge=Native);exec(compile(tree,'adapted_history','exec'),ns);edge=ns['Edge'].__new__(ns['Edge']);edge.poses={};edge.teacher=Teacher();edge.teacher.frames=[]
+  for frame in range(30):edge.actor='R' if frame<15 else 'S' if frame<25 else 'student';edge.perceive(dict(position=[frame,0]),frame)
+  self.assertEqual(edge.teacher.frames,list(range(30)));self.assertEqual(edge.poses[29],[29,0]);self.assertEqual(len(edge.poses),30)
+ def test_missing_endpoint_refuses_batch(self):
+  import evaluation
+  with tempfile.TemporaryDirectory() as d,patch.object(evaluation,'WORK',Path(d)):
+   common.put(Path(d)/'TRAIN_PUBLISHED',{});common.put(Path(d)/'frozen/heads.json',{'N_'+o:{'source':str(Path(d)/'missing.pt')} for o in rules.ORDERS})
+   with self.assertRaisesRegex(RuntimeError,'Required endpoint missing'):evaluation.run(dict(arms=['N']))
  def test_pause_preserved(self):
   with tempfile.TemporaryDirectory() as d,patch.object(common,'WORK',Path(d)):
    (Path(d)/'PAUSE').touch()

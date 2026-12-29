@@ -145,24 +145,24 @@
               "n": 3
             },
             {
-              "N": "other:goal_reached",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
-              "n": 1
-            },
-            {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "other_contact",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "strict_success",
               "n": 2
+            },
+            {
+              "N": "other:goal_reached",
+              "C": "noncontact_offroad",
+              "n": 1
             },
             {
               "N": "other_contact",
@@ -176,7 +176,7 @@
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -240,6 +240,20 @@
             "median": -0.01934192746772146,
             "min": -0.7668400649078577,
             "max": 0.47320450814724385
+          },
+          "common_valid_interval_speed_N": {
+            "n": 29,
+            "mean": 5.16526906288232,
+            "median": 4.686586941906583,
+            "min": 2.0573172326078235,
+            "max": 9.60209741567572
+          },
+          "common_valid_interval_speed_C": {
+            "n": 29,
+            "mean": 5.125421038834018,
+            "median": 4.717539192360343,
+            "min": 2.159280702139696,
+            "max": 9.837974693626165
           },
           "non_goal_low_speed_30_ticks": {
             "N": 0,
@@ -356,8 +370,8 @@
               "n": 5
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -377,7 +391,7 @@
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 3
             },
             {
@@ -447,6 +461,20 @@
             "median": -0.032792431661687695,
             "min": -0.789767406139199,
             "max": 0.4283444156896797
+          },
+          "common_valid_interval_speed_N": {
+            "n": 29,
+            "mean": 5.163359220966642,
+            "median": 4.6937844432390365,
+            "min": 2.092992760942496,
+            "max": 9.498299648985267
+          },
+          "common_valid_interval_speed_C": {
+            "n": 29,
+            "mean": 5.0790125995076245,
+            "median": 4.673186967393704,
+            "min": 2.152733299381872,
+            "max": 9.8042135797441
           },
           "non_goal_low_speed_30_ticks": {
             "N": 0,
@@ -592,7 +620,7 @@
             },
             {
               "N": "fault_contact",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 1
             },
             {
@@ -601,13 +629,13 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -622,10 +650,10 @@
             }
           ],
           "fault_removed_destinations": {
-            "other:off_drivable": 1
+            "noncontact_offroad": 1
           },
           "fault_added_origins": {
-            "other:off_drivable": 1
+            "noncontact_offroad": 1
           },
           "K_strict_deterioration": {},
           "endpoint_progress_N": {
@@ -676,6 +704,20 @@
             "median": -0.06155859238933765,
             "min": -0.2848345632106692,
             "max": 0.060799320577725725
+          },
+          "common_valid_interval_speed_N": {
+            "n": 17,
+            "mean": 3.565971917743648,
+            "median": 3.514989461900119,
+            "min": 0.9339843388756613,
+            "max": 7.402325116637545
+          },
+          "common_valid_interval_speed_C": {
+            "n": 17,
+            "mean": 3.501093235132254,
+            "median": 3.4406948181303094,
+            "min": 0.9647972488517662,
+            "max": 7.453243033304402
           },
           "non_goal_low_speed_30_ticks": {
             "N": 1,
@@ -772,13 +814,13 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 2
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -794,7 +836,7 @@
           ],
           "fault_removed_destinations": {},
           "fault_added_origins": {
-            "other:off_drivable": 2
+            "noncontact_offroad": 2
           },
           "K_strict_deterioration": {},
           "endpoint_progress_N": {
@@ -845,6 +887,20 @@
             "median": -0.04286139013711358,
             "min": -0.1897195163322263,
             "max": 0.09326888794409269
+          },
+          "common_valid_interval_speed_N": {
+            "n": 17,
+            "mean": 3.570583552926764,
+            "median": 3.4006743230107537,
+            "min": 0.9606195622008123,
+            "max": 7.308738243032427
+          },
+          "common_valid_interval_speed_C": {
+            "n": 17,
+            "mean": 3.5242392295780194,
+            "median": 3.3993780209319415,
+            "min": 0.9937418607434358,
+            "max": 7.3717409147587105
           },
           "non_goal_low_speed_30_ticks": {
             "N": 1,
@@ -984,8 +1040,8 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 4
             },
             {
@@ -1047,6 +1103,20 @@
             "median": 0.0036839079193521926,
             "min": -0.5243658878542569,
             "max": 0.24378598748706334
+          },
+          "common_valid_interval_speed_N": {
+            "n": 13,
+            "mean": 4.070074438167067,
+            "median": 3.7564602590807503,
+            "min": 0.8556032995594881,
+            "max": 7.865908438563347
+          },
+          "common_valid_interval_speed_C": {
+            "n": 13,
+            "mean": 4.0315600479711655,
+            "median": 3.5695745827722223,
+            "min": 0.7127631973305073,
+            "max": 8.006896143555641
           },
           "non_goal_low_speed_30_ticks": {
             "N": 0,
@@ -1138,8 +1208,8 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 4
             },
             {
@@ -1201,6 +1271,20 @@
             "median": 0.037079034490396595,
             "min": -0.3825086324536739,
             "max": 0.34350473891012356
+          },
+          "common_valid_interval_speed_N": {
+            "n": 13,
+            "mean": 3.9953780964203225,
+            "median": 3.2995476469702916,
+            "min": 0.8601233033436495,
+            "max": 7.794336169958115
+          },
+          "common_valid_interval_speed_C": {
+            "n": 13,
+            "mean": 4.021996582030267,
+            "median": 3.466372519092099,
+            "min": 0.7353941375649392,
+            "max": 7.9789895588159565
           },
           "non_goal_low_speed_30_ticks": {
             "N": 0,
@@ -1360,12 +1444,12 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 3
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "strict_success",
               "n": 3
             },
@@ -1376,7 +1460,7 @@
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -1394,7 +1478,7 @@
           },
           "K_strict_deterioration": {
             "fault_contact": 5,
-            "other:off_drivable": 2
+            "noncontact_offroad": 2
           },
           "endpoint_progress_N": {
             "n": 221,
@@ -1444,6 +1528,20 @@
             "median": -0.007773523729337157,
             "min": -3.1101944962538233,
             "max": 0.33553002353392125
+          },
+          "common_valid_interval_speed_N": {
+            "n": 221,
+            "mean": 4.717718422779837,
+            "median": 4.406368623376713,
+            "min": 0.7876552727763607,
+            "max": 9.553261166104564
+          },
+          "common_valid_interval_speed_C": {
+            "n": 221,
+            "mean": 4.672264742647188,
+            "median": 4.3420821543050465,
+            "min": 0.9209144923276303,
+            "max": 9.625006319021791
           },
           "non_goal_low_speed_30_ticks": {
             "N": 1,
@@ -1550,17 +1648,17 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 3
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 4
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "strict_success",
               "n": 2
             },
@@ -1571,7 +1669,7 @@
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -1585,11 +1683,11 @@
           },
           "fault_added_origins": {
             "strict_success": 5,
-            "other:off_drivable": 3
+            "noncontact_offroad": 3
           },
           "K_strict_deterioration": {
             "fault_contact": 5,
-            "other:off_drivable": 2
+            "noncontact_offroad": 2
           },
           "endpoint_progress_N": {
             "n": 221,
@@ -1639,6 +1737,20 @@
             "median": -0.02036083669581977,
             "min": -2.2072919514650002,
             "max": 0.48374110692600886
+          },
+          "common_valid_interval_speed_N": {
+            "n": 221,
+            "mean": 4.688321785014776,
+            "median": 4.434693604101545,
+            "min": 0.7850036029578061,
+            "max": 9.393140032821272
+          },
+          "common_valid_interval_speed_C": {
+            "n": 221,
+            "mean": 4.643733430891921,
+            "median": 4.378506750359791,
+            "min": 0.9054397074148891,
+            "max": 9.618259072837796
           },
           "non_goal_low_speed_30_ticks": {
             "N": 0,
@@ -1814,7 +1926,7 @@
             },
             {
               "N": "fault_contact",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 1
             },
             {
@@ -1828,29 +1940,29 @@
               "n": 1
             },
             {
-              "N": "other:goal_reached",
-              "C": "other:off_drivable",
-              "n": 1
-            },
-            {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 7
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "other_contact",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "strict_success",
               "n": 2
+            },
+            {
+              "N": "other:goal_reached",
+              "C": "noncontact_offroad",
+              "n": 1
             },
             {
               "N": "other_contact",
@@ -1864,7 +1976,7 @@
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 2
             },
             {
@@ -1876,10 +1988,10 @@
           "fault_removed_destinations": {
             "strict_success": 3,
             "noncontact_nonstrict_success": 1,
-            "other:off_drivable": 1
+            "noncontact_offroad": 1
           },
           "fault_added_origins": {
-            "other:off_drivable": 1,
+            "noncontact_offroad": 1,
             "strict_success": 1
           },
           "K_strict_deterioration": {},
@@ -1931,6 +2043,20 @@
             "median": -0.03480956990511699,
             "min": -0.7668400649078577,
             "max": 0.47320450814724385
+          },
+          "common_valid_interval_speed_N": {
+            "n": 59,
+            "mean": 4.463140561379681,
+            "median": 4.0469453256220955,
+            "min": 0.8556032995594881,
+            "max": 9.60209741567572
+          },
+          "common_valid_interval_speed_C": {
+            "n": 59,
+            "mean": 4.416374165204406,
+            "median": 4.050702809449285,
+            "min": 0.7127631973305073,
+            "max": 9.837974693626165
           },
           "non_goal_low_speed_30_ticks": {
             "N": 1,
@@ -2067,13 +2193,13 @@
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 2
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 8
             },
             {
@@ -2093,13 +2219,13 @@
             },
             {
               "N": "strict_success",
-              "C": "other:goal_reached",
-              "n": 1
+              "C": "noncontact_offroad",
+              "n": 3
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
-              "n": 3
+              "C": "other:goal_reached",
+              "n": 1
             },
             {
               "N": "strict_success",
@@ -2118,7 +2244,7 @@
           },
           "fault_added_origins": {
             "strict_success": 2,
-            "other:off_drivable": 2,
+            "noncontact_offroad": 2,
             "other_contact": 1
           },
           "K_strict_deterioration": {},
@@ -2170,6 +2296,20 @@
             "median": -0.022079766955139354,
             "min": -0.789767406139199,
             "max": 0.4283444156896797
+          },
+          "common_valid_interval_speed_N": {
+            "n": 59,
+            "mean": 4.447072085783929,
+            "median": 4.110067715610908,
+            "min": 0.8601233033436495,
+            "max": 9.498299648985267
+          },
+          "common_valid_interval_speed_C": {
+            "n": 59,
+            "mean": 4.398125217880355,
+            "median": 4.035587573504596,
+            "min": 0.7353941375649392,
+            "max": 9.8042135797441
           },
           "non_goal_low_speed_30_ticks": {
             "N": 1,
@@ -2345,7 +2485,7 @@
             },
             {
               "N": "fault_contact",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 1
             },
             {
@@ -2364,29 +2504,29 @@
               "n": 2
             },
             {
-              "N": "other:goal_reached",
-              "C": "other:off_drivable",
-              "n": 1
-            },
-            {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 10
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "other_contact",
               "n": 1
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "strict_success",
               "n": 5
+            },
+            {
+              "N": "other:goal_reached",
+              "C": "noncontact_offroad",
+              "n": 1
             },
             {
               "N": "other_contact",
@@ -2400,7 +2540,7 @@
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
+              "C": "noncontact_offroad",
               "n": 4
             },
             {
@@ -2412,12 +2552,12 @@
           "fault_removed_destinations": {
             "strict_success": 6,
             "noncontact_nonstrict_success": 1,
-            "other:off_drivable": 1
+            "noncontact_offroad": 1
           },
           "fault_added_origins": {
             "strict_success": 6,
             "noncontact_nonstrict_success": 1,
-            "other:off_drivable": 1
+            "noncontact_offroad": 1
           },
           "K_strict_deterioration": {},
           "endpoint_progress_N": {
@@ -2468,6 +2608,20 @@
             "median": -0.009890843276193589,
             "min": -3.1101944962538233,
             "max": 0.47320450814724385
+          },
+          "common_valid_interval_speed_N": {
+            "n": 280,
+            "mean": 4.664075230556233,
+            "median": 4.372986840959969,
+            "min": 0.7876552727763607,
+            "max": 9.60209741567572
+          },
+          "common_valid_interval_speed_C": {
+            "n": 280,
+            "mean": 4.6183449424003165,
+            "median": 4.299800650435656,
+            "min": 0.7127631973305073,
+            "max": 9.837974693626165
           },
           "non_goal_low_speed_30_ticks": {
             "N": 2,
@@ -2609,17 +2763,17 @@
               "n": 2
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "fault_contact",
               "n": 5
             },
             {
-              "N": "other:off_drivable",
-              "C": "other:off_drivable",
+              "N": "noncontact_offroad",
+              "C": "noncontact_offroad",
               "n": 12
             },
             {
-              "N": "other:off_drivable",
+              "N": "noncontact_offroad",
               "C": "strict_success",
               "n": 2
             },
@@ -2640,13 +2794,13 @@
             },
             {
               "N": "strict_success",
-              "C": "other:goal_reached",
-              "n": 1
+              "C": "noncontact_offroad",
+              "n": 5
             },
             {
               "N": "strict_success",
-              "C": "other:off_drivable",
-              "n": 5
+              "C": "other:goal_reached",
+              "n": 1
             },
             {
               "N": "strict_success",
@@ -2665,7 +2819,7 @@
           },
           "fault_added_origins": {
             "strict_success": 7,
-            "other:off_drivable": 5,
+            "noncontact_offroad": 5,
             "other_contact": 1
           },
           "K_strict_deterioration": {},
@@ -2717,6 +2871,20 @@
             "median": -0.02205082348075791,
             "min": -2.2072919514650002,
             "max": 0.48374110692600886
+          },
+          "common_valid_interval_speed_N": {
+            "n": 280,
+            "mean": 4.637487026962561,
+            "median": 4.350718561725657,
+            "min": 0.7850036029578061,
+            "max": 9.498299648985267
+          },
+          "common_valid_interval_speed_C": {
+            "n": 280,
+            "mean": 4.591980271721627,
+            "median": 4.3415977222355,
+            "min": 0.7353941375649392,
+            "max": 9.8042135797441
           },
           "non_goal_low_speed_30_ticks": {
             "N": 1,

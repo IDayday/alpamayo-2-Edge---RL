@@ -47,10 +47,18 @@ def discover():
    w=m['windows'][s['at']];o=result(m['O']);ok,why=reachable(o,w['g'])
    if not ok:s['at']+=1;s['reason']=why;continue
    key=str(s['at'])
-   if key not in s['tasks']:s['tasks'][key]=enqueue(spec(c,m,w))
+   if key not in s['tasks']:
+    sp=spec(c,m,w);sp.update(student_prefix=str(Path(o['attempt'])/'queries.jsonl'),prefix_until=w['g']);s['tasks'][key]=enqueue(sp)
    r=result(s['tasks'][key])
    if r is None:continue
-   pair=compare_prefix(o,r,w['g']);assessment=assess(anchors[c],r,w);put(WORK/'comparisons'/c/(key+'.json'),dict(prefix=pair,assessment=assessment))
+   try:pair=compare_prefix(o,r,w['g'])
+   except RuntimeError:
+    task=js(WORK/'tasks'/(s['tasks'][key]+'.json'))
+    if task['spec'].get('student_prefix'):raise
+    append(WORK/'semantic_recoveries.jsonl',dict(task=task['id'],reason='native_prefix_reinference_differs',invalid_result=r,time=time.time()))
+    task['spec'].update(student_prefix=str(Path(o['attempt'])/'queries.jsonl'),prefix_until=w['g']);task.update(state='retry');task.pop('result',None)
+    put(WORK/'tasks'/(task['id']+'.json'),task);continue
+   assessment=assess(anchors[c],r,w);put(WORK/'comparisons'/c/(key+'.json'),dict(prefix=pair,assessment=assessment))
    if assessment.get('technical'):raise RuntimeError('Feedback labels technically blocked at '+c)
    s.update(reason=assessment['reason'],assessment=assessment)
    if assessment['eligible']:s.update(state='done',selected=s['tasks'][key],window=w)
@@ -75,16 +83,27 @@ def validate(d):
  if not (WORK/'D_LOCK_PUBLISHED').exists():raise PermissionError('Discovery freeze must be published first')
  menus=js(WORK/'frozen/H3_menu.json');a={r['case']:r for r in js(WORK/'inventory/anchors.json')};mapping=js(WORK/'validation/tasks.json') if (WORK/'validation/tasks.json').exists() else {};confirmed=[]
  for c,s in d['T'].items():
-  m=menus[c];w=s['window'];mapping[c]=dict(O=enqueue(spec(c,m,w,'v',True)),F=enqueue(spec(c,m,w,'v',False)))
+  m=menus[c];w=s['window'];mapping.setdefault(c,dict(O=enqueue(spec(c,m,w,'v',True))))
  put(WORK/'validation/tasks.json',mapping)
  while True:
-  guard();left=[n for p in mapping.values() for n in p.values() if result(n) is None]
-  if not left:break
+  guard()
+  for c,p in mapping.items():
+   if 'F' in p:continue
+   o=result(p['O'])
+   if o is None:continue
+   w=d['T'][c]['window'];ok,_=reachable(o,w['g'])
+   if ok and not o['success']:
+    sp=spec(c,menus[c],w,'v',False);sp.update(student_prefix=str(Path(o['attempt'])/'queries.jsonl'),prefix_until=w['g']);p['F']=enqueue(sp)
+   else:p['omitted_F']=True
+  put(WORK/'validation/tasks.json',mapping)
+  left=[n for p in mapping.values() for k,n in p.items() if k in ['O','F'] and result(n) is None]
+  waiting=any('F' not in p and not p.get('omitted_F') for p in mapping.values())
+  if not left and not waiting:break
   if any(tasks()[n]['state']=='blocked' for n in left):raise RuntimeError('H3 independent stream technically blocked')
   dispatch.start();stage('H3_v','running',phase='H3_v');time.sleep(15)
  rows={}
  for c,p in mapping.items():
-  o,f=result(p['O']),result(p['F']);w=d['T'][c]['window'];ok,why=reachable(o,w['g'])
+  o=result(p['O']);f=result(p['F']) if 'F' in p else None;w=d['T'][c]['window'];ok,why=reachable(o,w['g'])
   z=dict(confirmed=False,reason=why or 'natural_baseline_success')
   if ok and not o['success']:
    prefix=compare_prefix(o,f,w['g']);v=assess(a[c],f,w)
